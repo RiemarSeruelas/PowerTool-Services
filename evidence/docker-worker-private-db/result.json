@@ -1,0 +1,26 @@
+{
+  "release": "5.0.0-worker-docker.2",
+  "codeReview": "GO",
+  "productionActivation": "NO-GO_UNTIL_COMPANY_POLICY_AND_ACTUAL_ENVIRONMENT_GATES_APPROVED",
+  "focusedTests": {
+    "passed": 8,
+    "failed": 0,
+    "extendedSoakStarted": false
+  },
+  "nativeDatabase": "Synthetic local PostgreSQL 16.15 only",
+  "configWithoutPem": "passed; explicit private opt-in and exact RFC1918 endpoint",
+  "readOnlyPreflightWithoutPem": "passed on native synthetic DB; missing schema reports blocked",
+  "tlsRegression": "verified local HTTPS/native PostgreSQL TLS passed; untrusted CA rejected",
+  "coreQueueBusinessReceiptsSqlUiResourceLogic": "unchanged byte-for-byte",
+  "actualDockerBuild": "NOT_RUN_NO_DOCKER_IN_AUTHOR_ENVIRONMENT",
+  "actualWindowsPowerShell": "NOT_RUN_NO_POWERSHELL_IN_AUTHOR_ENVIRONMENT",
+  "companyAndProductionContacted": false,
+  "productionChanged": false,
+  "remainingChecks": [
+    "Company approval for non-TLS transport; if prohibited use verified TLS",
+    "Build new immutable .2 image, Config and read-only Preflight on company workstation",
+    "Approved credentials, actual schema/grants and backup plus isolated restore",
+    "Pending/uncertain receipt reconciliation and no competing worker",
+    "Approved Start, runtime/resource/authentication checks and existing-service no-op verification"
+  ]
+}

@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "release": "5.0.0-worker-docker.1",
+  "release": "5.0.0-worker-docker.2",
   "files": [
     {
       "sourcePath": "docker-worker/check.mjs",
       "imagePath": "docker-worker/check.mjs",
-      "sha256": "8ef203605b20b505888ecf9717a6fe3aeb953bf7379ed9b6f4e04f25c09511a1"
+      "sha256": "38242a15ded51830e786af3730fe805ad31ef52bb00e202abaa7fb818cdb9c7f"
     },
     {
       "sourcePath": "docker-worker/config.mjs",
       "imagePath": "docker-worker/config.mjs",
-      "sha256": "af7a6d8deea0d998640506259acc9bf00449592bab1f775cd4ae1ba913d57ec5"
+      "sha256": "2062ce4b2c23d2e259b7b8be3f2f6da5ef0986631ccd647f5f22d5ffa24f42d7"
     },
     {
       "sourcePath": "docker-worker/entry.mjs",
       "imagePath": "docker-worker/entry.mjs",
-      "sha256": "3f95a95844b616b09e1b4360b7544aa313859d7b72ded9cd46ea5f4c4d0836c6"
+      "sha256": "d7ab397284e612f27af9add71aaea06a85ed843769c5ad405b84f2434cc44548"
     },
     {
       "sourcePath": "docker-worker/health.mjs",
@@ -35,22 +35,22 @@
     {
       "sourcePath": "ops/workstation-check.mjs",
       "imagePath": "ops/workstation-check.mjs",
-      "sha256": "4dfa12de7cd034b9d9b9a75ba7aefc00becbac4c28eb31ffcb76444cb4e5de8f"
+      "sha256": "d0579a8cbb16a920fb6641e08d4635c8d8c3d07edd3d2b233ef6f774e8af5b49"
     },
     {
       "sourcePath": "ops/workstation-config.mjs",
       "imagePath": "ops/workstation-config.mjs",
-      "sha256": "d2a885cc9f22035e54c49fc7b7efa8a3c47ac6c964f624d7676931f870ce3bf1"
+      "sha256": "c717d44d9da8418e6d69a51e849ce0e1479cfbca9021db480724eced9a9da00c"
     },
     {
       "sourcePath": "docker-worker/package-lock.json",
       "imagePath": "package-lock.json",
-      "sha256": "2a7a82103d723a30a7f37efddbf9a7e7a42bc2385e31445c178ac6cd3470e211"
+      "sha256": "4c71f015a92e13dd63bd401d0aea6c2d0eeecca475e86f30b2a66ab41255019f"
     },
     {
       "sourcePath": "docker-worker/package.json",
       "imagePath": "package.json",
-      "sha256": "80ee8f9844787dd2591869e0224fef6420b734798b05b5773dda3e6046a6b76d"
+      "sha256": "9167a53dc7120ce58afe9f662c773537356218b4098a0187df0fe119f5c8f79d"
     },
     {
       "sourcePath": "server/approval-validity.js",

@@ -1,23 +1,29 @@
-# Power Tool 5.0 — company workstation worker
+# Power Tool 5.0 — independent workstation Docker worker
 
-This is the complete Power Tool source project. This update runs **only the existing outbound worker** in Docker on your company AI workstation. The Ubuntu Power Tool API/bridge stays where it is. DockFlow stays in its existing services.
+Use this complete source project to build **`5.0.0-worker-docker.2`** on the company AI workstation. It fixes the mandatory PostgreSQL certificate failure in `.1`. It does not deploy Ubuntu, change Windows Node, or manage DockFlow/other Power Tool containers.
 
-| What | Where | Purpose |
+| Files | Purpose / location |
+| --- | --- |
+| `Dockerfile.worker`, `compose.worker.yml` | Only the outbound worker; project `powertool-services`, service `worker`; Node 24.22.1 inside Docker |
+| `worker.env`, `docker.env` | Protected `C:\PowerTool\private`, outside Git; approved existing credentials/key and private deployment settings |
+| Existing Ubuntu API/bridge | Unchanged: `https://dockflow.myvnc.com/power-tool/api/bridge/` |
+| Existing company PostgreSQL | Unchanged: `confirmation_powertool_machine`, schema `power_tool`, approved endpoint on port 5432 |
+
+**Follow [Windows commands and rollback](docs/docker-worker/WINDOWS-RUNBOOK.md).** Do not run the original multi-service Compose file. Keep old images and backups. The full app source remains included; only the worker configuration/preflight and related instructions/tests/manifests change.
+
+## Two explicit database modes
+
+| Setting | Requirements | PostgreSQL certificate |
 | --- | --- | --- |
-| `Dockerfile.worker`, `compose.worker.yml` | Company AI workstation, existing Linux Docker engine | Independent `powertool-services` worker; Node 24.22.1 inside the image |
-| `worker.env`, `docker.env`, approved CA files | Protected `C:\PowerTool\private`, outside Git | Approved bridge key, company DB credentials, private paths and image selection |
-| Existing Power Tool API/bridge | Ubuntu, unchanged | HTTPS bridge and durable queue |
-| Existing company PostgreSQL | Company network, unchanged | `confirmation_powertool_machine`, approved address on port 5432, verified TLS |
-| Existing DockFlow-Services | Existing project/services, unchanged | DockFlow runs independently; Power Tool can be unavailable while DockFlow continues |
+| `PT_DB_SSL=disable` | Company security approval; RFC1918 IPv4; `PT_DB_PRIVATE_NETWORK_APPROVED=true`; exact private `PT_DB_APPROVED_PRIVATE_ENDPOINT=HOST:5432` matching `PT_DB_HOST` | Omit `PT_DB_CA_FILE`; a stale value is ignored, never read |
+| `PT_DB_SSL=require` | Approved database connection with verified TLS | Docker requires a valid `PT_DB_CA_FILE`; see `worker.tls.env.example` |
 
-**Start here: [Windows deployment, verification, update and rollback](docs/docker-worker/WINDOWS-RUNBOOK.md).** No installed Node change, scheduled task, Ubuntu rebuild or new database is needed. Use only `compose.worker.yml` with project `powertool-services`. The original Dockerfile and other Compose files remain for existing deployments.
+A missing/unknown SSL mode never defaults to plaintext. Non-TLS mode rejects public IPs, DNS names, loopback, unapproved opt-ins and mismatched endpoints. The private template starts with approval **false**. If policy prohibits non-TLS database access, do not enable it; arrange approved verified TLS instead. Approval flags are operator attestations, not proof of company policy.
 
-Limits: 0.5 CPU, 512 MiB container memory, 256 MiB V8 old-space, DB pool 2, concurrency 1. No published ports, Docker socket, shared business-data volume or frontend build. The worker runs non-root with a read-only root filesystem. Private settings are mounted at runtime as a Compose secret, outside image layers and Docker's configured environment. Local Compose secrets are file mounts, not an encrypted vault; keep Windows ACLs restricted and trust Docker administrators.
+**Ubuntu HTTPS verification and `PT_WORKER_KEY` authentication remain mandatory in both modes.** If `NODE_EXTRA_CA_CERTS` is configured for HTTPS inspection, its CA must still exist. The protected read-only trust directory may be empty when no CA is needed. Never create a fake PEM file or set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
 
-The original worker protocol, leases, queue protections, transactional receipts and business handlers are unchanged. Health checks read a local status file without making DB queries or taking jobs. Restart policy handles exits. After 180 seconds without a successful bridge call, only this worker stops itself and can restart. A reachable bridge with a DB outage keeps bounded reconnects and degraded health. A manually stopped worker stays stopped. Docker Desktop must already be running for auto-start.
+Private settings are file-mounted, outside Git/image layers/Docker's configured environment. Local Compose secrets are file mounts, not encrypted storage; restrict Windows ACLs and trust Docker administrators. Git templates contain placeholders, not company addresses, credentials or data. Enter real connection details privately.
 
-**GO for source review and isolated workstation tests; NO-GO for production activation until actual-server checks are signed off.** Docker and PowerShell were unavailable in the author's development environment. No production service or company DB was contacted. See [test report](docs/docker-worker/REVIEW-REPORT.md) and `evidence/docker-worker/`.
+Limits are unchanged: 0.5 CPU, 512 MiB container memory, 256 MiB Node old-space, pool 2, concurrency 1, no published ports, non-root/read-only root. Existing protocol, queue leases, database operations, receipts and replay protections are unchanged. Health/restart behavior is unchanged; Docker Desktop must already be running.
 
-The full application source, tests and historical evidence remain included. The worker image has a separate minimal pinned dependency lock in `docker-worker/`; original application packages and lock are unchanged. Older scheduled-task instructions are retained as historical alternatives, not steps for this Docker setup.
-
-The companion patch targets the exact GitHub base in `DOCKER-WORKER-RELEASE.json`. Use a clean branch or extract the complete ZIP into a new directory. No remote push or production deployment was performed.
+Code and focused tests are ready for review. **Production activation remains NO-GO** until company transport policy, actual schema/grants, backups/isolated restore, pending receipts, authentication and operator authorization are verified. No production/company connection, deployment or Git operation was performed. See [review report](docs/docker-worker/REVIEW-REPORT.md) and `evidence/docker-worker-private-db/`. Historical `.1` evidence remains separately labeled; no soak was repeated.

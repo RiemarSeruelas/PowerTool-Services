@@ -1,18 +1,15 @@
 {
-  "release": "5.0.0-worker-docker.1",
-  "repository": "RiemarSeruelas/PowerTool-Services",
-  "baselineCommit": "f33f64b9d89df028f01af8d9453e6c845d090230",
-  "baselineTree": "59f00cdb2f353b4d910fa480821e2a88e5f7b92d",
-  "baselineBlobCount": 239,
+  "release": "5.0.0-worker-docker.2",
+  "basedOnRelease": "5.0.0-worker-docker.1",
+  "basedOnSourceZipSha256": "72e52ff01b76fcfec885e68b5f757cb76c732a2319e6224492b6e2251eb5ab05",
+  "scope": "Narrow approved private PostgreSQL compatibility fix; no protocol/business/schema/resource change",
   "nodeImageVersion": "24.22.1",
-  "authorTestNodeVersion": "24.22.3",
   "composeProject": "powertool-services",
   "service": "worker",
-  "originalApplicationProtocolAndSqlUnchanged": true,
-  "productionContacted": false,
+  "databaseMode": "explicit disable with scoped private policy opt-in OR verified require",
+  "credentialsAndRealCompanyAddressIncludedInGitSource": false,
+  "companyOrProductionContacted": false,
   "productionChanged": false,
-  "remoteGitUpdated": false,
-  "gitHubAccess": "pull-only",
-  "actualDockerAndWindowsTests": "REQUIRED_ON_WORKSTATION",
-  "activation": "NO-GO_PENDING_ACTUAL_ENVIRONMENT_REVIEW"
+  "gitOperationsPerformed": false,
+  "activation": "NO-GO_PENDING_COMPANY_POLICY_ACTUAL_CHECKS_AND_OPERATOR_APPROVAL"
 }

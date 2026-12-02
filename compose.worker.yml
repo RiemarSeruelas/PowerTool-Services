@@ -25,7 +25,7 @@ services:
         target: worker.env
     volumes:
       - type: bind
-        source: ${PT_WORKER_CA_DIR:?Set the protected CA directory outside the repository}
+        source: ${PT_WORKER_CA_DIR:?Set a protected trust directory outside the repository - may be empty for approved non-TLS DB mode}
         target: /run/company-ca
         read_only: true
         bind:

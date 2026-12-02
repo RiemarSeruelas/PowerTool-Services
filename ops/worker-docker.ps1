@@ -80,7 +80,7 @@ function Pt-Approval([string]$File,[string]$ExpectedImage) {
   $sha=(Get-FileHash -LiteralPath (Join-Path $ptRoot 'FILE-MANIFEST.json') -Algorithm SHA256).Hash.ToLowerInvariant()
   $age=([DateTime]::UtcNow-([DateTime]::Parse($a.reviewedAtUtc).ToUniversalTime())).TotalHours
   if ($a.status -ne 'GO' -or $a.sourceManifestSha256 -ne $sha -or $a.imageId -ne $ExpectedImage -or $age -lt 0 -or $age -ge 24 -or @($a.evidenceReferences).Count -eq 0) {throw 'REVIEW_APPROVAL_INVALID_OR_STALE'}
-  foreach ($g in @('actualSourceAndOtherServicesBaselineSaved','noDuplicatePowerToolWorker','approvedDatabaseAddressAndTlsMatched','schemaAndLeastPrivilegeGrantsReviewed','backupAndIsolatedRestoreVerified','pendingAndUncertainOperationsReconciled','dockerStagingAndReplayPassed','approvedBridgeAndKeyReviewed','resourceLimitsAndCaMountVerified','operatorAuthorizedActivation')) {
+  foreach ($g in @('actualSourceAndOtherServicesBaselineSaved','noDuplicatePowerToolWorker','approvedDatabaseAddressAndSecurityModeMatched','databaseTransportPolicyApproved','schemaAndLeastPrivilegeGrantsReviewed','backupAndIsolatedRestoreVerified','pendingAndUncertainOperationsReconciled','dockerStagingAndReplayPassed','approvedBridgeAndKeyReviewed','resourceLimitsAndCaMountVerified','operatorAuthorizedActivation')) {
     if ($a.$g -ne $true) {throw 'ACTIVATION_GATE_INCOMPLETE'}
   }
 }

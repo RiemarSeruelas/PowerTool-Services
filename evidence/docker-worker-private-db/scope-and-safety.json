@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": {
+    "businessQueueReceiptsSqlUiRuntimeImageAndResourceLogicUnchanged": true,
+    "composeIsolationResourcesAndEmptyReadOnlyTrustDirectoryPreserved": true,
+    "all114RuntimeDependencyPinsUnchanged": true,
+    "workerImageManifestCurrent": true,
+    "changedJavascriptSyntaxPassed": true,
+    "gitSourceContainsNoRealEnvPrivateKeyCaDumpOrProvidedPrivateDbAddress": true,
+    "productionContacted": false,
+    "productionChanged": false
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "power-tool-dedicated-worker",
-  "version": "5.0.0-docker.1",
+  "version": "5.0.0-docker.2",
   "private": true,
   "type": "module",
   "engines": {

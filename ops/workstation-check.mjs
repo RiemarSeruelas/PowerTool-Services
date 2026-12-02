@@ -69,6 +69,7 @@ export async function runChecks({privateEnv,network=false,database=false,allowLo
   const report={atUtc:new Date().toISOString(),status:'failed',productionMutationsPerformed:false,workerStarted:false,jobClaimsMade:0};
   try{
     const {env,summary}=await loadWorkerEnv(privateEnv,{allowLocalDatabaseWithoutTls});report.configuration=summary;report.node=process.versions.node;
+    report.transport={bridgeHttpsVerification:true,databaseSsl:summary.databaseTls,databaseTlsVerification:summary.databaseTls==='require',databasePrivateNetworkApproved:summary.databasePrivateNetworkApproved};
     if(network){report.https={liveness:await probeHttps(new URL('health/live',env.PUBLIC_APP_URL),{extraCaFile:env.NODE_EXTRA_CA_CERTS}),readiness:await probeHttps(new URL('health/ready',env.PUBLIC_APP_URL),{extraCaFile:env.NODE_EXTRA_CA_CERTS})};}
     if(database){const {Pool}=await import('pg');const ssl=env.PT_DB_SSL==='require'?{rejectUnauthorized:true,...(env.PT_DB_CA_FILE?{ca:await readFile(env.PT_DB_CA_FILE,'utf8')}:{})}:false;
       const pool=new Pool({host:env.PT_DB_HOST,port:Number(env.PT_DB_PORT||5432),database:env.PT_DB_DATABASE,user:env.PT_DB_USER,password:env.PT_DB_PASSWORD,ssl,max:1,connectionTimeoutMillis:5000,query_timeout:6000,application_name:'power-tool5-readonly-preflight'});pool.on('error',()=>{});

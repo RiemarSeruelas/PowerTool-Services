@@ -1,0 +1,14 @@
+✔ Approved private Config and preflight configuration need no PostgreSQL PEM; stale DB CA is not read (15.024593ms)
+✔ Private mode requires explicit policy approval and an exact private endpoint, never a silent default (9.586899ms)
+✔ Verified PostgreSQL TLS is preserved, including mandatory Docker CA validation (6.658773ms)
+✔ Database non-TLS never bypasses HTTPS trust, route, worker authentication or identity guards (2.932624ms)
+✔ Read-only Docker preflight succeeds without PEM and reports missing schemas; native synthetic PG only (954.63743ms)
+✔ Runtime private CA enables verified HTTPS; companyPool validates native PG CA and IP identity (870.527147ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2226.690231

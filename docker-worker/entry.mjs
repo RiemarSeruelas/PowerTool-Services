@@ -6,8 +6,8 @@ import {safeCode} from '../ops/workstation-config.mjs';
 // Fixed event fields only; never print a raw error, config, job or HTTP response.
 const event=(name,extra={})=>process.stdout.write(JSON.stringify({event:name,atUtc:new Date().toISOString(),...extra})+'\n');
 try{
-  await verifyImage();const {env}=await configuration();await installPrivateConfig(env);
-  if(process.argv.includes('--check-config'))event('power_tool.docker.configuration_verified',{workerStarted:false,claimsMade:0,node:process.versions.node});
+  await verifyImage();const {env,summary}=await configuration();await installPrivateConfig(env);
+  if(process.argv.includes('--check-config'))event('power_tool.docker.configuration_verified',{workerStarted:false,claimsMade:0,node:process.versions.node,bridgeHttpsVerification:true,databaseSsl:summary.databaseTls,databasePrivateNetworkApproved:summary.databasePrivateNetworkApproved});
   else{
     const {Worker}=await import('../worker/main.mjs');const {createExecutor}=await import('../worker/executor.mjs');
     const monitor=createMonitor(),executor=await createExecutor({publicUrl:env.PUBLIC_APP_URL});
