@@ -1,0 +1,10 @@
+{"timestamp":"2026-11-27T17:07:09.599Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+✔ a handler resuming after the HTTP deadline cannot write outside its rolled-back transaction (15418.502814ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15638.10052

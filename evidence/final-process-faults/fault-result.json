@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "checks": [
+    {
+      "name": "actual worker SIGKILL mid-read; lease expiry and safe read recovery",
+      "status": "passed"
+    },
+    {
+      "name": "actual worker SIGKILL inside SQL write; transaction rollback and one final record",
+      "status": "passed"
+    },
+    {
+      "name": "actual bridge SIGKILL with a pending job; SQLite WAL reopened and job retained",
+      "status": "passed"
+    },
+    {
+      "name": "80 submissions above queue capacity return controlled 429 + Retry-After",
+      "status": "passed",
+      "attempts": 80,
+      "statuses": {
+        "429": 80
+      },
+      "p50Ms": 112.10051799999928,
+      "p95Ms": 186.462738000002,
+      "totalMs": 210.67121499999485,
+      "queueMax": 8,
+      "bridgeRssBefore": 57253888,
+      "bridgeRssAfter": 65134592
+    },
+    {
+      "name": "60-second actual worker outage: independent liveness, degraded readiness, bounded queue and automatic recovery",
+      "status": "passed",
+      "outageSeconds": 62.052
+    },
+    {
+      "name": "expired worker credentials reject only their Power Tool scope",
+      "status": "passed"
+    },
+    {
+      "name": "real SQL statement timeout rolls back safely; identical operation recovers once",
+      "status": "passed"
+    }
+  ],
+  "startedAt": "2026-11-27T17:11:20.204Z",
+  "postgresVersion": "PostgreSQL 16.15 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "stress": {
+    "attempts": 80,
+    "statuses": {
+      "429": 80
+    },
+    "p50Ms": 112.10051799999928,
+    "p95Ms": 186.462738000002,
+    "totalMs": 210.67121499999485,
+    "queueMax": 8,
+    "bridgeRssBefore": 57253888,
+    "bridgeRssAfter": 65134592
+  },
+  "finishedAt": "2026-11-27T17:13:15.627Z"
+}

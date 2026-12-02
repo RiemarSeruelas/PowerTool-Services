@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-27T16:20:51.065Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "method": "cleanly stopped native PostgreSQL 16.15 cluster physical copy; not pg_dump/pg_restore",
+  "limitations": [
+    "Production custom-format dump and restore still require staging verification with company-approved client tools"
+  ],
+  "tableFingerprints": {
+    "power_tool.power_tool_categories": {
+      "rows": 2,
+      "fingerprint": "5ff660b4fb1f96ee7c60d6ec6f78ccd3"
+    },
+    "power_tool.power_tool_items": {
+      "rows": 200,
+      "fingerprint": "7a76d11023ad283a53a566a8d45fe047"
+    },
+    "power_tool.power_tool_legacy_categories": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "power_tool.power_tool_logs": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "power_tool.power_tool_meta": {
+      "rows": 1,
+      "fingerprint": "0f7aa0c88c254ca89aaca5d78eeba8dd"
+    },
+    "power_tool.power_tool_requests": {
+      "rows": 301,
+      "fingerprint": "e26011aa2110f7f6fc797261fd160929"
+    },
+    "power_tool.power_tool_staff_accounts": {
+      "rows": 2,
+      "fingerprint": "aa2fc8023b9b46aae2dfb61128c89910"
+    },
+    "power_tool.power_tool_usage": {
+      "rows": 1,
+      "fingerprint": "66c76b413832eba96fe1e9a717dc40f6"
+    },
+    "power_tool_pipeline.audit_events": {
+      "rows": 1,
+      "fingerprint": "980363fb2bb483749849d948217af940"
+    },
+    "power_tool_pipeline.operation_receipts": {
+      "rows": 1,
+      "fingerprint": "99fccc2cf8682fcd76162d09bab241d6"
+    }
+  },
+  "postgresVersion": "PostgreSQL 16.15 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "checks": [
+    "business rows retained",
+    "staff/category/checklist/usage/audit fingerprints identical",
+    "durable operation receipt and exact response retained",
+    "replayed write does not create another record"
+  ]
+}

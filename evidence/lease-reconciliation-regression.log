@@ -1,0 +1,12 @@
+✔ queue caps active jobs, encrypts payloads, survives reopening and rejects cross-app leases (22.929691ms)
+✔ write deadline produces receipt reconciliation rather than blind execution (2.313495ms)
+✔ jittered backoff stays bounded without busy-looping (0.252942ms)
+✔ an expired write remains receipt-only after repeated reconciliation-worker lease loss (3.238863ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.051191

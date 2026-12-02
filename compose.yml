@@ -1,0 +1,75 @@
+# Independent Power Tool project. Never add DockFlow/Portal/production PostgreSQL services here.
+name: power-tool5
+services:
+  power-tool-api:
+    image: power-tool5-api:${PT_IMAGE_TAG:?Use a reviewed immutable release tag}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 64
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    ports: ["127.0.0.1:${PT_BIND_PORT:-5057}:5057"]
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      PORT: "5057"
+      POWER_TOOL_BIND_HOST: 0.0.0.0
+      PT_TRANSPORT: dedicated
+      PT_BRIDGE_INTERNAL_URL: http://power-tool-bridge:5065
+      PT_INTERNAL_HTTP: "true"
+      PT_COOKIE_SECURE: "true"
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:?Set the approved /power-tool/ HTTPS URL}
+      PT_APP_KEY: ${PT_APP_KEY:?Use a distinct private generated key}
+      PT_SESSION_KEY: ${PT_SESSION_KEY:?Use a distinct private generated key}
+      PT_AGILE_WEBHOOK_KEY: ${PT_AGILE_WEBHOOK_KEY:-}
+    depends_on:
+      power-tool-bridge: {condition: service_started}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5057/power-tool/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+    networks: [power-tool-private]
+  power-tool-bridge:
+    image: power-tool5-bridge:${PT_IMAGE_TAG:?Use a reviewed immutable release tag}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 64
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      PT_BRIDGE_BIND: 0.0.0.0
+      PT_BRIDGE_PORT: "5065"
+      PT_QUEUE_FILE: /queue/jobs.sqlite
+      PT_QUEUE_MAX_JOBS: "8"
+      PT_QUEUE_MAX_BYTES: "33554432"
+      PT_APP_KEY: ${PT_APP_KEY:?Use a distinct private generated key}
+      PT_WORKER_KEY: ${PT_WORKER_KEY:?Use a distinct private generated key}
+      PT_MONITOR_KEY: ${PT_MONITOR_KEY:?Use a distinct private generated key}
+      PT_QUEUE_DATA_KEY: ${PT_QUEUE_DATA_KEY:?Retain this private key with queue backups}
+      PT_WORKER_ID: ${PT_WORKER_ID:-power-tool-worker}
+    volumes: [power-tool-queue:/queue]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5065/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+    networks: [power-tool-private]
+networks:
+  power-tool-private: {internal: true}
+volumes:
+  power-tool-queue: {}

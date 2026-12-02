@@ -1,0 +1,10 @@
+# EXAMPLE: use only after queue pause, drain, receipt reconciliation and user approval.
+# The verified legacy origin MUST be reachable from this API's existing private network.
+# No legacy container is started and no shared network is attached by this override.
+services:
+  power-tool-api:
+    environment:
+      PT_TRANSPORT: legacy
+      PT_LEGACY_ORIGIN: ${PT_LEGACY_ORIGIN:?Set the separately verified private legacy target}
+      PT_MONITOR_KEY: ${PT_MONITOR_KEY:?Private bridge monitor key required}
+      PT_LEGACY_SWITCH_APPROVED: ${PT_LEGACY_SWITCH_APPROVED:?Explicit reviewed approval required}

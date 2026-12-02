@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "YAML syntax and static service/resource isolation only; not docker compose config or runtime certification",
+  "services": [
+    "power-tool-api",
+    "power-tool-bridge"
+  ],
+  "memoryLimitsMiB": 512,
+  "sharedExternalNetworks": false,
+  "productionChanged": false
+}

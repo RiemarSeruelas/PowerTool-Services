@@ -1,0 +1,193 @@
+--- candidate3/README.md
++++ workstation-kit/README.md
+@@ -1,66 +1,72 @@
+-# Power Tool 5.0 — independent release candidate
++# Power Tool 5.0 — company workstation connection kit
+ 
+-This is the **complete Power Tool project**, not a DockFlow update or a patch-only kit. Production was not contacted or changed. The intentionally stopped legacy Power Tool container stays stopped.
++Use this kit to connect the **already-running Power Tool 5.0 Ubuntu API/bridge** to the existing company Power Tool PostgreSQL database. It adds a separate company-side **PowerTool5Worker** task. It is not an Ubuntu UI update, a replacement for DockFlow Services, or a production-ready approval.
+ 
+-**Production status: NO-GO pending baseline and host staging verification.** Local synthetic implementation results are in `evidence/` and `docs/VERIFICATION.md`. Current stopped Power Tool image/source/config and the current workstation service were not supplied; this tree preserves the complete available historical 13.3.1 app, with the dedicated 5.0 pipeline added. Do not call that historical source a verified current production baseline.
++**First action: inventory the AI workstation. Do not start a worker, register a task, run SQL changes or replace an existing service yet.** Actual company source, database address/grants, TLS, backups and sender are still unverified. No production machine was accessed or changed while preparing this kit.
+ 
+-## What changed
++## What each thing is for
+ 
+-Power Tool has its own Ubuntu API, encrypted durable SQLite queue, scoped keys, and dedicated outward HTTPS workstation worker. Pool size is 2, worker concurrency 1, queue capacity 8. Duplicate image data is encoded once internally and restored before the public API response, preserving the existing total-image allowance. The existing company database stays `confirmation_powertool_machine`, schema `power_tool`. Ubuntu receives no company DB password or inbound company DB connection.
++| Item | What it does | What you do with it |
++|---|---|---|
++| This `power-tool/` folder | Candidate 3 source plus workstation-only checks, launcher and instructions | Extract into a new independent release directory on the company AI workstation; follow the steps below |
++| `worker/main.mjs` | Existing PT5 worker: polls outward over HTTPS and executes bounded company DB operations | Run through `ops/worker-run.ps1`; do not edit its protocol |
++| `ops/workstation-inventory.ps1` | Finds relevant Docker containers, Windows services/tasks, Node processes and potential Agile senders without exporting secrets | Run first in **Windows PowerShell 5.1**; keep the report private |
++| `ops/workstation-check.mjs` | Explicit read-only configuration, trusted HTTPS and PostgreSQL schema/grant checks | Run after the approved Node and pinned dependencies are installed |
++| `ops/register-worker-task.ps1` | Preview-first registration of **PowerTool5Worker only** | Preview first; `-Apply` requires a separately reviewed approval file; registration does not start it |
++| `worker/.env.example` | Names of company-worker settings, not real credentials | Copy outside the release and fill privately; copy only the existing PT worker key, never DockFlow/app/monitor/queue keys |
++| `sql/001-power-tool-pipeline.sql` | Existing additive receipt/audit schema | DB owner reviews and applies separately only after approval and backup/restore |
++| Supplied DockFlow Services ZIP | Older combined Express/legacy-worker source reference | Leave the installed service, worker, pools, queue and Compose stack unchanged; do not point it at PT5 |
++| Agile Wi-Fi sender | Separate IP-reporting task/agent, not the PT5 data path | Investigate independently; no sender repair is supplied without proof it is absent or broken |
+ 
+-Ordinary staff pages now fetch 25 projected rows with exact filtered totals; details/photos/checklists load on demand. Safe category reads coalesce/cache for 10 seconds. A mutation is one business job, committed with its durable result receipt and audit. Unknown writes show a pending state and are reconciled, not automatically re-created.
++The PT5 path is **company workstation → authenticated outward HTTPS → PT5 queue**, and **company workstation → approved existing PostgreSQL**. Ubuntu must not connect to a newly exposed corporate DB port. PT5 does not depend on the Agile IP heartbeat.
+ 
+-Existing equipment forms, Portable/ELC categories, reviewer/admin authorization, inspections, approval/rejection, expiry/renewal, archive/restore, QR links/JPG export, builder, accounts and usage audits remain in the source. The reference app has dashboard counts and QR export; it does not contain a separate CSV/report module to invent here.
++## Do this in order
+ 
+-## Directory map
++1. **AI workstation / Windows PowerShell 5.1:** run the inventory below. Privately match the real service/task/container paths to the supplied source. A mismatch means stop and report it, not overwrite it.
++2. **Company IT / AI workstation:** provide a separate approved Node **>=24.22.0 and <25**. The reported Node **24.13.1 is too old for Candidate 3**. Do not replace shared Node or change DockFlow's PATH/service runtime. Pin the chosen `node.exe` with `-NodePath`.
++3. **AI workstation:** install this release's locked dependencies; prepare ACL-protected worker settings outside the release. Confirm the approved company DB address rather than guessing from `127.0.0.1:5432` or `com.docker.backend.exe`.
++4. **AI workstation:** run the read-only HTTPS/DB checks. A live UI and `/health/live` do not mean company data is available. A read-only pass does not approve activation or authenticate the worker key.
++5. **DB owner / isolated clone:** verify PostgreSQL >=16, schemas/grants, real backup/restore, representative flows and receipt/replay safety. Review additive SQL separately.
++6. **Operator:** complete the actual-site gates, preview task registration, and only after approval register/start **PowerTool5Worker**. Observe resources and confirm the existing DockFlow identities/queue remain unchanged.
+ 
+-| Path | Purpose |
+-|---|---|
+-| `src/`, `index.html`, `vite.config.js` | Complete existing React/Vite UI plus bounded records and pending-operation status |
+-| `api/` | Dedicated gateway, browser sessions and guarded legacy proxy |
+-| `bridge/` | Power Tool-only durable queue, leases, backpressure and status |
+-| `worker/` | Dedicated company workstation worker and targeted PostgreSQL store |
+-| `server/` | Preserved business handlers and legacy compatibility modules |
+-| `shared/` | Scoped protocol, encryption, validation and safe error contracts |
+-| `sql/` | Explicit operator-reviewed additive receipt/audit DDL and optional indexes |
+-| `tests/`, `scripts/` | Native PostgreSQL fixtures, regression, browser, load, restore and fault checks |
+-| `ops/` | Independent build, private configuration, inventory, staging and deployment guards |
+-| `docs/`, `provenance/`, `evidence/` | Architecture, runbooks, source lineage, diff and measured results |
++### First command: inventory only — AI workstation, Windows PowerShell 5.1
+ 
+-## Local build and tests — isolated Linux/Ubuntu/WSL only
++After extracting the ZIP, set the actual extracted folder. Use an existing company-approved private reports directory with restricted ACLs:
+ 
+-Use Node 24.22.x, npm and a non-root Linux user. Native PG16.15 test binaries are a pinned dev dependency; they create disposable localhost databases only. No Docker or live DB is needed for the native tests. Installation downloads are pinned in `package-lock.json`.
+-
+-```bash
+-npm ci --ignore-scripts --no-audit --no-fund
+-npm run build
+-npm test
+-npm run test:legacy
+-node scripts/backup-restore.mjs
+-node scripts/faults.mjs --output evidence/local-faults
+-node scripts/browser.mjs evidence/local-browser
+-npm run test:soak
++```powershell
++$PtRelease = 'C:\PowerTool\releases\integration-1\power-tool'
++$PtPrivate = 'C:\PowerTool\private'
++powershell.exe -NoProfile -File "$PtRelease\ops\workstation-inventory.ps1" `
++  -Output "$PtPrivate\inventory-before.json"
+ ```
+ 
+-The 30-minute test starts ten independent cookie sessions. Shortening it is a smoke test and cannot pass the soak gate. It binds source hashes into its report. Fixtures refuse a corporate/non-synthetic DB target. Use a separate disposable machine for load/fault tests, never production.
++Optional: add `-DockFlowSource 'C:\ACTUAL_EXISTING_DOCKFLOW_FOLDER'` and `-SenderSearchRoot 'C:\APPROVED_SMALL_SEARCH_FOLDER'` after privately locating them. The bounded sender search reports candidates, never proof of absence. No task/service/container is changed. Do not paste raw environment files, credentials or unfiltered logs into chat.
+ 
+-For an interactive synthetic UI, use `node scripts/serve-synthetic.mjs`; the printed credentials are fixture-only. For Docker caps and independent image verification, see `docs/STAGING.md`. `npm run dev` additionally requires deliberate private gateway/bridge/worker configuration; it does not invent corporate connection settings.
++### Next commands: install/configure/check only — AI workstation, Windows PowerShell 5.1
+ 
+-## Review, deploy and rollback independently
++See [the operator checklist](docs/workstation/OPERATOR-CHECKLIST.md) for private-directory ACLs and the full ordered procedure. Use the actual approved private Node path, not the old shared PATH:
+ 
+-Read `docs/DEPLOYMENT.md`, `docs/ROLLBACK.md`, `docs/DATABASE.md` and `docs/BASELINE-GATE.md`. `ops/deploy.py` defaults to planning. It can request only the two Power Tool services in project `power-tool5`, with no shared networks/volumes. No script deploys DockFlow, Portal or company PostgreSQL, starts the old Power Tool container, or changes public routing.
+-
+-`Dockerfile` builds separate `api`, `bridge` and `worker` targets. Actual Docker builds/resource-cap runs remain pending in this environment; native evidence is labelled accordingly. Pin resolved base/image digests after the isolated Docker rehearsal.
+-
+-## Git setup — user publishes
+-
+-```bash
+-git init
+-git add .
+-git commit -m "Power Tool 5.0 dedicated pipeline candidate"
+-git tag -a v5.0.0-candidate.1 -m "Local tested candidate; production baseline and staging gates pending"
++```powershell
++$PtNode = 'C:\PowerTool\runtime\node.exe'
++Set-Location -LiteralPath $PtRelease
++& $PtNode (Join-Path (Split-Path -Parent $PtNode) 'node_modules\npm\bin\npm-cli.js') ci --omit=dev --ignore-scripts --no-audit --no-fund
++if ($LASTEXITCODE -ne 0) { throw 'Dependency install failed; stop.' }
++# Copy worker/.env.example to the protected private folder and edit it locally.
++& $PtNode .\ops\workstation-check.mjs --env "$PtPrivate\worker.env" `
++  --network --database --output "$PtPrivate\readonly-check.json"
+ ```
+ 
+-Do not add `.env`, generated keys, databases, customer records or `node_modules`. No remote or Git push was performed. DockFlow is delivered as the separate `DockFlow-4.4.5-Full-Source.zip` project.
++Do not put credentials in these commands or Git. For an explicitly approved **loopback-only** DB without TLS, the checker/launcher additionally needs `--allow-local-db-no-tls` / `-AllowLocalDatabaseWithoutTls`; remote plaintext DB connections are rejected. HTTPS verification is never bypassed.
+ 
+-Git attributes preserve exact release bytes across platforms so checksum verification still works after a clone. Normalize line endings only as a separately reviewed source change with regenerated manifests.
++## Where to go next
++
++- [Operator install, health, launch, stop and rollback checklist](docs/workstation/OPERATOR-CHECKLIST.md) — exact machine/shell for each block.
++- [Database acceptance and backup/isolated restore](docs/workstation/DATABASE-ACCEPTANCE.md).
++- [Separate Agile Wi-Fi investigation](docs/workstation/AGILE-INVESTIGATION.md).
++- [GO/NO-GO and component matrix](docs/workstation/INTEGRATION-REPORT.md).
++- [One-page implementation plan](docs/workstation/PLAN.md).
++- `evidence/workstation/` and `provenance/WORKSTATION-CHANGES.json` — current focused results and exact scope.
++
++This ZIP retains complete Candidate 3 source and its lockfile for traceability; `src/`, `api/`, `bridge/`, `compose.yml`, `Dockerfile`, SQL and worker business/transport files are not Ubuntu redeployment instructions. Historical app evidence remains in `evidence/` and prior docs; it is not new actual-site evidence. The removed main-UI pending-save banners have not been restored. Authorized support reconciles uncertain operations through the queue and company receipt ledger; **404/JOB_NOT_FOUND does not prove no commit**.
++
++Production activation remains **NO-GO** until the checklist's actual-site gates pass and the operator signs off. There is no new extended soak, global Node upgrade, DockFlow rebuild, combined-stack action, sender deployment or production activation in this work.
+--- candidate3/ops/register-worker-task.ps1
++++ workstation-kit/ops/register-worker-task.ps1
+@@ -1,14 +1,24 @@
+ # Creates ONLY a PowerTool5Worker task; default is a preview. Run on the company workstation.
+-param([Parameter(Mandatory=$true)][string]$Release,[Parameter(Mandatory=$true)][string]$PrivateEnv,[switch]$Apply)
++param([Parameter(Mandatory=$true)][string]$Release,[Parameter(Mandatory=$true)][string]$PrivateEnv,[string]$NodePath,[string]$ApprovalFile,[switch]$AllowLocalDatabaseWithoutTls,[switch]$Apply)
+ $ErrorActionPreference='Stop'
+ $name='PowerTool5Worker'
+ if(Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue){throw 'Task already exists; review its independent upgrade procedure'}
+ $script=Join-Path $Release 'ops\worker-run.ps1'
+-$args='-NoProfile -ExecutionPolicy RemoteSigned -File "'+$script+'" -Release "'+$Release+'" -PrivateEnv "'+$PrivateEnv+'"'
+-if(!$Apply){Write-Output 'Preview: would register only PowerTool5Worker; no task created or started.';Write-Output $args;exit 0}
++if (!$NodePath) {$NodePath=(Get-Command node.exe -ErrorAction Stop).Source}
++foreach ($ptPath in @($Release,$PrivateEnv,$NodePath)) {if ($ptPath -match '["\r\n]') {throw 'Unsupported quote/newline in path'}}
++$ptCheck=@('-NoProfile','-ExecutionPolicy','RemoteSigned','-File',$script,'-Release',$Release,'-PrivateEnv',$PrivateEnv,'-NodePath',$NodePath,'-CheckOnly')
++if ($AllowLocalDatabaseWithoutTls) {$ptCheck+='-AllowLocalDatabaseWithoutTls'}
++& powershell.exe @ptCheck
++if ($LASTEXITCODE -ne 0) {throw 'Configuration/source/runtime check failed. No task registered.'}
++$ptTaskArguments='-NoProfile -ExecutionPolicy RemoteSigned -File "'+$script+'" -Release "'+$Release+'" -PrivateEnv "'+$PrivateEnv+'" -NodePath "'+$NodePath+'"'
++if ($AllowLocalDatabaseWithoutTls) {$ptTaskArguments+=' -AllowLocalDatabaseWithoutTls'}
++if(!$Apply){Write-Output 'Preview: would register only PowerTool5Worker; no task created or started.';exit 0}
++if (!$ApprovalFile) {throw 'Private reviewed workstation approval file required for -Apply'}
++& $NodePath (Join-Path $Release 'ops\workstation-approval.mjs') $ApprovalFile
++if ($LASTEXITCODE -ne 0) {throw 'Workstation review gates incomplete; no task registered'}
+ # Use an explicitly chosen service identity. Never ask for credentials in source or logs.
+ $credential=Get-Credential -Message 'Dedicated Power Tool worker identity (not the DockFlow service identity)'
+-$action=New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $args -WorkingDirectory $Release
++$action=New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $ptTaskArguments -WorkingDirectory $Release
+ $trigger=New-ScheduledTaskTrigger -AtStartup
+ $settings=New-ScheduledTaskSettingsSet -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 7
+ Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $settings -User $credential.UserName -Password $credential.GetNetworkCredential().Password | Out-Null
+--- candidate3/ops/worker-run.ps1
++++ workstation-kit/ops/worker-run.ps1
+@@ -1,17 +1,24 @@
+ # Run as a dedicated least-privilege service account. No existing service is changed.
+-param([Parameter(Mandatory=$true)][string]$Release,[Parameter(Mandatory=$true)][string]$PrivateEnv)
++param([Parameter(Mandatory=$true)][string]$Release,[Parameter(Mandatory=$true)][string]$PrivateEnv,[string]$NodePath,[string]$LogDirectory,[switch]$CheckOnly,[switch]$AllowLocalDatabaseWithoutTls)
+ $ErrorActionPreference='Stop'
+ if (!(Test-Path -LiteralPath $PrivateEnv -PathType Leaf)) {throw 'Private worker configuration is missing'}
+-foreach ($line in [IO.File]::ReadAllLines($PrivateEnv)) {
+-  if ($line -match '^\s*#|^\s*$') {continue}
+-  $pair=$line.Split('=',2);if($pair.Count -ne 2 -or $pair[0] -notmatch '^(PT_[A-Z0-9_]+|PUBLIC_APP_URL|AGILE_WIFI_WEBHOOK_SECRET|NODE_EXTRA_CA_CERTS)$'){throw 'Unexpected worker environment name'}
+-  [Environment]::SetEnvironmentVariable($pair[0],$pair[1],'Process')
+-}
+-if($env:PT_DB_DATABASE -ne 'confirmation_powertool_machine'){throw 'Unexpected company database'}
+-$node=(Get-Command node.exe).Source
+-$version=& $node -p 'process.versions.node'
+-if($version -notmatch '^24\.') {throw 'Node 24 is required'}
++if (!$NodePath) { $NodePath=(Get-Command node.exe -ErrorAction Stop).Source }
++$ptVersion=& $NodePath -p 'process.versions.node'
++if ($LASTEXITCODE -ne 0) {throw 'Node runtime check failed'}
++try {$ptParsedVersion=[version]$ptVersion} catch {throw 'Node runtime version is invalid'}
++if ($ptParsedVersion.Major -ne 24 -or $ptParsedVersion.Minor -lt 22) {throw 'Node >=24.22.0 and <25 is required. Review shared-runtime impact before installing a separate company-approved Node.'}
++$ptArguments=@('--max-old-space-size=256',(Join-Path $Release 'ops\worker-entry.mjs'),'--env',$PrivateEnv)
++if ($CheckOnly) {$ptArguments+='--check-config'}
++if ($AllowLocalDatabaseWithoutTls) {$ptArguments+='--allow-local-db-no-tls'}
+ Set-Location -LiteralPath $Release
+ # Configure service/task restart-on-failure and BelowNormal priority separately; no DockFlow worker stop.
+-& $node --max-old-space-size=256 worker/main.mjs
+-exit $LASTEXITCODE
++if ($CheckOnly) {& $NodePath @ptArguments;exit $LASTEXITCODE}
++& $NodePath @ptArguments --check-config
++if ($LASTEXITCODE -ne 0) {throw 'Configuration/source check failed. No worker started.'}
++if (!$LogDirectory) {$LogDirectory=Join-Path ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($PrivateEnv))) 'logs'}
++if (!(Test-Path -LiteralPath $LogDirectory -PathType Container)) {throw 'Create an ACL-protected private logs directory first'}
++$ptStamp=[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')+'-'+$PID
++$ptQuotedArguments=@($ptArguments | ForEach-Object {if ($_ -match '["\r\n]') {throw 'Unsupported quote/newline in path'};'"'+$_+'"'})
++$ptChild=Start-Process -FilePath $NodePath -ArgumentList $ptQuotedArguments -WorkingDirectory $Release -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $LogDirectory ($ptStamp+'.out.log')) -RedirectStandardError (Join-Path $LogDirectory ($ptStamp+'.err.log'))
++try {$ptChild.PriorityClass='BelowNormal';$ptChild.WaitForExit();$ptChild.Refresh();$ptExitCode=$ptChild.ExitCode} finally {if (!$ptChild.HasExited) {Stop-Process -Id $ptChild.Id -ErrorAction SilentlyContinue}}
++exit $ptExitCode

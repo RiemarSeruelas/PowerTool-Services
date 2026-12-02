@@ -1,0 +1,54 @@
+{
+  "name": "power-tool",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run start:bridge\" \"npm run start\" \"npm run client\"",
+    "client": "vite --host 0.0.0.0",
+    "server": "node server/index.js",
+    "build": "vite build",
+    "test:fallback": "node scripts/offline-fallback-test.mjs",
+    "test:strict": "node scripts/postgres-only-test.mjs",
+    "test:strict-server": "node scripts/postgres-only-server-test.mjs",
+    "test:agile-webhook": "node scripts/agile-wifi-webhook-test.mjs",
+    "test:audit": "node scripts/access-audit-test.mjs",
+    "test:path-prefix": "node scripts/path-prefix-test.mjs",
+    "test:migration": "node scripts/migration-test.mjs",
+    "test:postgres": "node scripts/postgres-store-test.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "start": "node api/gateway.mjs",
+    "start:bridge": "node bridge/server.mjs",
+    "start:worker": "node worker/main.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:legacy": "node scripts/run-legacy-tests.mjs",
+    "test:staging": "node scripts/staging.mjs",
+    "test:soak": "node scripts/soak.mjs --seconds 1800"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "html5-qrcode": "^2.3.8",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.468.0",
+    "nanoid": "^5.1.5",
+    "pg": "^8.22.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vite": "^7.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10",
+    "@sparticuz/chromium": "158.0.0",
+    "embedded-postgres16": "npm:embedded-postgres@16.15.0-beta.19",
+    "pg-mem": "^3.0.14",
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=24.22.0 <25"
+  }
+}

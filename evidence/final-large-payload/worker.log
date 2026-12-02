@@ -1,0 +1,3 @@
+{"timestamp":"2026-11-27T17:13:28.993Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+{"timestamp":"2026-11-27T17:13:34.813Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"d196436d-2415-4713-a0db-8da0488fd10d","method":"POST","path":"/api/requests","status":201,"durationMs":1313}
+{"timestamp":"2026-11-27T17:13:38.493Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"963bd0c0-132c-4adb-9213-b1c2ddeece9d","method":"POST","path":"/api/requests","status":400,"durationMs":30}

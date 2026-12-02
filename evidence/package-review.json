@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "Source and evidence packaging review only; no secrets or live environments inspected",
+  "productionChanged": false,
+  "generatedDataExcluded": [
+    "node_modules",
+    "dist",
+    "database files",
+    "queue WAL/SHM",
+    "private env",
+    "image layers",
+    "caches",
+    "temporary native clusters"
+  ],
+  "unchangedDockflowApplicationFiles": 268,
+  "expectedPendingProductionGates": [
+    "Current stopped Power Tool source/runtime baseline",
+    "Fresh live DockFlow no-op inventory",
+    "Docker builds and cgroup resource staging",
+    "Actual Windows service and trusted outbound HTTPS/WAN",
+    "Company PostgreSQL version/schema/grants and private backup/restore",
+    "Actual narrow public routing and legacy rollback target"
+  ]
+}

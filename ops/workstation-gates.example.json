@@ -1,0 +1,16 @@
+{
+  "status": "NO-GO",
+  "manifestSha256": "",
+  "reviewedAtUtc": "",
+  "actualWorkstationSourceMatched": false,
+  "dockflowNoOpBaselineSaved": false,
+  "companyDatabaseReadOnlyPassed": false,
+  "backupAndIsolatedRestorePassed": false,
+  "additiveSchemaAndGrantsReviewed": false,
+  "stagingFunctionsAndReplayPassed": false,
+  "actualWindowsHttpsWorkerAuthPassed": false,
+  "workstationCapacityReviewed": false,
+  "uncertainOperationsReconciled": false,
+  "operatorAuthorizedRegistration": false,
+  "evidenceReferences": []
+}

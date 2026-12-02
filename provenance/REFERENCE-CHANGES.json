@@ -1,0 +1,533 @@
+{
+  "baseline": "historical13.3.1; verified active baseline unavailable",
+  "changes": [
+    {
+      "path": ".dockerignore",
+      "referenceSha256": "95135d0be2ad2495002724d64bed6d0e5291a494a2382781fcb5f3930d0b9207",
+      "candidateSha256": "9793a3a5b4335c6c917869a7cceda3a0f5c827348d2bd5a3f79d0f3f8263feb7",
+      "change": "modified"
+    },
+    {
+      "path": ".env.example",
+      "referenceSha256": null,
+      "candidateSha256": "1ec5c61d0cfaa55df7a3565a9179eb2a133cbc61495df5ddacdf46f3b328ad76",
+      "change": "added"
+    },
+    {
+      "path": ".gitattributes",
+      "referenceSha256": null,
+      "candidateSha256": "d436b96214749795070b5b6fdbb323af961737d02fe43e5c5e27427fd59a8bd1",
+      "change": "added"
+    },
+    {
+      "path": ".github/workflows/power-tool.yml",
+      "referenceSha256": null,
+      "candidateSha256": "a127c2afa99761ded99537b55b1a5d1aac6a8058a6dc87591c14635b90380019",
+      "change": "added"
+    },
+    {
+      "path": ".gitignore",
+      "referenceSha256": null,
+      "candidateSha256": "657b03bcf97d117f741fcf31da808706579f6f74b0aa0a3d082a8bcdc3764bbf",
+      "change": "added"
+    },
+    {
+      "path": "Dockerfile",
+      "referenceSha256": "8b4f02611bfa443899a3423f896376edfeba58e21ddee4efc537a781afe22c95",
+      "candidateSha256": "b9730a0f136c4f65bf72ff4a52d3d972abf90cd9660f0245f40e1bd177364c89",
+      "change": "modified"
+    },
+    {
+      "path": "README.md",
+      "referenceSha256": null,
+      "candidateSha256": "524550462bfbecf0ba56670eaaf99a02bd41f776eae2cec9921cb8d3b3248be0",
+      "change": "added"
+    },
+    {
+      "path": "VERSION",
+      "referenceSha256": null,
+      "candidateSha256": "0dc9619715941d7b678f20a8331aff9930dc094855b0617c401ea44f7fae96c2",
+      "change": "added"
+    },
+    {
+      "path": "api/gateway.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "3f3ec8402b62f5ccc8ce885798b0fa097b4dcc9e7afcf4a54c5d9423b8fb4b6b",
+      "change": "added"
+    },
+    {
+      "path": "api/legacy-proxy.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "6117f29ec2ddc30c0c9f22ab41fb5c9955f9944f7416c174899cec471a0f340f",
+      "change": "added"
+    },
+    {
+      "path": "bridge/queue.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "1efb34648434b22f45d62efe7b45c2ae4b107a6f69fe95132098689b704fdd48",
+      "change": "added"
+    },
+    {
+      "path": "bridge/server.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "98d4c257a787f04f4891280f43b3b1e8f803426650d8e963b8d0b9d648d75d92",
+      "change": "added"
+    },
+    {
+      "path": "compose.rollback.example.yml",
+      "referenceSha256": null,
+      "candidateSha256": "97283d12d9a50e6ff651205801ec6f97b372abad2cbd41edf4944a73279b4425",
+      "change": "added"
+    },
+    {
+      "path": "compose.yml",
+      "referenceSha256": null,
+      "candidateSha256": "cb815a873163883fa833c41d9e201da38b53e6083f19b70b498b75e7c60b7d02",
+      "change": "added"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "referenceSha256": null,
+      "candidateSha256": "a91999b9acd1e9fcc779e26fc9962b2d4735c532362644f7a103bae9b3671e1e",
+      "change": "added"
+    },
+    {
+      "path": "docs/BASELINE-GATE.md",
+      "referenceSha256": null,
+      "candidateSha256": "ea2a18428db048d9196acdb898c3ceb8a24dd6da9874a6aba0f2e44f3c858b91",
+      "change": "added"
+    },
+    {
+      "path": "docs/CONFIGURATION.md",
+      "referenceSha256": null,
+      "candidateSha256": "389b463286364ac3e0a2ce88bbf290299a839e0275e5be1fe9974d17c01bbc35",
+      "change": "added"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "referenceSha256": null,
+      "candidateSha256": "3482696e56e11eec83608fba9ee52b08bce56d45980e827f19b7d87c5b05e0d2",
+      "change": "added"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "referenceSha256": null,
+      "candidateSha256": "258c6dc0170954cfc0ba7139191adf1d428c27e1ad00072a6f53c94ded3f9009",
+      "change": "added"
+    },
+    {
+      "path": "docs/DEVELOPMENT-HISTORY.md",
+      "referenceSha256": null,
+      "candidateSha256": "9fac1fafa5af88791104d50c3e3f83f171232b65599b6525a0ccac3b308b9b47",
+      "change": "added"
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "referenceSha256": null,
+      "candidateSha256": "4db797775cb697f7b0f63158da979f54102ac6f1149c1ed39fd860985187a564",
+      "change": "added"
+    },
+    {
+      "path": "docs/REQUIREMENTS-MATRIX.md",
+      "referenceSha256": null,
+      "candidateSha256": "7a63108e49ea0f2174a98e3ba99faa4751dba3115bd88a800a603dc35b6b28b9",
+      "change": "added"
+    },
+    {
+      "path": "docs/ROLLBACK.md",
+      "referenceSha256": null,
+      "candidateSha256": "2fa76aba68c33b3679ac603d4f91f6838af54179f3d1c49b66293bd218871444",
+      "change": "added"
+    },
+    {
+      "path": "docs/STAGING.md",
+      "referenceSha256": null,
+      "candidateSha256": "aa9392b021f0c3e94a94729bd8ec7883d4722b0fae6d92ea47afefbfcde0f6b5",
+      "change": "added"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "referenceSha256": null,
+      "candidateSha256": "e6d550ec49e07a35f8e3d7ecb0e55e8f45aca0a6f288ba625b54858cd13869a6",
+      "change": "added"
+    },
+    {
+      "path": "docs/architecture.png",
+      "referenceSha256": null,
+      "candidateSha256": "2f2b2c8b7a4b634a4446900f0982a9474f3fefa66b3c68734297880e477718d5",
+      "change": "added"
+    },
+    {
+      "path": "docs/architecture.svg",
+      "referenceSha256": null,
+      "candidateSha256": "26a78cfd56c72ca5f523ab4bbd35c81cf69d948349b5f4e0c3ed1b0b9678409d",
+      "change": "added"
+    },
+    {
+      "path": "ops/build-images.sh",
+      "referenceSha256": null,
+      "candidateSha256": "6efdc21c59951437673886a0029843208b0a1a4f231eec92e3efa76823a6bb45",
+      "change": "added"
+    },
+    {
+      "path": "ops/build-review-report.py",
+      "referenceSha256": null,
+      "candidateSha256": "7bb4f2b9181932b25979d528cbea1894cd1c8dd392c69325e97f2fe3d5b4c5b0",
+      "change": "added"
+    },
+    {
+      "path": "ops/company-baseline-readonly.sql",
+      "referenceSha256": null,
+      "candidateSha256": "e2877d1ff91507a693a03c969d9738c2341172a2df989af34f11d7ae8c5daafb",
+      "change": "added"
+    },
+    {
+      "path": "ops/control.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "0d4d5a6912e648a4be092cbba8a7a7b0b4b8cff246826d55145c2ebe24fab7c4",
+      "change": "added"
+    },
+    {
+      "path": "ops/deploy.py",
+      "referenceSha256": null,
+      "candidateSha256": "706ca28871373d55cb0722517e293be41f32c95845785181c4504c593cecd9ff",
+      "change": "added"
+    },
+    {
+      "path": "ops/generate-private-env.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "d61f47a9fdb860ece75ec5b4a6cc9f6be6c9c69f4a84bd5922a5ec510c53f9cb",
+      "change": "added"
+    },
+    {
+      "path": "ops/inventory-readonly.py",
+      "referenceSha256": null,
+      "candidateSha256": "d03c8b82125d5a2b027c4f83358e24af8affaa6a04c7f2e571ed0818e18aee13",
+      "change": "added"
+    },
+    {
+      "path": "ops/package-source.py",
+      "referenceSha256": null,
+      "candidateSha256": "aa07df7c744559f33fee42bc0eb686fbae4e0d28de56438fae5beb730b64e735",
+      "change": "added"
+    },
+    {
+      "path": "ops/register-worker-task.ps1",
+      "referenceSha256": null,
+      "candidateSha256": "2e1d660dce0b3a498ca0bd4cbe84b302312b7eddcdd6be36c00c66cec19c2616",
+      "change": "added"
+    },
+    {
+      "path": "ops/release-gates.example.json",
+      "referenceSha256": null,
+      "candidateSha256": "cef56a4f713f30080879236bc7c75e035b46ec63365c51c155058b97a966663c",
+      "change": "added"
+    },
+    {
+      "path": "ops/verify-release.py",
+      "referenceSha256": null,
+      "candidateSha256": "99ccac92946b53d0847bcd7cfafebfe498399fb7527f75dbb25e75df4418c664",
+      "change": "added"
+    },
+    {
+      "path": "ops/watch-status.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "0430e4196a3bd9fcc150a7ecb95a8632b95dfb3e3a5c70e0f8ff9ee9862e1acc",
+      "change": "added"
+    },
+    {
+      "path": "ops/worker-run.ps1",
+      "referenceSha256": null,
+      "candidateSha256": "ef1f5790389da67fd178ad5a30bf35538a02d91670fef5158037a85d4459cb6c",
+      "change": "added"
+    },
+    {
+      "path": "package-lock.json",
+      "referenceSha256": "31726bb0d2dff723536bcf58cbd60bdfd75f55da1cea70914b28d234ad3584d1",
+      "candidateSha256": "5b16693cd200ef364db5f57b594ad339ef2d55676c325e64c714bbd5a6eaadf4",
+      "change": "modified"
+    },
+    {
+      "path": "package.json",
+      "referenceSha256": "572acf066ded58901f92380c8ab9affef131468a8da87aa52b7afff1a044dbd9",
+      "candidateSha256": "86506150cc8fb8418bc3af4eb2eb3a6dfa703662cd9d54557630a2f4199d1b2c",
+      "change": "modified"
+    },
+    {
+      "path": "scripts/backup-restore.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "cfab43dcaad8729f62ba47f07199350f24a49d4268cc293c63576e9e66ff2247",
+      "change": "added"
+    },
+    {
+      "path": "scripts/browser.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "b4ab01adc9319022caf7140179ab80e3166d1ec022d98b7b2206453f013ce45e",
+      "change": "added"
+    },
+    {
+      "path": "scripts/faults.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "94bba4d7acf2e73872795c061b1c3ac0dcda4b0b4a8704d351b4a7df31f3ac3c",
+      "change": "added"
+    },
+    {
+      "path": "scripts/isolation.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "161f5db5669e720de08ed7a9f051c4ece201e4d7725d652657388778febea4a5",
+      "change": "added"
+    },
+    {
+      "path": "scripts/large-payload.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "66114305f70de0df1c6550d00ab2a5ca261e5e83f9efcd962f7cd12b037a7d4c",
+      "change": "added"
+    },
+    {
+      "path": "scripts/network-fault.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "bdbdde7a3fe3409beae44855ef783b49c30fac443f8f5c921ef869e552540810",
+      "change": "added"
+    },
+    {
+      "path": "scripts/profile-before-after.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "99109d3603dcdc0688422a72734dc88af056cfd1c6f570d76cedd9d670d11336",
+      "change": "added"
+    },
+    {
+      "path": "scripts/query-plans.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "b4fb292ecfb7c9ca4ddd9d20a900b9c5428269808ab1631829a2f903c8c4119b",
+      "change": "added"
+    },
+    {
+      "path": "scripts/run-legacy-tests.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "db916e3e3fe2888ec396a42c1c80396fb0959391ae5e4c3828d452443180f962",
+      "change": "added"
+    },
+    {
+      "path": "scripts/semantic-parity.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "42b0b310476ee873c989eeca300cd9ce4d9d1ee11a1e18afa683bb1ef6337c40",
+      "change": "added"
+    },
+    {
+      "path": "scripts/serve-synthetic.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "1179e9dcbfe3407b1d64b30cecaff2a035b252da04bd8479949dff80b81a8f6c",
+      "change": "added"
+    },
+    {
+      "path": "scripts/soak.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "75eb89d9827569609d86e72766e1f87adb89d4bce3af1c29bc9a724919136cd5",
+      "change": "added"
+    },
+    {
+      "path": "scripts/staging.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "79ae119b3c14a6443b216410b7ae32ca150aab9b4077e3b7d4dec7b99e0ec151",
+      "change": "added"
+    },
+    {
+      "path": "scripts/stress.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "a5e47710a5b79e4ac8d0772d45ac7edf1a5a65be22882a53ff5931673e63d430",
+      "change": "added"
+    },
+    {
+      "path": "server/company-integration-logging.js",
+      "referenceSha256": "a8e9b376608dcc8b6aad0ea18ed2c2b9f3828382234c4ac6c9ce0f38edb3675c",
+      "candidateSha256": "a89ecb6ee8b942606efd2b8ffcc1112c88a6adcceb94e8a245d8468cedd22f20",
+      "change": "modified"
+    },
+    {
+      "path": "server/index.js",
+      "referenceSha256": "a88d31d9db043be8f038f007ea7ab8b5fd1eee8de22c7dd21a6fae03eb7a4c2e",
+      "candidateSha256": "0867e44cc1877526fcfb020e3ee3b16f626c2d9c80ffec998beb582ceae8bdd1",
+      "change": "modified"
+    },
+    {
+      "path": "shared/protocol.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "c7b193e98fe3102237e749b5c195bd934358a769954323f0b582a1de3db0b38b",
+      "change": "added"
+    },
+    {
+      "path": "shared/result-codec.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "0cfb060b19e20a6ef36bde2aae1bae069f349d1f8e7d9f660db60743a3906d65",
+      "change": "added"
+    },
+    {
+      "path": "sql/001-power-tool-pipeline.sql",
+      "referenceSha256": null,
+      "candidateSha256": "673e44de9480e7f8daaab70a4edffbd67db0fc2d951832dfed9313e3e645857f",
+      "change": "added"
+    },
+    {
+      "path": "sql/002-optional-query-indexes.sql",
+      "referenceSha256": null,
+      "candidateSha256": "3e517e027db291f8febd9cbb48115d0e6b8db840deb9567c49ea8a89dfcdcd3c",
+      "change": "added"
+    },
+    {
+      "path": "src/App.jsx",
+      "referenceSha256": "28370f41a92a271d887024e8e0fd94eadcf3acba3212ed0e30163926c84eb57e",
+      "candidateSha256": "2513d3c7836df79566e68dc3655cbeb3a6d03d7f31d3a361088f3a7b03188984",
+      "change": "modified"
+    },
+    {
+      "path": "src/api.js",
+      "referenceSha256": "6e5ae064ee7eea63855a118c2ba3f6b06a6e97fad675057ea0c93792c02511eb",
+      "candidateSha256": "e241c5fb66218fb3057ac177b4eb891745d019d6ccd42cbc15ec6e94371cee7c",
+      "change": "modified"
+    },
+    {
+      "path": "src/styles.css",
+      "referenceSha256": "54bd7b0010b68aeabf54ba7055d3c027c752d75e34e9004afc2ba51e78c4bd1c",
+      "candidateSha256": "88bd430ca037cf156cc9413cc009d76590dce7d5ba4ad2b73ab48e3925b82248",
+      "change": "modified"
+    },
+    {
+      "path": "src/transport.js",
+      "referenceSha256": null,
+      "candidateSha256": "7e46d9c286971818b381887d7bced9391f57b5c026f3e95a0404ddb813a06e85",
+      "change": "added"
+    },
+    {
+      "path": "tests/browser-transport.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "c6cc994e60f81a2cc37b3e03fbc406d7d3c4ae88e8cbf91015dd7d7ebcf9ad22",
+      "change": "added"
+    },
+    {
+      "path": "tests/execution-timeout.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "e6b1b225af884c606331a00c8368f882c312c873fa454dd440c0f5788777f731",
+      "change": "added"
+    },
+    {
+      "path": "tests/fixtures/company.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "a0a9bf51fd72f1a1523ba064d2fbdd80a2fbaecb1d65a2d0f514b51c2c515205",
+      "change": "added"
+    },
+    {
+      "path": "tests/fixtures/native.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "90b9ca228bb1e5721fcf22c8378b16645497dbbce5c79562955093a1dfbcbff7",
+      "change": "added"
+    },
+    {
+      "path": "tests/fixtures/process-stack.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "59dcd9d40503efc55cf97a0468955ed77edb429e96e1bd0f5c28d7ea7af95b15",
+      "change": "added"
+    },
+    {
+      "path": "tests/fixtures/stack.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "8cae9b275a7b2164656a38df2125f881c9d348ab8cd46d15b8dd5e766a4472f6",
+      "change": "added"
+    },
+    {
+      "path": "tests/functional.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "7187a195a69cf6fc9a22972339fffbee2f7bf0e9ce9c2ae42fc49ace390ec67e",
+      "change": "added"
+    },
+    {
+      "path": "tests/initial-flow.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "f186c527fac6848cb024fd335935855484ac94113153c9ec27d10b7ec1923e7d",
+      "change": "added"
+    },
+    {
+      "path": "tests/native-flow.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "bed7837262565400a1c0a9cd591fc38407408c97598ce297b286dc897d40a7d8",
+      "change": "added"
+    },
+    {
+      "path": "tests/operator-guards.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "efc9dd7045ef9c752f4a531270b3858193db82da3e0ed4e4e423fcd8a7020953",
+      "change": "added"
+    },
+    {
+      "path": "tests/queue.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "ad2ffe94601c0a29e3334d95992432c18c443b066fdef657aff2e604a2dd64e4",
+      "change": "added"
+    },
+    {
+      "path": "tests/resilience.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "5076c6f6ea32820113f58f7038896544bb07b65d062dcdff13a5b6934fce1041",
+      "change": "added"
+    },
+    {
+      "path": "tests/result-codec.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "5c0ff5f69d915a5e4cca092df4b895dde3c4f76217444d6a0126bd08cdbdd54c",
+      "change": "added"
+    },
+    {
+      "path": "tests/rollback.test.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "daa315071ac0d7ff1e42088b3767c61e12fc9eefd07ef72861e7d63d8abb4a9a",
+      "change": "added"
+    },
+    {
+      "path": "vite.config.js",
+      "referenceSha256": "085a47e5573c2b376a72f65cbdfefb765fde25dfe9811ece031a8eb1efbf9192",
+      "candidateSha256": "0506285a715d02534f127e11b03fb3126a342544fe68ac89efa51ebbeb2f5d16",
+      "change": "modified"
+    },
+    {
+      "path": "worker/.env.example",
+      "referenceSha256": null,
+      "candidateSha256": "39c700dee4cff3beb3eb31139dfb6e49f2a58053fcd60425a3f92b1407dabd0a",
+      "change": "added"
+    },
+    {
+      "path": "worker/audit.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "c6b6d756d6c052a068131526221d7c03ca2189e832c9bd3a03b4f5695f004fc0",
+      "change": "added"
+    },
+    {
+      "path": "worker/context.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "1a0b876ab73c180ea2ff401c8375741ed8ac69f95bab5c613508a58d9d2265a9",
+      "change": "added"
+    },
+    {
+      "path": "worker/executor.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "9a706bc0130211750ce61898d4e1c6744ca2b79bc8bd281146a558a6f8894946",
+      "change": "added"
+    },
+    {
+      "path": "worker/main.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "7443b55521dafe79570d3920fcf8564cf89cb0e60496a605e53226f5fc59068d",
+      "change": "added"
+    },
+    {
+      "path": "worker/store.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "52dbfa45ae2715ef66e839e7d504d69db37ee088e3f159a0397370b639be0687",
+      "change": "added"
+    },
+    {
+      "path": "worker/usage.mjs",
+      "referenceSha256": null,
+      "candidateSha256": "546187225ca06c9a8b0bc98df0d5a389073ea1f7adc20fb0cc68f39d5a3404a0",
+      "change": "added"
+    }
+  ]
+}

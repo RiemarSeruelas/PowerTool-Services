@@ -1,0 +1,10 @@
+{
+  "workstationPackage": "integration-1",
+  "basedOn": "5.0.0-candidate.3",
+  "candidate3ArchiveSha256": "12b8bbee8bf0b9b1503e797d70ab8e2f9fe3ca1f8bf2c5595868be99a73deb9e",
+  "dockflowServicesArchiveSha256": "4e0b9d9e35b690cdaf9cf8e59b68af1e20605da88599319f14dc93540f4fd4f0",
+  "ubuntuApplicationUpdate": false,
+  "transportReimplemented": false,
+  "productionContacted": false,
+  "productionChanged": false
+}

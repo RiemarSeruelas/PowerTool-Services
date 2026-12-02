@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b5874"/></marker></defs>
+<rect width="1100" height="650" fill="#f5f7fa"/><g font-family="Arial,sans-serif" fill="#172b40">
+<text x="40" y="46" font-size="27" font-weight="bold">Power Tool 5.0 · separate pipeline</text>
+<text x="40" y="72" font-size="15">Candidate only · local synthetic testing · no production deployment</text>
+<rect x="320" y="108" width="735" height="205" rx="16" fill="#e5effa" stroke="#a6bbd3"/>
+<text x="344" y="137" font-size="17" font-weight="bold">Ubuntu · independent project power-tool5</text>
+<rect x="40" y="174" width="220" height="90" rx="12" fill="white" stroke="#97abc1"/>
+<text x="65" y="207" font-size="18" font-weight="bold">Existing browser UI</text><text x="65" y="234" font-size="15">/power-tool/ · roles + QR</text>
+<rect x="350" y="164" width="270" height="110" rx="12" fill="white" stroke="#97abc1"/>
+<text x="373" y="198" font-size="18" font-weight="bold">Power Tool API</text><text x="373" y="225" font-size="15">Signed sessions · bounded reads</text><text x="373" y="250" font-size="15">Stable operation IDs · pending UI</text>
+<rect x="716" y="164" width="310" height="110" rx="12" fill="white" stroke="#97abc1"/>
+<text x="739" y="198" font-size="18" font-weight="bold">Power Tool queue</text><text x="739" y="225" font-size="15">8 jobs · leases · scoped keys</text><text x="739" y="250" font-size="15">Encrypted SQLite WAL · own volume</text>
+<path d="M260 218 H347" fill="none" stroke="#3b5874" stroke-width="2" marker-end="url(#a)"/>
+<path d="M620 218 H712" fill="none" stroke="#3b5874" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="375" width="735" height="170" rx="16" fill="#e6f2ed" stroke="#a3bdb1"/>
+<text x="344" y="403" font-size="17" font-weight="bold">Company workstation / existing private PostgreSQL</text>
+<rect x="350" y="424" width="270" height="90" rx="12" fill="white" stroke="#9bb3a8"/>
+<text x="373" y="455" font-size="18" font-weight="bold">PowerTool5Worker</text><text x="373" y="484" font-size="15">One operation · pool 2 · own task</text>
+<rect x="716" y="424" width="310" height="90" rx="12" fill="white" stroke="#9bb3a8"/>
+<text x="737" y="453" font-size="16" font-weight="bold">confirmation_powertool_machine</text><text x="737" y="481" font-size="15">power_tool + PT receipt/audit schema</text>
+<path d="M620 468 H712" fill="none" stroke="#3b5874" stroke-width="2" marker-end="url(#a)"/>
+<path d="M350 468 H290 V330 H484 V277" fill="none" stroke="#3b5874" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="339" font-size="15">Workstation-initiated HTTPS</text><text x="500" y="359" font-size="14">No exposed corporate DB port</text>
+<rect x="40" y="375" width="220" height="170" rx="12" fill="#edf0f4" stroke="#acb7c4"/>
+<text x="62" y="412" font-size="18" font-weight="bold">DockFlow 4.4.5 LIVE</text><text x="62" y="446" font-size="15">Separate queue / worker</text><text x="62" y="475" font-size="15">No service changes</text><text x="62" y="505" font-size="15">No PT5 job routing here</text>
+<text x="40" y="590" font-size="16" font-weight="bold">Still shared physically:</text><text x="236" y="590" font-size="15">host, domain/TLS, workstation and DB server resources — subject to baseline verification.</text>
+<text x="40" y="619" font-size="15">Actual live configuration, Docker caps and Windows/HTTPS acceptance remain production release gates.</text></g></svg>

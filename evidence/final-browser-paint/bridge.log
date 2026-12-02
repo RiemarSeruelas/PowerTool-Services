@@ -1,0 +1,1 @@
+{"event":"power_tool.bridge.error","error":"JOB_NOT_FOUND","code":"JOB_NOT_FOUND","correlationId":"ac46298c-69ca-49e2-b961-fd6a2162f39e","stage":"bridge","jobId":null,"operation":"POST /v1/operations/:id/ack","durationMs":2,"reason":"JOB_NOT_FOUND"}

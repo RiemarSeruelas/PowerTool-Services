@@ -1,0 +1,23 @@
+
+npm ci --ignore-scripts --no-audit --no-fund
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 225 packages in 5s
+
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> power-tool@5.0.0 build
+> vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 1613 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:   0.29 kB
+dist/assets/index-CFN2FYtB.css   51.93 kB │ gzip:  10.07 kB
+dist/assets/jsQR-CqyFubD9.js    130.72 kB │ gzip:  47.46 kB
+dist/assets/index-oA_yRL8E.js   291.21 kB │ gzip:  88.39 kB
+dist/assets/index-C1UiaD7C.js   375.14 kB │ gzip: 110.56 kB
+✓ built in 2.82s

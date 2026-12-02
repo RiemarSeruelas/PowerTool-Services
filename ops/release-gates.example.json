@@ -1,0 +1,16 @@
+{
+  "status": "NO-GO",
+  "manifestSha256": "",
+  "candidateImages": {"power-tool-api": "", "power-tool-bridge": ""},
+  "actualPowerToolBaselineVerified": false,
+  "dockflow445NoopVerified": false,
+  "companySchemaAndGrantsVerified": false,
+  "backupRestoreVerified": false,
+  "dockerResourceStagingPassed": false,
+  "workstationServiceStagingPassed": false,
+  "routingReviewed": false,
+  "rollbackRehearsed": false,
+  "userAuthorizedThisWindow": false,
+  "tenSessionSoakSeconds": 0,
+  "evidenceReferences": []
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "requestBytes": 18000043,
+  "durationIncludingReplayMs": 8207.276253,
+  "peakRssBytes": {
+    "api": 390098944,
+    "bridge": 430624768,
+    "worker": 439480320
+  },
+  "checks": [
+    "existing total photo limit preserved",
+    "exact replay without duplicate record",
+    "oversized individual photo rejected"
+  ]
+}

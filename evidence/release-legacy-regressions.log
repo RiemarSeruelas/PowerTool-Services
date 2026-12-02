@@ -1,0 +1,32 @@
+
+Legacy reference regression: scripts/offline-fallback-test.mjs
+[PostgreSQL] Imported JSON database: categories=2 requests=1 items=0 accounts=2
+[Database] PostgreSQL connected (schema app).
+[Database] PostgreSQL connected (schema app).
+Offline fallback test passed: startup, local writes, session recovery, disconnect fallback, and PostgreSQL resynchronization are preserved.
+
+Legacy reference regression: scripts/postgres-only-test.mjs
+[PostgreSQL] Initialized PostgreSQL: categories=2 requests=0 items=0 accounts=2
+[Database] PostgreSQL connected (schema app).
+PostgreSQL-only test passed: no local Power Tool data copy is created during startup, writes, or outages.
+
+Legacy reference regression: scripts/postgres-only-server-test.mjs
+PostgreSQL-only server test passed: database outages return 503 and leave no local data copy.
+
+Legacy reference regression: scripts/agile-wifi-webhook-test.mjs
+Agile WiFi webhook test passed in reported-ip mode.
+
+Legacy reference regression: scripts/access-audit-test.mjs
+[Access audit] DigitalOcean PostgreSQL logging enabled (schema Dockflow).
+Access audit test passed: visits, verified identity, logout state, and deduplicated usage events persist in PostgreSQL.
+
+Legacy reference regression: scripts/path-prefix-test.mjs
+Path-prefix test passed: page, assets, API, and direct QR routes work under /power-tool/.
+
+Legacy reference regression: scripts/migration-test.mjs
+Migration test passed: v12 preserves Builder content, basic/specific review categories, automatic decisions, records, accounts, renewal history, legacy images, and protected credentials.
+
+Legacy reference regression: scripts/postgres-store-test.mjs
+[PostgreSQL] Imported JSON database: categories=2 requests=1 items=1 accounts=2
+[Database] PostgreSQL connected (schema app).
+PostgreSQL store test passed: JSON import, normalized persistence, pooled health check, concurrent inserts, deduplicated usage, one-row visitor sessions in app.power_tool_logs, and targeted deletion are preserved.

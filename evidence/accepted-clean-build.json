@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "productionChanged": false,
+  "cleanDirectory": true,
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "lockSha256": "5b16693cd200ef364db5f57b594ad339ef2d55676c325e64c714bbd5a6eaadf4",
+  "dist": {
+    "dist/assets/index-C1UiaD7C.js": "47683bbefae1b1ff053ac4a87cb699643df26a60c0bd7ba4b39ccebbcc6d0c60",
+    "dist/assets/index-CFN2FYtB.css": "b74b0786d280de1544923626954ea75f836db9b1000c8c924a7af5daa6efa661",
+    "dist/assets/index-oA_yRL8E.js": "12f4bd6d25c05807ed7662804e128ebd1c476cea082553ac028ec4e5562b6df3",
+    "dist/assets/jsQR-CqyFubD9.js": "89254085d0ff443e74703629d3b4d1c7c2e87bbb0401bdf2fe2cbaf959a1a8b0",
+    "dist/index.html": "c19cb613b9d5e5a1227f3849a55c2984c363c1de8e0ee37280ecfc62d3cae8da"
+  }
+}

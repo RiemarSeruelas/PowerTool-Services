@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "actualOutageSeconds": 65.094,
+  "connectionAttempts": 9,
+  "sameWorkerProcess": true,
+  "checks": [
+    "actual 60s relay connection cut",
+    "worker remains running with bounded exponential jitter retries",
+    "liveness independent and readiness degraded",
+    "automatic recovery after connection returns"
+  ]
+}

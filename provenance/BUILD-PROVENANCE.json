@@ -1,0 +1,93 @@
+{
+  "release": "5.0.0-candidate.1",
+  "sourceRevision": "Archive-based reconstruction; no upstream commit supplied",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "dependencyLockSha256": "5b16693cd200ef364db5f57b594ad339ef2d55676c325e64c714bbd5a6eaadf4",
+  "dependencyVersions": {
+    "express": "5.2.1",
+    "pg": "8.23.1",
+    "react": "19.2.7",
+    "vite": "7.3.6",
+    "playwright": "1.62.1",
+    "embedded-postgres16": "16.15.0-beta.19"
+  },
+  "nativePostgres": "16.15",
+  "browser": "Chromium supplied by pinned @sparticuz/chromium158.0.0, tested with Playwright1.62.1",
+  "docker": {
+    "status": "NOT BUILT OR EXECUTED",
+    "base": "node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53",
+    "baseOrigin": "Already supplied original release Dockerfile evidence; still requires isolated Docker build verification",
+    "candidateImageIds": null
+  },
+  "productionContacted": false,
+  "gitPushed": false,
+  "executionHost": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.57",
+    "architecture": "x86_64",
+    "docker": "Not available; Ubuntu Docker/Windows/WAN acceptance is pending"
+  },
+  "cleanBuild": {
+    "status": "passed",
+    "commands": [
+      {
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "productionChanged": false,
+    "cleanDirectory": true,
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "lockSha256": "5b16693cd200ef364db5f57b594ad339ef2d55676c325e64c714bbd5a6eaadf4",
+    "dist": {
+      "dist/assets/index-C1UiaD7C.js": "47683bbefae1b1ff053ac4a87cb699643df26a60c0bd7ba4b39ccebbcc6d0c60",
+      "dist/assets/index-CFN2FYtB.css": "b74b0786d280de1544923626954ea75f836db9b1000c8c924a7af5daa6efa661",
+      "dist/assets/index-oA_yRL8E.js": "12f4bd6d25c05807ed7662804e128ebd1c476cea082553ac028ec4e5562b6df3",
+      "dist/assets/jsQR-CqyFubD9.js": "89254085d0ff443e74703629d3b4d1c7c2e87bbb0401bdf2fe2cbaf959a1a8b0",
+      "dist/index.html": "c19cb613b9d5e5a1227f3849a55c2984c363c1de8e0ee37280ecfc62d3cae8da"
+    }
+  },
+  "acceptedSoakSourceSha256": {
+    "api/gateway.mjs": "3f3ec8402b62f5ccc8ce885798b0fa097b4dcc9e7afcf4a54c5d9423b8fb4b6b",
+    "api/legacy-proxy.mjs": "6117f29ec2ddc30c0c9f22ab41fb5c9955f9944f7416c174899cec471a0f340f",
+    "bridge/queue.mjs": "1efb34648434b22f45d62efe7b45c2ae4b107a6f69fe95132098689b704fdd48",
+    "bridge/server.mjs": "98d4c257a787f04f4891280f43b3b1e8f803426650d8e963b8d0b9d648d75d92",
+    "worker/main.mjs": "7443b55521dafe79570d3920fcf8564cf89cb0e60496a605e53226f5fc59068d",
+    "worker/executor.mjs": "9a706bc0130211750ce61898d4e1c6744ca2b79bc8bd281146a558a6f8894946",
+    "worker/store.mjs": "52dbfa45ae2715ef66e839e7d504d69db37ee088e3f159a0397370b639be0687",
+    "worker/context.mjs": "1a0b876ab73c180ea2ff401c8375741ed8ac69f95bab5c613508a58d9d2265a9",
+    "worker/audit.mjs": "c6b6d756d6c052a068131526221d7c03ca2189e832c9bd3a03b4f5695f004fc0",
+    "worker/usage.mjs": "546187225ca06c9a8b0bc98df0d5a389073ea1f7adc20fb0cc68f39d5a3404a0",
+    "server/index.js": "0867e44cc1877526fcfb020e3ee3b16f626c2d9c80ffec998beb582ceae8bdd1",
+    "server/approval-validity.js": "1d40a7cdc0465bca7fb36bf546f42b4f2b266af826508bee78c931a65ed19b12",
+    "server/company-integration-logging.js": "a89ecb6ee8b942606efd2b8ffcc1112c88a6adcceb94e8a245d8468cedd22f20",
+    "shared/protocol.mjs": "c7b193e98fe3102237e749b5c195bd934358a769954323f0b582a1de3db0b38b",
+    "shared/result-codec.mjs": "0cfb060b19e20a6ef36bde2aae1bae069f349d1f8e7d9f660db60743a3906d65",
+    "src/App.jsx": "2513d3c7836df79566e68dc3655cbeb3a6d03d7f31d3a361088f3a7b03188984",
+    "src/api.js": "e241c5fb66218fb3057ac177b4eb891745d019d6ccd42cbc15ec6e94371cee7c",
+    "src/transport.js": "7e46d9c286971818b381887d7bced9391f57b5c026f3e95a0404ddb813a06e85",
+    "src/styles.css": "88bd430ca037cf156cc9413cc009d76590dce7d5ba4ad2b73ab48e3925b82248",
+    "vite.config.js": "0506285a715d02534f127e11b03fb3126a342544fe68ac89efa51ebbeb2f5d16",
+    "package.json": "86506150cc8fb8418bc3af4eb2eb3a6dfa703662cd9d54557630a2f4199d1b2c",
+    "package-lock.json": "5b16693cd200ef364db5f57b594ad339ef2d55676c325e64c714bbd5a6eaadf4",
+    "Dockerfile": "b9730a0f136c4f65bf72ff4a52d3d972abf90cd9660f0245f40e1bd177364c89",
+    "compose.yml": "cb815a873163883fa833c41d9e201da38b53e6083f19b70b498b75e7c60b7d02",
+    "scripts/soak.mjs": "75eb89d9827569609d86e72766e1f87adb89d4bce3af1c29bc9a724919136cd5"
+  }
+}

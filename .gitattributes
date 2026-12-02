@@ -1,0 +1,5 @@
+# Preserve exact release bytes across Git clones; manifests hash raw file contents.
+* -text
+*.png binary
+*.jpg binary
+*.zip binary

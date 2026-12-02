@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "cases": [
+    {
+      "width": 375,
+      "theme": "light",
+      "status": "passed",
+      "checks": [
+        "public home",
+        "reviewer login",
+        "bounded list",
+        "global search beyond first page",
+        "record detail",
+        "photo rendering",
+        "QR JPG download and decoded identity",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "status": "passed",
+      "checks": [
+        "public home",
+        "reviewer login",
+        "bounded list",
+        "global search beyond first page",
+        "record detail",
+        "photo rendering",
+        "QR JPG download and decoded identity",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "status": "passed",
+      "checks": [
+        "public home",
+        "reviewer login",
+        "bounded list",
+        "global search beyond first page",
+        "record detail",
+        "photo rendering",
+        "QR JPG download and decoded identity",
+        "no horizontal overflow",
+        "first-page error and Retry recovery"
+      ]
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "status": "passed",
+      "checks": [
+        "public home",
+        "reviewer login",
+        "bounded list",
+        "global search beyond first page",
+        "record detail",
+        "photo rendering",
+        "QR JPG download and decoded identity",
+        "no horizontal overflow"
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "dialogs": []
+}

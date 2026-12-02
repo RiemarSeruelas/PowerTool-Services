@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "scope": "Historical source business outcomes with same installed dependencies; not a verified active-production baseline",
+  "comparisons": [
+    "categories",
+    "request",
+    "requiredChecklist",
+    "approval",
+    "qr",
+    "renewal",
+    "archive",
+    "restore",
+    "staff",
+    "usage"
+  ],
+  "semanticOutcomes": {
+    "categories": [
+      {
+        "id": "cat-elc",
+        "name": "ELC"
+      },
+      {
+        "id": "cat-portable-tool",
+        "name": "Portable Tools"
+      }
+    ],
+    "request": {
+      "itemName": "Parity synthetic drill",
+      "site": "Dressings",
+      "submittedBy": "Synthetic applicant",
+      "status": "pending",
+      "categoryId": "cat-portable-tool",
+      "currentApprovalRole": "reviewer-or-admin"
+    },
+    "requiredChecklist": 400,
+    "approval": {
+      "itemName": "Parity synthetic drill",
+      "site": "Dressings",
+      "categoryId": "cat-portable-tool",
+      "categoryName": "Portable Tools",
+      "expiresAt": "2030-12-31",
+      "toolType": "Portable Tools",
+      "reviewAnswers": {
+        "guard": "Yes"
+      }
+    },
+    "qr": "valid",
+    "renewal": {
+      "expiresAt": "2031-12-31",
+      "history": 1,
+      "validity": "valid"
+    },
+    "archive": "archived",
+    "restore": "valid",
+    "staff": {
+      "created": 201,
+      "role": "reviewer",
+      "deleted": 200
+    },
+    "usage": {
+      "first": true,
+      "second": false
+    }
+  }
+}

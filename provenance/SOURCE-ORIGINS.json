@@ -1,0 +1,41 @@
+{
+  "project": "Power Tool 5.0",
+  "revision": "reconstructed candidate, no upstream Git commit available",
+  "primaryReference": "DockFlow-13.3.1-Ubuntu-Update(2).zip/source/apps/power-tool",
+  "referenceStatus": "historical, not verified current stopped container",
+  "inputs": [
+    {
+      "name": "DockFlow-13.3-Workstation-Express.zip",
+      "sha256": "5cc0b6a01ce91e3aace753bcdd8ccc2dbc735a61e481acf62e18d54a416faf8e",
+      "bytes": 120710
+    },
+    {
+      "name": "DockFlow-13.3.1-Ubuntu-Update(2).zip",
+      "sha256": "7c273da1848aa0e39c7d5729abb3d871c88f5a2e030c014b7ef8c01144ac08f8",
+      "bytes": 686139
+    },
+    {
+      "name": "DockFlow-4.4.5-Ubuntu-Candidate.zip",
+      "sha256": "d6d3fb1d1176dce632e9f861b43b3dcc49be5f3f1d2bcf52b3a20c66425a74a3",
+      "bytes": 20637120
+    },
+    {
+      "name": "DockFlow-Company-API-11.1-Fixes.zip",
+      "sha256": "0a086c68040e26881919fff6df875d2f8f0c750cf98d9e478a7cc321ec549221",
+      "bytes": 3840147
+    },
+    {
+      "name": "workstation-api-11.1.1-logging.zip",
+      "sha256": "fb1af175b0f33a9f3d4622d238676d17028e3918ad850cdc374e6ce278a331da",
+      "bytes": 56575
+    }
+  ],
+  "workPrompt": "Power_Tool_5.0_Dedicated_Pipeline_Git_Ready_Independent_Deploy_Prompt(2).docx",
+  "productionContacted": false,
+  "dockflowApplicationModified": false,
+  "missingActiveArtifacts": [
+    "Stopped Power Tool image-to-source export and redacted config",
+    "Current workstation task/service source/config",
+    "Public PT upstream mapping and fresh DockFlow live no-op inventory"
+  ]
+}

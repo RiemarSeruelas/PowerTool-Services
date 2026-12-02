@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionChanged": false,
+  "limitations": [
+    "DockFlow API uses its shipped JSON synthetic harness, not a production PostgreSQL clone",
+    "SAP replies are deterministic synthetic worker responses through the unchanged shipped bridge",
+    "Live container identities/latency/production data were not inspected"
+  ],
+  "acceptance": {
+    "baselineP95Ms": 13.705581999999595,
+    "loadP95BudgetMs": 42.817256599999475,
+    "rule": "Unloaded p95 * 1.3 + 25ms local scheduler allowance, set before Power Tool flood",
+    "dockflowQueuePeakBudget": 1
+  },
+  "import": {
+    "proposals": 27,
+    "status": 201,
+    "ms": 114.95069899999999
+  },
+  "powerToolFlood": {
+    "accepted": 43,
+    "rejected": 485
+  },
+  "dockflow": {
+    "pidUnchanged": true,
+    "sourceFilesUnchanged": true,
+    "baselineRequests": 40,
+    "loadRequests": 60,
+    "baselineP95Ms": 13.705581999999595,
+    "loadP95Ms": 31.841569999999592,
+    "baselineQueuePeak": 1,
+    "loadQueuePeak": 1,
+    "timeOuts": 0,
+    "sourceSha256": {
+      "server/index.js": "76cac5153cfa6b3d4df844a6fdeac9d7dcd0346620a75b07a4d60bfc8856505f",
+      "server/legacy-company-bridge.js": "d482c2c125c91992b0f68b3cdfe1e80eac619585829e19abc38c3dba6535c7da",
+      "app/dockflow-app.tsx": "f5ea060ce5a34b43aeeb18d0dc4cb704d30a0f4a68094d38fecd422692ee6160",
+      "package.json": "1b2127585a45837bdaa8978b280afaeffa231665bd2df150ab5d9e0cdda5e07f",
+      "package-lock.json": "ba86b68a3d590eff30a24d40828c47ec428e10ae75e3478e86e7a3f9566b3b52"
+    }
+  }
+}

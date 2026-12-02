@@ -1,0 +1,12 @@
+✔ browser coalesces concurrent GETs and refuses a late cross-session response (6.165506ms)
+✔ a pending read is never presented as successfully loaded records (0.698916ms)
+✔ lost browser save response is looked up with the same key and never blindly resent (6.139106ms)
+✔ only an explicit user retry reuses the same stable key after a not-found lookup (1.554328ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.068837
