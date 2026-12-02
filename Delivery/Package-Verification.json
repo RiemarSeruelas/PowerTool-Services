@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "baselineCommit": "84818c704b6c77d1f73adff315f16554604dd857",
+  "baselineBlobsVerified": 275,
+  "gitPatchAppliesToCapturedMain": true,
+  "patchMatchesCompleteSource": true,
+  "sourceManifestFiles": 283,
+  "sqlCopySha256": "611890f2be8d19b7d33ccd4ebe4b881d72fc33ce4a2c9ebb7713b05117dcff1c",
+  "productionChanged": false
+}

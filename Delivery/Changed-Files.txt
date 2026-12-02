@@ -1,0 +1,26 @@
+ DOCKER-WORKER-RELEASE.json                         |  22 ++--
+ FILE-MANIFEST.json                                 |  90 ++++++++++-----
+ README.md                                          |  16 ++-
+ SHA256SUMS                                         |  40 ++++---
+ docker-worker/WORKER-IMAGE-MANIFEST.json           |  12 +-
+ docker-worker/package-lock.json                    |   4 +-
+ docker-worker/package.json                         |   2 +-
+ docs/docker-worker/DBA-MIGRATION.md                | 100 +++++++++++++++++
+ docs/docker-worker/REVIEW-REPORT.md                |  18 ++-
+ docs/docker-worker/WINDOWS-RUNBOOK.md              |  23 ++--
+ docs/docker-worker/docker.env.example              |   2 +-
+ .../business-and-private-preflight-tests.log       |  91 +++++++++++++++
+ evidence/docker-worker-logs/integrity-test.log     |   9 ++
+ .../docker-worker-logs/logs-migration-tests.log    |  21 ++++
+ evidence/docker-worker-logs/result.json            |  39 +++++++
+ .../docker-worker-logs/scope-and-sql-safety.json   |  16 +++
+ ops/prepare-worker-manifest.mjs                    |   2 +-
+ ops/workstation-check.mjs                          |  28 ++++-
+ sql/001-power-tool-pipeline.sql                    |   2 +-
+ sql/002-reviewed-pipeline-and-worker-grants.sql    | 122 +++++++++++++++++++++
+ tests/docker-worker-logs-migration.test.mjs        | 102 +++++++++++++++++
+ tests/fixtures/company.mjs                         |   5 +-
+ tests/functional.test.mjs                          |   2 +-
+ worker/executor.mjs                                |   2 +-
+ worker/store.mjs                                   |   2 +-
+ 25 files changed, 675 insertions(+), 97 deletions(-)

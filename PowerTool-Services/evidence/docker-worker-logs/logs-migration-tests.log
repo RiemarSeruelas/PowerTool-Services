@@ -1,0 +1,21 @@
+▶ native hyphenated logs and additive least-privilege pipeline migration
+  ✔ preflight recognizes the actual quoted logs and UNIQUE pair while missing pipeline blocks readiness (41.975788ms)
+  ✔ requires DBA backup/restore approval and exact target database before adding objects (9.454776ms)
+  ✔ adds pipeline objects/scoped grants without changing an existing logs table or any business rows (76.702539ms)
+  ✔ reruns safely and denies worker pipeline mutation/DDL rights beyond SELECT and INSERT (47.758192ms)
+{"timestamp":"2026-12-02T08:12:52.102Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+  ✔ upserts the actual quoted log by the existing event pair, preserving ID and created_at (8.80488ms)
+{"timestamp":"2026-12-02T08:12:52.155Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7a4e23ca-8a03-496c-bb81-0b1b1f145a10","method":"POST","path":"/api/requests","status":201,"durationMs":14}
+  ✔ scoped worker health passes and concurrent duplicate operations commit one business write/receipt (192.828341ms)
+  ✔ persisted receipts replay after DB restart; conflicts and unknown reconciliation never duplicate writes (61.205378ms)
+  ✔ missing UNIQUE or sequence privileges block preflight, and migration refuses to repair business schema (76.86062ms)
+  ✔ refuses pre-existing excessive pipeline privileges without silently revoking them (27.733751ms)
+✔ native hyphenated logs and additive least-privilege pipeline migration (1783.769324ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2032.512934

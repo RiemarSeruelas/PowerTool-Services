@@ -1,0 +1,1298 @@
+diff --git a/DOCKER-WORKER-RELEASE.json b/DOCKER-WORKER-RELEASE.json
+index 7c0fb58..2e40624 100644
+--- a/DOCKER-WORKER-RELEASE.json
++++ b/DOCKER-WORKER-RELEASE.json
+@@ -1,15 +1,19 @@
+ {
+-  "release": "5.0.0-worker-docker.2",
+-  "basedOnRelease": "5.0.0-worker-docker.1",
+-  "basedOnSourceZipSha256": "72e52ff01b76fcfec885e68b5f757cb76c732a2319e6224492b6e2251eb5ab05",
+-  "scope": "Narrow approved private PostgreSQL compatibility fix; no protocol/business/schema/resource change",
++  "release": "5.0.0-worker-docker.3",
++  "repository": "RiemarSeruelas/PowerTool-Services",
++  "baselineCommit": "84818c704b6c77d1f73adff315f16554604dd857",
++  "baselineTree": "f3ef0685f2e4f3ec9a6aa4cfda0f89195ae3bbb9",
++  "baselineBlobCount": 275,
++  "baselineVerifiedAgainstDeliveredDocker2": true,
+   "nodeImageVersion": "24.22.1",
+   "composeProject": "powertool-services",
+   "service": "worker",
+-  "databaseMode": "explicit disable with scoped private policy opt-in OR verified require",
+-  "credentialsAndRealCompanyAddressIncludedInGitSource": false,
+-  "companyOrProductionContacted": false,
++  "runtimeChange": "Existing quoted logs table in store/health; relevant preflight; guarded additive DBA migration",
++  "logTable": "power_tool.\"power_tool-logs\"",
++  "queueReceiptBusinessAndResourceLogicPreserved": true,
++  "databaseServerOrProductionContacted": false,
+   "productionChanged": false,
+-  "gitOperationsPerformed": false,
+-  "activation": "NO-GO_PENDING_COMPANY_POLICY_ACTUAL_CHECKS_AND_OPERATOR_APPROVAL"
++  "remoteRepositoryChanged": false,
++  "remoteAccess": "pull-only",
++  "activation": "NO-GO_PENDING_INDEPENDENT_COMPANY_DBA_AND_OPERATOR_APPROVAL"
+ }
+diff --git a/FILE-MANIFEST.json b/FILE-MANIFEST.json
+index b9eecd5..3fce570 100644
+--- a/FILE-MANIFEST.json
++++ b/FILE-MANIFEST.json
+@@ -34,8 +34,8 @@
+     },
+     {
+       "path": "DOCKER-WORKER-RELEASE.json",
+-      "bytes": 738,
+-      "sha256": "b7c8007489dc7b7b35af3fa90c5aa95890e26149364dcb77ae3147e679698f06"
++      "bytes": 843,
++      "sha256": "98748fbd3738b3992c480bf430714a0e944bf92e5e727b600d4ba803a01b158f"
+     },
+     {
+       "path": "Dockerfile",
+@@ -54,8 +54,8 @@
+     },
+     {
+       "path": "README.md",
+-      "bytes": 3540,
+-      "sha256": "05c3a66c3b7ee0a0094ca5d31627fa678a90fb4c7b9ab42c4c78b1ed3a76a624"
++      "bytes": 4980,
++      "sha256": "623a13ebe0d5a4501f308af643d5130c3eddaebdf98df5d40c323f2145158175"
+     },
+     {
+       "path": "VERSION",
+@@ -105,7 +105,7 @@
+     {
+       "path": "docker-worker/WORKER-IMAGE-MANIFEST.json",
+       "bytes": 5735,
+-      "sha256": "aed8696f75f9322271efa6c6c3998e14466e72d77cfe246f69376f837a09c551"
++      "sha256": "9cf5dd185c4241a3dc73f4d0c11e2fe9dc4d4b921045d708b7511f1e9cae70ad"
+     },
+     {
+       "path": "docker-worker/check.mjs",
+@@ -135,12 +135,12 @@
+     {
+       "path": "docker-worker/package-lock.json",
+       "bytes": 48914,
+-      "sha256": "4c71f015a92e13dd63bd401d0aea6c2d0eeecca475e86f30b2a66ab41255019f"
++      "sha256": "5ebad65013a449c03e8f2e376325a07b1566d491e7f046a12564f4b4129df793"
+     },
+     {
+       "path": "docker-worker/package.json",
+       "bytes": 322,
+-      "sha256": "9167a53dc7120ce58afe9f662c773537356218b4098a0187df0fe119f5c8f79d"
++      "sha256": "2f6d7083a1d50b788107caf1a0d3ccf0774bab9214c7b334543d0519894f7590"
+     },
+     {
+       "path": "docker-worker/verify-image.mjs",
+@@ -217,15 +217,20 @@
+       "bytes": 3590,
+       "sha256": "26a78cfd56c72ca5f523ab4bbd35c81cf69d948349b5f4e0c3ed1b0b9678409d"
+     },
++    {
++      "path": "docs/docker-worker/DBA-MIGRATION.md",
++      "bytes": 9910,
++      "sha256": "b84704f5d947f7f03b05ddfaa0b3fd9dcc18e9b6514c4d7384ae99cc20b0f171"
++    },
+     {
+       "path": "docs/docker-worker/REVIEW-REPORT.md",
+-      "bytes": 3568,
+-      "sha256": "e951317b23939746ea7f9483f0ba32147271a628efaf6866c95048618730aa09"
++      "bytes": 3242,
++      "sha256": "d3d86c630eed8698fce0d6cf1c8a4bb68eb18a502faa275a64ed72110b10d9d4"
+     },
+     {
+       "path": "docs/docker-worker/WINDOWS-RUNBOOK.md",
+-      "bytes": 11916,
+-      "sha256": "133ae5369746b7567745af28bf93d2909158eeec02dae1991a3233279d803651"
++      "bytes": 12382,
++      "sha256": "d0e7472ad63a0e6aaccaa7340ee7d26a21038ee13e3b4204a9ec5dbf77cab76f"
+     },
+     {
+       "path": "docs/docker-worker/approval.example.json",
+@@ -235,7 +240,7 @@
+     {
+       "path": "docs/docker-worker/docker.env.example",
+       "bytes": 295,
+-      "sha256": "27ed0969592e63ab4bafd9e4fdb9b1c1d73d4bfd99e2e21aa58a739514629809"
++      "sha256": "877202c5403d7b15f8b36847e62e127002830db412c530d933412eabd13475d1"
+     },
+     {
+       "path": "docs/docker-worker/worker.env.example",
+@@ -392,6 +397,31 @@
+       "bytes": 230,
+       "sha256": "bdb1094b62ee63ff56e8531ad282e834050656653816e1395ed936634c378bc9"
+     },
++    {
++      "path": "evidence/docker-worker-logs/business-and-private-preflight-tests.log",
++      "bytes": 17248,
++      "sha256": "eb452a84c2c5d16d57cf22eaac1034168e53bac7559f56fce085df28de6213e0"
++    },
++    {
++      "path": "evidence/docker-worker-logs/integrity-test.log",
++      "bytes": 237,
++      "sha256": "fa58272bfda7c9cdb0ccf64351a0e41f8f3ddf457d9428b4e30a73b5116362de"
++    },
++    {
++      "path": "evidence/docker-worker-logs/logs-migration-tests.log",
++      "bytes": 1762,
++      "sha256": "8cd91990d0d7208f30547a4be226870d63b8fe87bf10f22e916b053d99e2cd9d"
++    },
++    {
++      "path": "evidence/docker-worker-logs/result.json",
++      "bytes": 1755,
++      "sha256": "c4bb1b2cbcebe26021232340c79318b387dc52ad70f0d2873db19f4c275a3e12"
++    },
++    {
++      "path": "evidence/docker-worker-logs/scope-and-sql-safety.json",
++      "bytes": 661,
++      "sha256": "0b4acac2f80490d402fcfce30138cd673d803731e7122e611e448891345f2afb"
++    },
+     {
+       "path": "evidence/docker-worker-private-db/compatibility-tests.log",
+       "bytes": 791,
+@@ -720,7 +750,7 @@
+     {
+       "path": "ops/prepare-worker-manifest.mjs",
+       "bytes": 1782,
+-      "sha256": "e4b71d153d0a451a5d68ba62b1b137e5197ed255ab6d1b2681e764420c6fb906"
++      "sha256": "d03ddf8d117517fa3fda3e5a91ed2914473df493b4017b112925a3db66b05627"
+     },
+     {
+       "path": "ops/register-worker-task.ps1",
+@@ -774,8 +804,8 @@
+     },
+     {
+       "path": "ops/workstation-check.mjs",
+-      "bytes": 9556,
+-      "sha256": "d0579a8cbb16a920fb6641e08d4635c8d8c3d07edd3d2b233ef6f774e8af5b49"
++      "bytes": 11053,
++      "sha256": "43d076fa4c079397cfdcb587f9fabff0a0d3c3772baad0b3fe284784540c318f"
+     },
+     {
+       "path": "ops/workstation-config.mjs",
+@@ -1194,14 +1224,19 @@
+     },
+     {
+       "path": "sql/001-power-tool-pipeline.sql",
+-      "bytes": 1593,
+-      "sha256": "673e44de9480e7f8daaab70a4edffbd67db0fc2d951832dfed9313e3e645857f"
++      "bytes": 1717,
++      "sha256": "6ea93370ef1f6f3cd935362fd622a705c4a8a6a04af93d37d2cadb3481d84956"
+     },
+     {
+       "path": "sql/002-optional-query-indexes.sql",
+       "bytes": 1200,
+       "sha256": "3e517e027db291f8febd9cbb48115d0e6b8db840deb9567c49ea8a89dfcdcd3c"
+     },
++    {
++      "path": "sql/002-reviewed-pipeline-and-worker-grants.sql",
++      "bytes": 7940,
++      "sha256": "611890f2be8d19b7d33ccd4ebe4b881d72fc33ce4a2c9ebb7713b05117dcff1c"
++    },
+     {
+       "path": "src/App.jsx",
+       "bytes": 131616,
+@@ -1232,6 +1267,11 @@
+       "bytes": 2904,
+       "sha256": "c6cc994e60f81a2cc37b3e03fbc406d7d3c4ae88e8cbf91015dd7d7ebcf9ad22"
+     },
++    {
++      "path": "tests/docker-worker-logs-migration.test.mjs",
++      "bytes": 10530,
++      "sha256": "de32c73c4cd9d8a24be1f6663e449452aac9113e6d132240afa6740cf7b95668"
++    },
+     {
+       "path": "tests/docker-worker-native.test.mjs",
+       "bytes": 2072,
+@@ -1259,8 +1299,8 @@
+     },
+     {
+       "path": "tests/fixtures/company.mjs",
+-      "bytes": 5278,
+-      "sha256": "a0a9bf51fd72f1a1523ba064d2fbdd80a2fbaecb1d65a2d0f514b51c2c515205"
++      "bytes": 5395,
++      "sha256": "9a2bc25ff4a087ef266ee904e500d19881fc0d4ff69a55ef7371884839a13407"
+     },
+     {
+       "path": "tests/fixtures/native.mjs",
+@@ -1279,8 +1319,8 @@
+     },
+     {
+       "path": "tests/functional.test.mjs",
+-      "bytes": 9340,
+-      "sha256": "7187a195a69cf6fc9a22972339fffbee2f7bf0e9ce9c2ae42fc49ace390ec67e"
++      "bytes": 9342,
++      "sha256": "dfecf39e824f66d7d63d14f0c89a369ec11ed12d000c46eded7d462337a6de5d"
+     },
+     {
+       "path": "tests/initial-flow.test.mjs",
+@@ -1349,8 +1389,8 @@
+     },
+     {
+       "path": "worker/executor.mjs",
+-      "bytes": 8602,
+-      "sha256": "9a706bc0130211750ce61898d4e1c6744ca2b79bc8bd281146a558a6f8894946"
++      "bytes": 8604,
++      "sha256": "ac741f653d7932cae78f8206b1289e77fec4b20de378ec5da0f234b9edcf348c"
+     },
+     {
+       "path": "worker/main.mjs",
+@@ -1359,8 +1399,8 @@
+     },
+     {
+       "path": "worker/store.mjs",
+-      "bytes": 14936,
+-      "sha256": "52dbfa45ae2715ef66e839e7d504d69db37ee088e3f159a0397370b639be0687"
++      "bytes": 14938,
++      "sha256": "d0063f6d1843d49435f8f37c0c5dd4aac41144959b8f428b962f8edc8fd5d112"
+     },
+     {
+       "path": "worker/usage.mjs",
+diff --git a/README.md b/README.md
+index a642222..00cf6f3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Power Tool 5.0 — independent workstation Docker worker
+ 
+-Use this complete source project to build **`5.0.0-worker-docker.2`** on the company AI workstation. It fixes the mandatory PostgreSQL certificate failure in `.1`. It does not deploy Ubuntu, change Windows Node, or manage DockFlow/other Power Tool containers.
++Use this complete source project to build **`5.0.0-worker-docker.3`** on the company AI workstation. It preserves `.2` private-network compatibility and fixes the dedicated worker to use the existing `power_tool."power_tool-logs"` table. No business table is renamed, recreated or duplicated. It does not deploy Ubuntu, change Windows Node, or manage DockFlow/other Power Tool containers.
+ 
+ | Files | Purpose / location |
+ | --- | --- |
+@@ -9,7 +9,7 @@ Use this complete source project to build **`5.0.0-worker-docker.2`** on the com
+ | Existing Ubuntu API/bridge | Unchanged: `https://dockflow.myvnc.com/power-tool/api/bridge/` |
+ | Existing company PostgreSQL | Unchanged: `confirmation_powertool_machine`, schema `power_tool`, approved endpoint on port 5432 |
+ 
+-**Follow [Windows commands and rollback](docs/docker-worker/WINDOWS-RUNBOOK.md).** Do not run the original multi-service Compose file. Keep old images and backups. The full app source remains included; only the worker configuration/preflight and related instructions/tests/manifests change.
++**Follow [Windows commands and rollback](docs/docker-worker/WINDOWS-RUNBOOK.md).** Do not run the original multi-service Compose file. Keep old images and backups. The full app source remains included; the worker logs-table reference, health/preflight checks, additive migration and related tests/manifests change. Existing queue/receipt transaction behavior is retained.
+ 
+ ## Two explicit database modes
+ 
+@@ -24,6 +24,14 @@ A missing/unknown SSL mode never defaults to plaintext. Non-TLS mode rejects pub
+ 
+ Private settings are file-mounted, outside Git/image layers/Docker's configured environment. Local Compose secrets are file mounts, not encrypted storage; restrict Windows ACLs and trust Docker administrators. Git templates contain placeholders, not company addresses, credentials or data. Enter real connection details privately.
+ 
+-Limits are unchanged: 0.5 CPU, 512 MiB container memory, 256 MiB Node old-space, pool 2, concurrency 1, no published ports, non-root/read-only root. Existing protocol, queue leases, database operations, receipts and replay protections are unchanged. Health/restart behavior is unchanged; Docker Desktop must already be running.
++Limits are unchanged: 0.5 CPU, 512 MiB container memory, 256 MiB Node old-space, pool 2, concurrency 1, no published ports, non-root/read-only root. Existing protocol, queue leases, business behavior, receipt transactions and replay protections are retained; log SQL now targets the confirmed hyphenated table. Health/restart behavior is unchanged; Docker Desktop must already be running.
+ 
+-Code and focused tests are ready for review. **Production activation remains NO-GO** until company transport policy, actual schema/grants, backups/isolated restore, pending receipts, authentication and operator authorization are verified. No production/company connection, deployment or Git operation was performed. See [review report](docs/docker-worker/REVIEW-REPORT.md) and `evidence/docker-worker-private-db/`. Historical `.1` evidence remains separately labeled; no soak was repeated.
++Code and focused tests are ready for review. **Production activation remains NO-GO** until company transport policy, actual schema/grants, backups/isolated restore, pending receipts, authentication and operator authorization are verified. No production/company connection, deployment or Git operation was performed. See [review report](docs/docker-worker/REVIEW-REPORT.md) and `evidence/docker-worker-logs/`. Historical `.1` evidence remains separately labeled; no soak was repeated.
++
++## Confirmed PostgreSQL 16.6 schema
++
++The dedicated worker uses **`power_tool."power_tool-logs"`**, including its existing `UNIQUE (event_type,event_key)` and ID sequence. Preflight validates that same quoted name and blocks if the required constraint/permissions are missing. Legacy `server/dataStore.js` and its legacy verifier remain unchanged and are not the dedicated worker storage path.
++
++The missing pipeline tables require independent company DBA review, backup and isolated restore before any production SQL. See [DBA migration and review](docs/docker-worker/DBA-MIGRATION.md) and `sql/002-reviewed-pipeline-and-worker-grants.sql`. The worker image does not contain or execute that migration. Do not run `001` directly as the production permissions procedure; `002` is the guarded DBA entry point.
++
++Technical validation used native PostgreSQL 16.15 with the actual quoted logs shape, a non-owner worker role, preflight/grant checks, upsert and duplicate-operation/receipt tests. PostgreSQL 16.6 is the operator-confirmed target, not a claim that its exact binary was tested here. Docker, Windows and independent company DBA approval remain actual-environment gates.
+diff --git a/SHA256SUMS b/SHA256SUMS
+index 8bc711f..4731aea 100644
+--- a/SHA256SUMS
++++ b/SHA256SUMS
+@@ -4,11 +4,11 @@ d436b96214749795070b5b6fdbb323af961737d02fe43e5c5e27427fd59a8bd1  .gitattributes
+ a127c2afa99761ded99537b55b1a5d1aac6a8058a6dc87591c14635b90380019  .github/workflows/power-tool.yml
+ baf8cd841681f6cef068696e6478b080f77d224c331cd68e8ed89ac0075ad4ea  .github/workflows/worker-docker.yml
+ 73e4270ea98731222c0cbb1eded7d3a36368238293015bade5191c1d44934e1d  .gitignore
+-b7c8007489dc7b7b35af3fa90c5aa95890e26149364dcb77ae3147e679698f06  DOCKER-WORKER-RELEASE.json
++98748fbd3738b3992c480bf430714a0e944bf92e5e727b600d4ba803a01b158f  DOCKER-WORKER-RELEASE.json
+ dd5c0daba8fde0c9c854945dd17f2d3b8327368dd78c8fe09bbbae299191e2f9  Dockerfile
+ 345a22b003c9f639e7c918f73133e9a0e4563ea06a7283e6bf9aa4ef85b6cdbf  Dockerfile.worker
+ 948e40c9d068ac7e040ad40995786b32339854338023da397722b0f23799a45d  Dockerfile.worker.dockerignore
+-05c3a66c3b7ee0a0094ca5d31627fa678a90fb4c7b9ab42c4c78b1ed3a76a624  README.md
++623a13ebe0d5a4501f308af643d5130c3eddaebdf98df5d40c323f2145158175  README.md
+ ff2f9f1c69f4563b1235f84e990ab5dce13cd01a3e5c836ccc4ac3a5b1e38f43  VERSION
+ 7678977054e66e629f24ac3dec38f91112cc2f0b6be4d7a3387d06b85ae2789e  WORKSTATION-RELEASE.json
+ 3f3ec8402b62f5ccc8ce885798b0fa097b4dcc9e7afcf4a54c5d9423b8fb4b6b  api/gateway.mjs
+@@ -18,14 +18,14 @@ ff2f9f1c69f4563b1235f84e990ab5dce13cd01a3e5c836ccc4ac3a5b1e38f43  VERSION
+ 97283d12d9a50e6ff651205801ec6f97b372abad2cbd41edf4944a73279b4425  compose.rollback.example.yml
+ 81a02e75836c3f8b3d290ced49eb9b4d748b1fdda69e70a49ad5a444814f4edb  compose.worker.yml
+ b7cc82c30f3af5eda78bdb19c77cf5dc6b865eb18100e0409918966e3364c4f2  compose.yml
+-aed8696f75f9322271efa6c6c3998e14466e72d77cfe246f69376f837a09c551  docker-worker/WORKER-IMAGE-MANIFEST.json
++9cf5dd185c4241a3dc73f4d0c11e2fe9dc4d4b921045d708b7511f1e9cae70ad  docker-worker/WORKER-IMAGE-MANIFEST.json
+ 38242a15ded51830e786af3730fe805ad31ef52bb00e202abaa7fb818cdb9c7f  docker-worker/check.mjs
+ 2062ce4b2c23d2e259b7b8be3f2f6da5ef0986631ccd647f5f22d5ffa24f42d7  docker-worker/config.mjs
+ d7ab397284e612f27af9add71aaea06a85ed843769c5ad405b84f2434cc44548  docker-worker/entry.mjs
+ 2d95b2a1d36739d316062ab896cfdd5b985aecdb23f707c7884d0f59e3da3318  docker-worker/health.mjs
+ b52ca80833781539791bcd4b904b48a8b83d387678f6f8b4d04050589fdaecef  docker-worker/monitor.mjs
+-4c71f015a92e13dd63bd401d0aea6c2d0eeecca475e86f30b2a66ab41255019f  docker-worker/package-lock.json
+-9167a53dc7120ce58afe9f662c773537356218b4098a0187df0fe119f5c8f79d  docker-worker/package.json
++5ebad65013a449c03e8f2e376325a07b1566d491e7f046a12564f4b4129df793  docker-worker/package-lock.json
++2f6d7083a1d50b788107caf1a0d3ccf0774bab9214c7b334543d0519894f7590  docker-worker/package.json
+ 8cfce786cc6d7327e8c273a4bebec07e287564303a4a3ce5d627c0bfc56d5c4a  docker-worker/verify-image.mjs
+ a91999b9acd1e9fcc779e26fc9962b2d4735c532362644f7a103bae9b3671e1e  docs/ARCHITECTURE.md
+ ea2a18428db048d9196acdb898c3ceb8a24dd6da9874a6aba0f2e44f3c858b91  docs/BASELINE-GATE.md
+@@ -41,10 +41,11 @@ aa9392b021f0c3e94a94729bd8ec7883d4722b0fae6d92ea47afefbfcde0f6b5  docs/STAGING.m
+ e6d550ec49e07a35f8e3d7ecb0e55e8f45aca0a6f288ba625b54858cd13869a6  docs/VERIFICATION.md
+ 2f2b2c8b7a4b634a4446900f0982a9474f3fefa66b3c68734297880e477718d5  docs/architecture.png
+ 26a78cfd56c72ca5f523ab4bbd35c81cf69d948349b5f4e0c3ed1b0b9678409d  docs/architecture.svg
+-e951317b23939746ea7f9483f0ba32147271a628efaf6866c95048618730aa09  docs/docker-worker/REVIEW-REPORT.md
+-133ae5369746b7567745af28bf93d2909158eeec02dae1991a3233279d803651  docs/docker-worker/WINDOWS-RUNBOOK.md
++b84704f5d947f7f03b05ddfaa0b3fd9dcc18e9b6514c4d7384ae99cc20b0f171  docs/docker-worker/DBA-MIGRATION.md
++d3d86c630eed8698fce0d6cf1c8a4bb68eb18a502faa275a64ed72110b10d9d4  docs/docker-worker/REVIEW-REPORT.md
++d0e7472ad63a0e6aaccaa7340ee7d26a21038ee13e3b4204a9ec5dbf77cab76f  docs/docker-worker/WINDOWS-RUNBOOK.md
+ 064c0bea39c33f346e3de3c04cfaa842b5a83c0245fbea9e2419fd4dfc32c472  docs/docker-worker/approval.example.json
+-27ed0969592e63ab4bafd9e4fdb9b1c1d73d4bfd99e2e21aa58a739514629809  docs/docker-worker/docker.env.example
++877202c5403d7b15f8b36847e62e127002830db412c530d933412eabd13475d1  docs/docker-worker/docker.env.example
+ 92ee1937f55aca962aa40f1ddd5c4737bd97c6a5e440ab9f0c8f01e35041cd1b  docs/docker-worker/worker.env.example
+ 6562f13e4f7844966680c23b38b39165b194cf17737e0f34b3210a9a82128778  docs/docker-worker/worker.tls.env.example
+ 3fa8ea87282e7cb143ed118c23de308e01e19ee750be2599354aa9e6e3e67e10  docs/workstation/AGILE-INVESTIGATION.md
+@@ -76,6 +77,11 @@ a176b82eaa35debbd15b752765b70b620f3e8840adec8c9a72c91ab000dd2a16  evidence/docke
+ 1fda48e8d4e40e9c996e6bc27f4ace7a886e3cc98ac1a7635422999ef9173f5a  evidence/docker-worker/result.json
+ bd9224ab262d56cea558bab28bf52ef5ca59f6746f4888be427f6532d7352710  evidence/docker-worker/source-safety-checks.json
+ bdb1094b62ee63ff56e8531ad282e834050656653816e1395ed936634c378bc9  evidence/docker-worker/tls-tests.log
++eb452a84c2c5d16d57cf22eaac1034168e53bac7559f56fce085df28de6213e0  evidence/docker-worker-logs/business-and-private-preflight-tests.log
++fa58272bfda7c9cdb0ccf64351a0e41f8f3ddf457d9428b4e30a73b5116362de  evidence/docker-worker-logs/integrity-test.log
++8cd91990d0d7208f30547a4be226870d63b8fe87bf10f22e916b053d99e2cd9d  evidence/docker-worker-logs/logs-migration-tests.log
++c4bb1b2cbcebe26021232340c79318b387dc52ad70f0d2873db19f4c275a3e12  evidence/docker-worker-logs/result.json
++0b4acac2f80490d402fcfce30138cd673d803731e7122e611e448891345f2afb  evidence/docker-worker-logs/scope-and-sql-safety.json
+ b190d4e4ac594b21987e9e03c425cee323356eee60ba22a467b5889d9b59da4d  evidence/docker-worker-private-db/compatibility-tests.log
+ e60b97f23f9ba1610891ee592b054b39a891f89792dc941c901770d545cebca2  evidence/docker-worker-private-db/config-integrity-regression.log
+ 6d5d2d336a33970582e4f2356d569e4468b2a21203724b8609193b9557a74fe0  evidence/docker-worker-private-db/result.json
+@@ -141,7 +147,7 @@ d61f47a9fdb860ece75ec5b4a6cc9f6be6c9c69f4a84bd5922a5ec510c53f9cb  ops/generate-p
+ d03c8b82125d5a2b027c4f83358e24af8affaa6a04c7f2e571ed0818e18aee13  ops/inventory-readonly.py
+ 5cf18894f793d20f13c49df372deff3df688475af96bb46fb9c09ba350f1ff9b  ops/operation-receipt-readonly.sql
+ 73aa587381c898f80b28e1b136796e15798f35d2c0eb756b541718dfd16cafb6  ops/package-source.py
+-e4b71d153d0a451a5d68ba62b1b137e5197ed255ab6d1b2681e764420c6fb906  ops/prepare-worker-manifest.mjs
++d03ddf8d117517fa3fda3e5a91ed2914473df493b4017b112925a3db66b05627  ops/prepare-worker-manifest.mjs
+ fcbc68b4485ee29ff392f4bab40deeec3e9b8af5409a9a421c22e792224007f2  ops/register-worker-task.ps1
+ cef56a4f713f30080879236bc7c75e035b46ec63365c51c155058b97a966663c  ops/release-gates.example.json
+ 99ccac92946b53d0847bcd7cfafebfe498399fb7527f75dbb25e75df4418c664  ops/verify-release.py
+@@ -152,7 +158,7 @@ cad084bcd8ea500a5d9dc4b0dea923cd13f1d0cb7273f3e796556181e2f0e056  ops/worker-ent
+ 6d5646a0f4a3405c8fabe47ae7ce859cee45508bf3d1e1df8a97877db3d697b1  ops/worker-log-summary.mjs
+ 4054d11277cf2b2a181101070d63986b6e314d886a7bc04a290812c47a7b3d0d  ops/worker-run.ps1
+ 3f15f5c3d979bb0aa68f869aa31c4b81e657a896e6fe95296999849317d4fcf4  ops/workstation-approval.mjs
+-d0579a8cbb16a920fb6641e08d4635c8d8c3d07edd3d2b233ef6f774e8af5b49  ops/workstation-check.mjs
++43d076fa4c079397cfdcb587f9fabff0a0d3c3772baad0b3fe284784540c318f  ops/workstation-check.mjs
+ c717d44d9da8418e6d69a51e849ce0e1479cfbca9021db480724eced9a9da00c  ops/workstation-config.mjs
+ 6bad53e4b74c339ab99430008f59999a8f598cf0baa3bbb48f8b2833ab757fb3  ops/workstation-gates.example.json
+ b8b3b44d09580cded00e778191ac7c21987d3891c9f270605a0f14aa5239300a  ops/workstation-inventory.ps1
+@@ -236,24 +242,26 @@ df142a9c42b469fd18153f3788e172f8af45151113062b4bfd54577f07d3a321  server/remoteD
+ 2b8796d44d06b611126dabc79b6c7381f55d5f985d5742e10e980e1e46a3b6e1  server/verify-company-postgres.mjs
+ c7b193e98fe3102237e749b5c195bd934358a769954323f0b582a1de3db0b38b  shared/protocol.mjs
+ 0cfb060b19e20a6ef36bde2aae1bae069f349d1f8e7d9f660db60743a3906d65  shared/result-codec.mjs
+-673e44de9480e7f8daaab70a4edffbd67db0fc2d951832dfed9313e3e645857f  sql/001-power-tool-pipeline.sql
++6ea93370ef1f6f3cd935362fd622a705c4a8a6a04af93d37d2cadb3481d84956  sql/001-power-tool-pipeline.sql
+ 3e517e027db291f8febd9cbb48115d0e6b8db840deb9567c49ea8a89dfcdcd3c  sql/002-optional-query-indexes.sql
++611890f2be8d19b7d33ccd4ebe4b881d72fc33ce4a2c9ebb7713b05117dcff1c  sql/002-reviewed-pipeline-and-worker-grants.sql
+ 62c8bfddbb0d5f3ad8c066beac245a688ba6ea2f6fcf114ccd43f7bb055413c8  src/App.jsx
+ e241c5fb66218fb3057ac177b4eb891745d019d6ccd42cbc15ec6e94371cee7c  src/api.js
+ 498a069d188a8f67d1015fc3c2165e685de21a8901c7afa96137be6b98986264  src/main.jsx
+ a7aecc143e6eb636a2c6cd71fdd0016f2ff67e48611e93520d6085d833592769  src/styles.css
+ 7e46d9c286971818b381887d7bced9391f57b5c026f3e95a0404ddb813a06e85  src/transport.js
+ c6cc994e60f81a2cc37b3e03fbc406d7d3c4ae88e8cbf91015dd7d7ebcf9ad22  tests/browser-transport.test.mjs
++de32c73c4cd9d8a24be1f6663e449452aac9113e6d132240afa6740cf7b95668  tests/docker-worker-logs-migration.test.mjs
+ 74e47474e8ab41fb5b1cef39003ada15f07ca7be93aa256ff6fef2a8d3ca7040  tests/docker-worker-native.test.mjs
+ 85b2e692e431afc51d0b2af3dac9eb8129eb8a672ca93b64435b0cc35e8c59e1  tests/docker-worker-private-db.test.mjs
+ 892ed363d1bae92dde7e761a6a52b70b62e46fba8fcf291bfdbff639f5805142  tests/docker-worker-tls.test.mjs
+ cbbd30b8ba8f705f3f4f9478c4d1cc2dd00cb086d51ca7c07b59590f9435b8af  tests/docker-worker.test.mjs
+ e6b1b225af884c606331a00c8368f882c312c873fa454dd440c0f5788777f731  tests/execution-timeout.test.mjs
+-a0a9bf51fd72f1a1523ba064d2fbdd80a2fbaecb1d65a2d0f514b51c2c515205  tests/fixtures/company.mjs
++9a2bc25ff4a087ef266ee904e500d19881fc0d4ff69a55ef7371884839a13407  tests/fixtures/company.mjs
+ 90b9ca228bb1e5721fcf22c8378b16645497dbbce5c79562955093a1dfbcbff7  tests/fixtures/native.mjs
+ 59dcd9d40503efc55cf97a0468955ed77edb429e96e1bd0f5c28d7ea7af95b15  tests/fixtures/process-stack.mjs
+ 8cae9b275a7b2164656a38df2125f881c9d348ab8cd46d15b8dd5e766a4472f6  tests/fixtures/stack.mjs
+-7187a195a69cf6fc9a22972339fffbee2f7bf0e9ce9c2ae42fc49ace390ec67e  tests/functional.test.mjs
++dfecf39e824f66d7d63d14f0c89a369ec11ed12d000c46eded7d462337a6de5d  tests/functional.test.mjs
+ f186c527fac6848cb024fd335935855484ac94113153c9ec27d10b7ec1923e7d  tests/initial-flow.test.mjs
+ bed7837262565400a1c0a9cd591fc38407408c97598ce297b286dc897d40a7d8  tests/native-flow.test.mjs
+ efc9dd7045ef9c752f4a531270b3858193db82da3e0ed4e4e423fcd8a7020953  tests/operator-guards.test.mjs
+@@ -267,8 +275,8 @@ cbb5cf5c1867ed0679a085efeaabb9c9cb8b2b546d92d91caf411e38f7c3c579  tests/workstat
+ 39c700dee4cff3beb3eb31139dfb6e49f2a58053fcd60425a3f92b1407dabd0a  worker/.env.example
+ c6b6d756d6c052a068131526221d7c03ca2189e832c9bd3a03b4f5695f004fc0  worker/audit.mjs
+ 1a0b876ab73c180ea2ff401c8375741ed8ac69f95bab5c613508a58d9d2265a9  worker/context.mjs
+-9a706bc0130211750ce61898d4e1c6744ca2b79bc8bd281146a558a6f8894946  worker/executor.mjs
++ac741f653d7932cae78f8206b1289e77fec4b20de378ec5da0f234b9edcf348c  worker/executor.mjs
+ 7443b55521dafe79570d3920fcf8564cf89cb0e60496a605e53226f5fc59068d  worker/main.mjs
+-52dbfa45ae2715ef66e839e7d504d69db37ee088e3f159a0397370b639be0687  worker/store.mjs
++d0063f6d1843d49435f8f37c0c5dd4aac41144959b8f428b962f8edc8fd5d112  worker/store.mjs
+ 546187225ca06c9a8b0bc98df0d5a389073ea1f7adc20fb0cc68f39d5a3404a0  worker/usage.mjs
+-f7154eb99e21a81a007d83434ca5118a04829ebf051ec262b3d43915e2835b59  FILE-MANIFEST.json
++c05d0661183cf27c6bee43f7d3b95eda1dbdf56bfbad58c98f00eb5972081519  FILE-MANIFEST.json
+diff --git a/docker-worker/WORKER-IMAGE-MANIFEST.json b/docker-worker/WORKER-IMAGE-MANIFEST.json
+index d759fb6..2d6cc1e 100644
+--- a/docker-worker/WORKER-IMAGE-MANIFEST.json
++++ b/docker-worker/WORKER-IMAGE-MANIFEST.json
+@@ -1,6 +1,6 @@
+ {
+   "format": 1,
+-  "release": "5.0.0-worker-docker.2",
++  "release": "5.0.0-worker-docker.3",
+   "files": [
+     {
+       "sourcePath": "docker-worker/check.mjs",
+@@ -35,7 +35,7 @@
+     {
+       "sourcePath": "ops/workstation-check.mjs",
+       "imagePath": "ops/workstation-check.mjs",
+-      "sha256": "d0579a8cbb16a920fb6641e08d4635c8d8c3d07edd3d2b233ef6f774e8af5b49"
++      "sha256": "43d076fa4c079397cfdcb587f9fabff0a0d3c3772baad0b3fe284784540c318f"
+     },
+     {
+       "sourcePath": "ops/workstation-config.mjs",
+@@ -45,12 +45,12 @@
+     {
+       "sourcePath": "docker-worker/package-lock.json",
+       "imagePath": "package-lock.json",
+-      "sha256": "4c71f015a92e13dd63bd401d0aea6c2d0eeecca475e86f30b2a66ab41255019f"
++      "sha256": "5ebad65013a449c03e8f2e376325a07b1566d491e7f046a12564f4b4129df793"
+     },
+     {
+       "sourcePath": "docker-worker/package.json",
+       "imagePath": "package.json",
+-      "sha256": "9167a53dc7120ce58afe9f662c773537356218b4098a0187df0fe119f5c8f79d"
++      "sha256": "2f6d7083a1d50b788107caf1a0d3ccf0774bab9214c7b334543d0519894f7590"
+     },
+     {
+       "sourcePath": "server/approval-validity.js",
+@@ -135,7 +135,7 @@
+     {
+       "sourcePath": "worker/executor.mjs",
+       "imagePath": "worker/executor.mjs",
+-      "sha256": "9a706bc0130211750ce61898d4e1c6744ca2b79bc8bd281146a558a6f8894946"
++      "sha256": "ac741f653d7932cae78f8206b1289e77fec4b20de378ec5da0f234b9edcf348c"
+     },
+     {
+       "sourcePath": "worker/main.mjs",
+@@ -145,7 +145,7 @@
+     {
+       "sourcePath": "worker/store.mjs",
+       "imagePath": "worker/store.mjs",
+-      "sha256": "52dbfa45ae2715ef66e839e7d504d69db37ee088e3f159a0397370b639be0687"
++      "sha256": "d0063f6d1843d49435f8f37c0c5dd4aac41144959b8f428b962f8edc8fd5d112"
+     },
+     {
+       "sourcePath": "worker/usage.mjs",
+diff --git a/docker-worker/package-lock.json b/docker-worker/package-lock.json
+index 6310dbd..d75829d 100644
+--- a/docker-worker/package-lock.json
++++ b/docker-worker/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "power-tool-dedicated-worker",
+-  "version": "5.0.0-docker.2",
++  "version": "5.0.0-docker.3",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "power-tool-dedicated-worker",
+-      "version": "5.0.0-docker.2",
++      "version": "5.0.0-docker.3",
+       "dependencies": {
+         "cors": "2.8.6",
+         "dotenv": "17.4.2",
+diff --git a/docker-worker/package.json b/docker-worker/package.json
+index 3ff1b40..3fa8cb5 100644
+--- a/docker-worker/package.json
++++ b/docker-worker/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "power-tool-dedicated-worker",
+-  "version": "5.0.0-docker.2",
++  "version": "5.0.0-docker.3",
+   "private": true,
+   "type": "module",
+   "engines": {
+diff --git a/docs/docker-worker/DBA-MIGRATION.md b/docs/docker-worker/DBA-MIGRATION.md
+new file mode 100644
+index 0000000..199193f
+--- /dev/null
++++ b/docs/docker-worker/DBA-MIGRATION.md
+@@ -0,0 +1,100 @@
++# DBA review and additive migration — Docker .3
++
++**Do not execute against production until independent company DBA approval, a verified backup and successful isolated restore.** This is an author-reviewed, native-fixture-tested migration candidate, not a claim of company DBA sign-off. No company database was contacted during development.
++
++Confirmed target: PostgreSQL **16.6**, database `confirmation_powertool_machine`, business schema `power_tool`, existing **`power_tool."power_tool-logs"`**. Tests used native PostgreSQL **16.15**, not the exact 16.6 binary. SQL uses PG16-compatible catalog/SQL features; the actual 16.6 rehearsal remains a DBA gate.
++
++Use `sql/002-reviewed-pipeline-and-worker-grants.sql` as the explicit production migration entry point. `001-power-tool-pipeline.sql` remains the standalone staging/schema definition, now checking the quoted logs table; it does not substitute for the guarded permissions procedure. Neither script is executed by Docker Build, Config, Preflight, Start or the worker. SQL scripts are excluded from the worker image build context.
++
++## What changes, and what does not
++
++The migration checks the exact database/version, the existing business columns and the existing non-deferrable unique log event pair before adding objects. It creates only:
++
++- `power_tool_pipeline` schema if absent;
++- `power_tool_pipeline.operation_receipts`, keyed by `operation_id`, with compressed exact response/hash/status/operation and commit time;
++- `power_tool_pipeline.audit_events`, keyed by `(operation_id,event_key)`, with event JSON/time;
++- one audit-time index.
++
++It preserves the logs table name, OID, existing rows, ID default/sequence and unique constraint. It does not rename, drop, recreate or duplicate that table, move data or run DML against business records. No login/password, role membership, object ownership, default privilege, PUBLIC grant or unrelated object is changed.
++
++Grants go only to the explicitly named existing dedicated worker role:
++
++| Object | Added permission |
++| --- | --- |
++| Existing target database | CONNECT |
++| `power_tool`, `power_tool_pipeline` | USAGE |
++| Two named pipeline tables | SELECT, INSERT only |
++| `power_tool_meta` | SELECT |
++| Five named category/staff/request/item tables; usage; quoted logs | SELECT, INSERT, UPDATE |
++| `power_tool_staff_accounts` | DELETE for the existing authorized staff workflow |
++| Actual sequence returned by `pg_get_serial_sequence('power_tool."power_tool-logs"','id')` | USAGE only, when present |
++
++No blanket ALL TABLES/default-privilege grant, schema CREATE, pipeline UPDATE/DELETE/TRUNCATE, business-table DELETE (except staff), grant option, role escalation or new business-table creation is added. Existing excess permissions are not silently removed. The script refuses a superuser/DB-owner/powerful worker role, PUBLIC pipeline privileges, incompatible existing pipeline tables/keys/defaults, or pre-existing broad pipeline mutation/DDL rights. Such a failure needs DBA review, not a forced rerun or automatic privilege revocation.
++
++Use a separate approved worker login, **not an account shared with DockFlow or the existing company Power Tool containers**. The DBA must independently review role memberships and all existing effective rights; this script adds scoped grants and cannot establish organization-wide least privilege or company transport policy by itself. It does not create/change credentials.
++
++## Required independent review record
++
++Record reviewer/date, source and SQL SHA256, approved target identity/16.6 version, the worker role and memberships, current table definitions/defaults, the logs unique constraint/sequence, existing pipeline state and ACLs, backup location/hash and successful isolated restore evidence. Verify the same existing business table OIDs/data fingerprints before/after rehearsal and that only expected additive objects/grants appear. Keep those records private.
++
++Review/test the migration on the restored isolated instance first, including wrong-database/missing-approval failure, rerun safety, worker Preflight, log upsert, receipt replay and duplicate-operation behavior. Never start a staging worker against the live Ubuntu queue.
++
++## Backup and isolated restore first — DBA-operated example
++
++Use approved PostgreSQL 16 client tools and private `pg_service.conf` / passfile entries. No Windows Node upgrade is needed. Service names below are placeholders the DBA must configure/review privately. The restore service must point to a separate isolated instance and an empty disposable target; **never the company source**. These commands are instructions only, not executed by this release.
++
++```powershell
++$ErrorActionPreference = 'Stop'
++$Private = 'C:\PowerTool\private'
++$Source = 'C:\YOUR-REVIEWED-CHECKOUT\PowerTool-Services'
++$Stamp = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
++$env:PGSERVICEFILE = "$Private\pg_service.conf"
++$env:PGPASSFILE = "$Private\pgpass.conf"
++$Backup = "$Private\pt5-before-pipeline-$Stamp.dump"
++# DBA must verify both private service destinations before these commands.
++pg_dump.exe --dbname='service=pt5_company_dba' --format=custom --file=$Backup
++if ($LASTEXITCODE -ne 0) { throw 'Backup failed; migration blocked' }
++Get-FileHash -LiteralPath $Backup -Algorithm SHA256
++pg_restore.exe --list $Backup | Out-File "$Private\restore-list-$Stamp.txt"
++if ($LASTEXITCODE -ne 0) { throw 'Backup inspection failed' }
++pg_restore.exe --dbname='service=pt5_isolated_restore' --single-transaction --exit-on-error --no-owner --no-privileges $Backup
++if ($LASTEXITCODE -ne 0) { throw 'Isolated restore failed; migration blocked' }
++```
++
++Inspect source/restored metadata, expected row counts/fingerprints and protected receipts. Confirm credentials and approved non-TLS/TLS policy independently. Configure any required isolated test role outside this migration. Do not share backup/passfile/service file contents, actual usernames/passwords, row data or queue files in Git/chat. Do not use `--clean`, production restore or broad database cleanup to make a rehearsal pass.
++
++## Explicit DBA application after approval
++
++In the **same approved DBA connection** before the migration, set these session-only context values. They do not change PostgreSQL server configuration. They are reviewer attestations, not proof created by setting flags:
++
++```sql
++SELECT set_config('pt5.worker_role','APPROVED_EXISTING_DEDICATED_WORKER_ROLE',false);
++SELECT set_config('pt5.backup_restore_verified','YES_ISOLATED_RESTORE_VERIFIED',false);
++SELECT set_config('pt5.migration_approved','YES_REVIEWED_ADDITIVE_PIPELINE',false);
++```
++
++The DBA can use their approved SQL client: set context, execute the reviewed `002` SQL in that session, inspect completion. Or place the reviewed context statements (no password) in an ACL-protected private `dba-approved-context.sql` and explicitly invoke psql. Rehearse against the isolated restored canonical database first, then production only in its separately authorized window:
++
++```powershell
++# Source service/application requires FINAL independent DBA authorization first.
++psql.exe --no-psqlrc --dbname='service=pt5_company_dba' --set=ON_ERROR_STOP=1 --file="$Private\dba-approved-context.sql" --file="$Source\sql\002-reviewed-pipeline-and-worker-grants.sql"
++if ($LASTEXITCODE -ne 0) { throw 'Migration stopped; keep evidence and inspect before any retry' }
++```
++
++All changes are in one transaction with a 3-second lock timeout, 30-second statement timeout and migration advisory lock. Missing approval, wrong database, unexpected shape or unsafe privileges abort it. On failure in a GUI session issue `ROLLBACK`; psql with ON_ERROR_STOP exits and the connection rolls back. Do not bypass guards, rename a business table, add a duplicate log table or retry blindly.
++
++After authorized migration, verify original table OIDs/fingerprints/constraints and scoped grants, then have the workstation operator run Docker **Config and read-only Preflight under the dedicated worker credentials**. Preflight must pass with `logsUpsertUnique`, `receiptPrimaryKey`, `auditPrimaryKey` true and sequence USAGE when applicable. It makes no business writes or job claims. If anything is missing, return to DBA review; the worker never auto-migrates.
++
++## Activation and rollback boundaries
++
++DB migration approval is separate from worker activation. Review pending/leased/result-pending/uncertain operations and receipts; no automatic resubmission/new operation IDs or queue deletion. Obtain operator authorization only after verified schema/grants, backup/restore, transport/key checks, no duplicate worker and unchanged other-service baselines.
++
++For a failed worker rollout, stop/roll back only the dedicated worker as documented. Leave additive pipeline tables, receipts and audits intact. Do not drop them, revoke another service's privileges, restore an old backup over new commits, or stop legacy Power Tool/DockFlow containers as a rollback shortcut. If the previous worker never became healthy, stopping the new worker is the safe return to that prior state.
++
++## Technical review performed vs. pending
++
++Completed here: author source review; native PG16.15 compile/execution; unchanged table OID/row-fingerprint checks; guarded failure/atomicity; rerun; non-owner role/grant denial; quoted log upsert; concurrent single receipt/write; persisted replay after DB restart; idempotency conflict and reconciliation checks. These automated assertions independently check database outcomes, not just SQL text.
++
++Pending: independent **company DBA** review/sign-off, actual PostgreSQL 16.6 backup/isolated restore and metadata/ACL confirmation, actual Docker/Windows runtime checks and production activation approval. Do not represent the local technical review as completed company authorization.
++
++PostgreSQL 16 references: https://www.postgresql.org/docs/16/sql-grant.html and https://www.postgresql.org/docs/16/functions-info.html
+diff --git a/docs/docker-worker/REVIEW-REPORT.md b/docs/docker-worker/REVIEW-REPORT.md
+index f3dd101..e514c8e 100644
+--- a/docs/docker-worker/REVIEW-REPORT.md
++++ b/docs/docker-worker/REVIEW-REPORT.md
+@@ -1,17 +1,15 @@
+-# Worker Docker .2 — focused compatibility review
++# Power Tool Docker .3 — review outcome
+ 
+-**Code ready for review (GO). Production activation NO-GO until site policy and actual-environment checks are approved.** No company/production endpoint was contacted; no deployment or Git operation was performed.
++**GO for source review and independent company DBA review; production activation remains NO-GO.** No company DB/production endpoint, existing service/container or Windows Node was changed. Connected GitHub access is read-only; source/patch deliverables are based on verified main commit `84818c704b6c77d1f73adff315f16554604dd857` (all 275 blobs matched).
+ 
+-Root cause: `.1` validated/statted the PostgreSQL CA unconditionally and hard-required database TLS, although the existing approved connection uses non-TLS. `.2` supports explicit `PT_DB_SSL=disable` only with a true private policy opt-in, an RFC1918 IPv4 and an exact matching private endpoint on port 5432 / the existing database. No mode silently defaults to plaintext. Missing approval, public/DNS/loopback addresses or mismatches are rejected.
++The dedicated worker now uses `power_tool."power_tool-logs"` in its upsert and health check. Preflight uses proper quoted relation names, checks the existing event-pair unique constraint, inspects the quoted ID sequence/USAGE and verifies pipeline primary keys. No underscore-named log table is created or used as a fallback. Legacy storage/verifier files remain unchanged because they are not the dedicated worker path.
+ 
+-In that mode `PT_DB_CA_FILE` is optional and even a stale path is never read. The read-only trust directory can be empty. Verified PostgreSQL TLS remains available via `PT_DB_SSL=require` and the TLS template. Ubuntu HTTPS verification, any configured HTTPS inspection CA, worker key authentication, secret-path/ACL/integrity safeguards and activation approval remain enforced. Preflight reports database mode separately from verified bridge HTTPS.
++`001` now verifies the correct logs table. The new guarded `002` SQL adds only the pipeline schema, receipt/audit tables, audit-time index and explicit scoped grants to an existing dedicated non-powerful role. It requires DBA backup/isolated-restore and migration approval context. It does not create a login, alter existing table identity/data/constraints, rename/drop/copy tables, broaden PUBLIC/default privileges or auto-repair incompatible schema/ACLs. The actual existing ID sequence is granted USAGE only. SQL scripts are excluded from the worker image and are never called by its launch/preflight helpers.
+ 
+-**Eight focused tests passed, zero failures:** no-PEM Config/preflight configuration and stale-path handling; explicit private endpoint/policy negatives; preserved database TLS/CA validation; HTTPS/key/identity/secret-path guards; real native PostgreSQL read-only preflight and missing-schema reporting; actual local HTTPS/native PostgreSQL verified-TLS regression; existing configuration security regression; current source/image manifest tamper checks. Test service URLs were local or stubbed; the approved company address was never contacted. No extra soak or unrelated business/UI test suite was started.
++**Final validation: 23 tests passed, zero failures.** Nine new native cases cover preflight before/after migration, scope/approval guards, existing table OID/data preservation, idempotent DDL/grants, non-owner role permission denials, log upsert ID/created_at preservation, one write/receipt under concurrent duplicates, persistent replay after DB restart, conflict/reconciliation behavior and missing unique/sequence permissions. Thirteen affected business/private-mode regression cases and one integrity/tampering case passed. Static checks prove preserved queue/transaction/protocol/business/UI/resource logic and unchanged 114 dependency pins. No extended soak was started; unrelated passing suites were not repeated.
+ 
+-Static checks confirm unchanged worker protocol, queue/lease/transaction/receipt code, SQL, business/UI code, Node image, 114 runtime dependency pins, resource limits and Compose isolation. No actual environment file, CA/key, dump, credential, company rows or provided company IP appears in the Git-ready source. The separate private operator guide contains the operator-supplied endpoint/path so they need not be committed.
++Native test database: **PostgreSQL 16.15**, with the hyphenated logs table, all required columns and the existing UNIQUE pair. Actual company version **16.6** is operator-confirmed; its exact binary was not tested here. Initial authoring syntax/fixture errors were corrected before final passing tests. Evidence records the final run.
+ 
+-**Not executed here:** fresh `.2` Docker build/runtime/cgroup checks or Windows PowerShell execution (those tools are unavailable here); company policy, actual DB grants/schema, backup/restore, bridge authentication and pending-operation reconciliation. The user-reported successful `.1` build is not treated as a `.2` test result. CI source/build/parser checks remain included but were not triggered. Older `.1` evidence is historical and separately retained.
++**Still required:** independent company DBA review/sign-off, approved company transport/role/credentials, actual PG16.6 backup and successful isolated restore, metadata/grant verification and pending-operation reconciliation; then actual Windows/Docker Build/Config/Preflight and authorized runtime checks. Docker/PowerShell are unavailable in this environment. Local technical/automated review is not company DBA approval.
+ 
+-Before activation, obtain/record company approval for non-TLS; run Docker Build/Config/Preflight on the actual AI workstation, verify approved credentials and schema/grants, retain and verify a backup/isolated restore, reconcile pending/uncertain operations against receipts, rule out a competing worker, then authorize Start and verify resources/authentication/other-service baselines. If company policy prohibits non-TLS, that is a blocker; do not enable the opt-in or bypass certificate checks. No schema migration, data deletion or automatic pending-operation retry is performed by this fix.
+-
+-Use only new immutable image tag `5.0.0-worker-docker.2`. Keep `.1`, existing services and all backups. If `.1` never passed Config/started healthily, rollback first activation by stopping only the new worker; do not start the known broken `.1` configuration. Full procedures are in `WINDOWS-RUNBOOK.md`.
++No real env file, key/certificate, dump, credential, company row data or internal company DB address is included in the Git-ready source. Review `DBA-MIGRATION.md` before any SQL. Keep old images/source/backups and preserve receipts during worker-only rollback. No production deployment or remote Git write was performed.
+diff --git a/docs/docker-worker/WINDOWS-RUNBOOK.md b/docs/docker-worker/WINDOWS-RUNBOOK.md
+index b603e7a..4e72881 100644
+--- a/docs/docker-worker/WINDOWS-RUNBOOK.md
++++ b/docs/docker-worker/WINDOWS-RUNBOOK.md
+@@ -1,8 +1,8 @@
+-# Worker Docker .2 — compatibility fix and Windows commands
++# Worker Docker .3 — compatibility fix and Windows commands
+ 
+ Run only on the **company AI workstation** in Windows PowerShell 5.1+. Use the existing local Docker Desktop Linux engine. Do not upgrade Windows Node/PATH, restart/switch Docker, run the root multi-service Compose file, change Ubuntu or stop any other project's containers. All worker commands below use only `powertool-services` / `worker`.
+ 
+-## 1. Preserve current source/settings, then obtain the reviewed .2 source
++## 1. Preserve current source/settings, then obtain the reviewed .3 source
+ 
+ The operator publishes the reviewed source themselves. Only after that, use `git pull --ff-only` below. Alternatively extract the complete ZIP into a new release directory, set `$Source` to it and skip Git commands. Do not overlay or reset unrelated work. The delivered source has placeholders; the separate private operator guide supplies the current workstation path and approved private endpoint.
+ 
+@@ -10,13 +10,13 @@ The operator publishes the reviewed source themselves. Only after that, use `git
+ $ErrorActionPreference = 'Stop'
+ $Source = 'C:\YOUR-REVIEWED-CHECKOUT\PowerTool-Services'
+ $Private = 'C:\PowerTool\private'
+-$Tag = '5.0.0-worker-docker.2'
++$Tag = '5.0.0-worker-docker.3'
+ $Stamp = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
+ Set-Location $Source
+ if (!(Test-Path -LiteralPath $Private -PathType Container)) { throw 'Create a dedicated ACL-protected private folder first; do not alter existing service ACLs' }
+-$SourceBackup = "$Private\source-before-docker2-$Stamp.zip"
+-$EnvBackup = "$Private\worker-before-docker2-$Stamp.env"
+-$ComposeBackup = "$Private\docker-before-docker2-$Stamp.env"
++$SourceBackup = "$Private\source-before-docker3-$Stamp.zip"
++$EnvBackup = "$Private\worker-before-docker3-$Stamp.env"
++$ComposeBackup = "$Private\docker-before-docker3-$Stamp.env"
+ if (Test-Path "$Private\worker.env") { Copy-Item "$Private\worker.env" $EnvBackup }
+ if (Test-Path "$Private\docker.env") { Copy-Item "$Private\docker.env" $ComposeBackup }
+ if (git status --porcelain) { throw 'Save/review your Git changes first; do not reset or overwrite them' }
+@@ -49,12 +49,15 @@ The opt-in is deliberate site approval, not a company policy bypass. If policy p
+ 
+ Keep the existing HTTPS bridge/app routes. A configured `NODE_EXTRA_CA_CERTS` remains required and validated independently. If no HTTPS inspection CA is required, omit that setting too; the `$Private\ca` directory can be **empty**. Do not create `postgres-ca.pem` or fake certificates for non-TLS mode.
+ 
+-In private `docker.env`, retain the dedicated file/directory paths and change only `PT_WORKER_IMAGE_TAG=5.0.0-worker-docker.2`. The protected trust path must exist (empty is allowed). Keep Windows ACLs limited to the approved operator, SYSTEM and Administrators; the helper checks them. Do not weaken existing directory ACLs, print env contents, dump full Docker config/inspect, share private reports, or upload private backups.
++In private `docker.env`, retain the dedicated file/directory paths and change only `PT_WORKER_IMAGE_TAG=5.0.0-worker-docker.3`. The protected trust path must exist (empty is allowed). Keep Windows ACLs limited to the approved operator, SYSTEM and Administrators; the helper checks them. Do not weaken existing directory ACLs, print env contents, dump full Docker config/inspect, share private reports, or upload private backups.
+ 
+ ## 3. Baseline, Docker Build, Config and read-only Preflight
+ 
++This release recognizes `power_tool."power_tool-logs"`; it does not create/rename a business logs table. PostgreSQL 16.6 is supported by the PG16+ version guard. Missing `power_tool_pipeline` objects keep Preflight blocked. Follow `DBA-MIGRATION.md` for independent review, backup/isolated restore, approved SQL and scoped role grants; never run a migration as an automatic response to Preflight failure. No SQL migration runs during Build/Config/Preflight/Start.
++
++
+ ```powershell
+-$Baseline = "$Private\other-containers-docker2-$Stamp.json"
++$Baseline = "$Private\other-containers-docker3-$Stamp.json"
+ & '.\ops\worker-docker.ps1' -Action Snapshot -PrivateDirectory $Private -Report $Baseline
+ if ($LASTEXITCODE -ne 0) { throw 'Baseline failed' }
+ & '.\ops\worker-docker.ps1' -Action Build -PrivateDirectory $Private -ImageTag $Tag
+@@ -76,7 +79,7 @@ Before Start, confirm all of these privately: exact approved endpoint and compan
+ Copy the **new** approval example to a new private file; do not reuse a `.1` approval. Review each field and evidence reference. `approvedDatabaseAddressAndSecurityModeMatched` and `databaseTransportPolicyApproved` must be true only after site approval. Pin exact manifest/image IDs, set GO and a fresh UTC review time (valid 24 hours). This is operator attestation, not certification made by flipping flags.
+ 
+ ```powershell
+-$Approval = "$Private\activation-docker2-$Stamp.json"
++$Approval = "$Private\activation-docker3-$Stamp.json"
+ Copy-Item '.\docs\docker-worker\approval.example.json' $Approval
+ (Get-FileHash '.\FILE-MANIFEST.json' -Algorithm SHA256).Hash.ToLowerInvariant()
+ docker.exe image inspect "powertool-services-worker:$Tag" --format '{{.Id}}'
+@@ -109,7 +112,7 @@ Do not start `.1` with the same missing-CA configuration: that would recreate th
+ For a later update from an **already healthy** `.2` worker, capture rollback before changing source/settings:
+ 
+ ```powershell
+-$Rollback = "$Private\rollback-healthy-docker2-$Stamp.json"
++$Rollback = "$Private\rollback-healthy-docker3-$Stamp.json"
+ & '.\ops\worker-docker.ps1' -Action SaveRollback -PrivateDirectory $Private -ImageTag $Tag -RollbackFile $Rollback
+ if ($LASTEXITCODE -ne 0) { throw 'Healthy rollback capture failed' }
+ ```
+diff --git a/docs/docker-worker/docker.env.example b/docs/docker-worker/docker.env.example
+index 39ab546..18ccb55 100644
+--- a/docs/docker-worker/docker.env.example
++++ b/docs/docker-worker/docker.env.example
+@@ -2,4 +2,4 @@
+ PT_WORKER_ENV_FILE=C:/PowerTool/private/worker.env
+ PT_WORKER_CA_DIR=C:/PowerTool/private/ca
+ # The trust directory may be EMPTY in approved non-TLS mode (no PEM required).
+-PT_WORKER_IMAGE_TAG=5.0.0-worker-docker.2
++PT_WORKER_IMAGE_TAG=5.0.0-worker-docker.3
+diff --git a/evidence/docker-worker-logs/business-and-private-preflight-tests.log b/evidence/docker-worker-logs/business-and-private-preflight-tests.log
+new file mode 100644
+index 0000000..25335ed
+--- /dev/null
++++ b/evidence/docker-worker-logs/business-and-private-preflight-tests.log
+@@ -0,0 +1,91 @@
++✔ Approved private Config and preflight configuration need no PostgreSQL PEM; stale DB CA is not read (12.989775ms)
++✔ Private mode requires explicit policy approval and an exact private endpoint, never a silent default (5.621512ms)
++✔ Verified PostgreSQL TLS is preserved, including mandatory Docker CA validation (6.849895ms)
++✔ Database non-TLS never bypasses HTTPS trust, route, worker authentication or identity guards (3.025969ms)
++✔ Read-only Docker preflight succeeds without PEM and reports missing schemas; native synthetic PG only (1166.259276ms)
++{"timestamp":"2026-12-02T08:07:35.253Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
++{"timestamp":"2026-12-02T08:07:35.399Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"aa2b19ed-c65d-4c4e-88ae-6f5c938e432b","method":"POST","path":"/api/auth/login","status":200,"durationMs":43}
++{"event":"power_tool.api.completed","correlationId":"1e8ed8de-ab74-475d-b297-93838a97fc62","operation":"login","jobId":"9ce9c6b1-fd1a-4285-96f6-4a21abc70cd7","status":200,"durationMs":122,"responseBytes":67}
++{"timestamp":"2026-12-02T08:07:35.498Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"945fe426-aa42-41d0-8635-6c07ec06b750","method":"POST","path":"/api/auth/login","status":200,"durationMs":32}
++{"event":"power_tool.api.completed","correlationId":"29cc622e-1ac2-4c2e-9935-5893ae3625fb","operation":"login","jobId":"9855b546-7a02-40e9-aee6-066135fffd18","status":200,"durationMs":104,"responseBytes":76}
++{"timestamp":"2026-12-02T08:07:35.591Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"82bf2d5b-4d1b-4c0d-84fc-516b68221108","method":"GET","path":"/api/categories","status":200,"durationMs":1}
++{"event":"power_tool.api.completed","correlationId":"7903e598-e78c-43c2-8730-b8cf7e306d64","operation":"categories","jobId":"ca729497-d653-4636-9699-48d22ebd417d","status":200,"durationMs":108,"responseBytes":1234}
++{"event":"power_tool.api.completed","correlationId":"4bdc4eed-50b3-4acb-b326-f28bc0ace2da","operation":"category.update","jobId":null,"status":401,"durationMs":0,"responseBytes":214}
++{"event":"power_tool.api.completed","correlationId":"a0671f35-de59-4ce8-8690-da95b5b01ce1","operation":"category.update","jobId":null,"status":401,"durationMs":0,"responseBytes":214}
++{"timestamp":"2026-12-02T08:07:35.708Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"171a7830-9073-4abb-ae79-527d18595d08","method":"PUT","path":"/api/categories/:id","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"91b9c9d1-49f6-44b5-8725-7731c7bb4209","operation":"category.update","jobId":"faa8d5aa-89dc-424f-a538-15ea78d46b1b","status":200,"durationMs":107,"responseBytes":567}
++▶ native company PostgreSQL business compatibility through the dedicated pipeline
++  ✔ preserves fixed ELC/Portable categories and blocks public builder access (121.057634ms)
++{"timestamp":"2026-12-02T08:07:35.815Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7fce5cb1-b4c5-458c-9fe6-71bf9cc2f8eb","method":"POST","path":"/api/requests","status":201,"durationMs":4}
++{"event":"power_tool.api.completed","correlationId":"d091c50b-da31-4e01-92f3-6055c93f7192","operation":"request.create","jobId":"c90c2ba1-0d21-4290-a4d9-9780e7cb4656","status":201,"durationMs":108,"responseBytes":1257}
++{"event":"power_tool.api.completed","correlationId":"a181d256-0d48-4180-adec-ce2a29716ca3","operation":"request.create","jobId":"c90c2ba1-0d21-4290-a4d9-9780e7cb4656","status":201,"durationMs":3,"responseBytes":1257}
++{"event":"power_tool.bridge.error","error":"IDEMPOTENCY_CONFLICT","code":"IDEMPOTENCY_CONFLICT","correlationId":"0477c10a-fe17-45bd-8f83-791aaead1ebf","stage":"validation","jobId":null,"operation":"POST /v1/jobs","durationMs":0,"reason":"IDEMPOTENCY_CONFLICT"}
++{"event":"power_tool.api.completed","correlationId":"533efbd8-1a2d-4133-a289-0bba64ab6660","operation":"request.create","jobId":null,"status":409,"durationMs":3,"responseBytes":223}
++  ✔ creates a request once and returns the identical receipt after a repeated operation (126.563005ms)
++{"timestamp":"2026-12-02T08:07:35.931Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"0dc82d7e-7dfc-4267-b815-2f978719ecc1","method":"GET","path":"/api/requests/reference/:referenceId","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"20c10152-9d17-4667-8a2d-beea644cd0f3","operation":"request.detail","jobId":"d7b1db47-bc2a-41e4-8f32-ea3986b209e1","status":200,"durationMs":105,"responseBytes":1312}
++{"timestamp":"2026-12-02T08:07:36.041Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"fd5c0ed3-a16c-47fd-a0d0-be3d035c592f","method":"POST","path":"/api/requests/:id/approve","status":400,"durationMs":4}
++{"event":"power_tool.api.completed","correlationId":"9885dd12-cd20-4fce-8d54-b26396969947","operation":"request.change","jobId":"bb471990-b894-4b6b-8b69-94654cb59df5","status":400,"durationMs":106,"responseBytes":247}
++{"timestamp":"2026-12-02T08:07:36.160Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"9549c424-392b-43f9-ac04-74c7ca56f903","method":"POST","path":"/api/requests/:id/approve","status":201,"durationMs":17}
++{"event":"power_tool.api.completed","correlationId":"9228bdd0-57bc-4b95-b012-1003e2af118b","operation":"request.change","jobId":"09cc3975-202e-4074-ab31-57dd74350641","status":201,"durationMs":104,"responseBytes":7099}
++{"event":"power_tool.api.completed","correlationId":"db75f9f9-6858-43ca-971c-e57147e23541","operation":"request.change","jobId":"09cc3975-202e-4074-ab31-57dd74350641","status":201,"durationMs":3,"responseBytes":7099}
++{"timestamp":"2026-12-02T08:07:36.268Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"1981f864-7abc-4df7-bddd-6f18afb20db8","method":"POST","path":"/api/requests/:id/approve","status":200,"durationMs":12}
++{"event":"power_tool.api.completed","correlationId":"db66f5ed-c67d-4f90-b164-439af47e7283","operation":"request.change","jobId":"956d1681-8e49-4123-a05d-1277f39d1e1a","status":200,"durationMs":104,"responseBytes":7144}
++{"timestamp":"2026-12-02T08:07:36.381Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"edda8456-030f-4e18-aeae-d3d31be1854f","method":"GET","path":"/api/items/qr/:qrId","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"0d44062b-1ffb-41b2-8a7b-c75a95f48645","operation":"item.detail","jobId":"addd2e5e-5d6c-43f6-b8cf-4f942833a3c1","status":200,"durationMs":105,"responseBytes":5502}
++  ✔ retains reference lookup, required checklists and one winning approval/QR (557.263235ms)
++{"event":"power_tool.api.completed","correlationId":"4b47ca09-fedc-48d4-8ffd-74b1ea8642bf","operation":"item.update","jobId":null,"status":401,"durationMs":1,"responseBytes":210}
++{"timestamp":"2026-12-02T08:07:36.512Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"784b0b71-d02d-4448-8dc7-ee5a7ef45ab4","method":"PATCH","path":"/api/items/:id","status":200,"durationMs":4}
++{"event":"power_tool.api.completed","correlationId":"79114add-4580-460d-8296-e0e667dd9ff9","operation":"item.update","jobId":"4a8fab53-9060-489f-aac1-556886f983cb","status":200,"durationMs":106,"responseBytes":5508}
++{"timestamp":"2026-12-02T08:07:36.620Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"d293bfec-5101-4772-bdf6-239ce292d8b0","method":"POST","path":"/api/items/:id/renew","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"d11e1f62-4381-42f4-bfc1-504be5321677","operation":"item.change","jobId":"503a4029-93f5-4c80-a199-a0af5d68775a","status":200,"durationMs":105,"responseBytes":5198}
++{"timestamp":"2026-12-02T08:07:36.722Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"c271f37f-3256-4ee5-a007-55c0c67f34af","method":"POST","path":"/api/items/:id/archive","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"7c6cf594-09ce-4d13-84bd-158bee970de0","operation":"item.change","jobId":"99d7feee-7ead-47ec-a863-90fa4c15cb2f","status":200,"durationMs":105,"responseBytes":5558}
++{"timestamp":"2026-12-02T08:07:36.829Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"10a727f9-c8af-4fb4-a146-ed8b38db5bbc","method":"POST","path":"/api/items/:id/restore","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"8292ef8d-527c-411c-b362-d2591dacf507","operation":"item.change","jobId":"9fced335-a3b4-4048-a16a-5d2188f58e2f","status":200,"durationMs":105,"responseBytes":5525}
++  ✔ keeps item editing, renewal history, archive and restore and protects anonymous writes (438.211311ms)
++{"timestamp":"2026-12-02T08:07:36.970Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4ecc28ff-6eea-4d5e-9df8-6419466d49ea","method":"POST","path":"/api/staff/reviewers","status":403,"durationMs":39}
++{"event":"power_tool.api.completed","correlationId":"6049e34b-57ae-4fec-9b65-37453e6998dd","operation":"staff.create","jobId":"e7514c21-0d93-479d-ac00-305018a56b4e","status":403,"durationMs":105,"responseBytes":235}
++{"timestamp":"2026-12-02T08:07:37.093Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"d83ced5b-bb07-445d-ba3c-453653c41abd","method":"POST","path":"/api/staff/reviewers","status":201,"durationMs":65}
++{"event":"power_tool.api.completed","correlationId":"bc225237-6b2a-46aa-a171-fa4b267daf29","operation":"staff.create","jobId":"94b37c4a-fb0c-414b-8d7e-04a3ccdd261b","status":201,"durationMs":103,"responseBytes":144}
++{"timestamp":"2026-12-02T08:07:37.149Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"1a01f096-8d95-423b-ae61-7cd228583d7c","method":"GET","path":"/api/v5/staff","status":200,"durationMs":2}
++{"event":"power_tool.api.completed","correlationId":"7602d8cf-de4a-4ca4-b85d-74bdb6cde97f","operation":"staff.page","jobId":"9a133116-a982-4f33-885d-d2a08f092d0c","status":200,"durationMs":104,"responseBytes":326}
++{"timestamp":"2026-12-02T08:07:37.248Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"8446672b-4d7c-435e-a1a6-f52c2dbe6a38","method":"GET","path":"/api/v5/staff","status":200,"durationMs":1}
++{"event":"power_tool.api.completed","correlationId":"543bf8a9-e048-4f3d-ac9a-622e8f47fe4c","operation":"staff.page","jobId":"fce12a54-a0ea-4787-912b-17b2c68dfaeb","status":200,"durationMs":104,"responseBytes":81}
++{"timestamp":"2026-12-02T08:07:37.432Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"88750ee6-3c43-449d-b37b-32a4652b44aa","method":"DELETE","path":"/api/staff/reviewers/:id","status":200,"durationMs":65}
++{"event":"power_tool.api.completed","correlationId":"526e930b-2866-4ef5-83c5-ed4a75b91831","operation":"staff.delete","jobId":"033a0fe9-97b4-4b7c-935b-d871aea69124","status":200,"durationMs":208,"responseBytes":144}
++{"timestamp":"2026-12-02T08:07:37.600Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"fd8fc57c-6a1a-443d-903a-660b23b79216","method":"DELETE","path":"/api/staff/reviewers/:id","status":409,"durationMs":31}
++{"event":"power_tool.api.completed","correlationId":"4363d963-1db2-4bb9-b776-e221e592ea8b","operation":"staff.delete","jobId":"e9baf103-fa3f-453b-9cef-5e671cd95e88","status":409,"durationMs":104,"responseBytes":238}
++  ✔ preserves staff password confirmation, no password disclosure and last-reviewer protection (740.991101ms)
++{"timestamp":"2026-12-02T08:07:37.686Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"75f1cda6-3d8d-4a9a-abe3-b8488c42bd08","method":"POST","path":"/api/usage/visit","status":200,"durationMs":6}
++{"event":"power_tool.api.completed","correlationId":"dce35b18-2395-429a-9c59-86b1662b43cb","operation":"usage","jobId":"39e4b63a-d838-4a4c-b5f3-9777882ecb7b","status":200,"durationMs":104,"responseBytes":26}
++{"timestamp":"2026-12-02T08:07:37.786Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"99d7b3b2-b6f2-47e6-a30f-dd58bac8f57f","method":"POST","path":"/api/usage/event","status":200,"durationMs":4}
++{"event":"power_tool.api.completed","correlationId":"65ad3be4-430b-478a-80ff-0bfaad0cd42f","operation":"usage","jobId":"301bbdc6-5e03-4c88-bd2a-27a070297b90","status":200,"durationMs":104,"responseBytes":26}
++{"timestamp":"2026-12-02T08:07:37.888Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"affdd27e-a0cf-4608-bfe5-cf726204239c","method":"POST","path":"/api/usage/event","status":200,"durationMs":3}
++{"event":"power_tool.api.completed","correlationId":"67dc73c1-fc30-45b1-943d-6ae2f2278159","operation":"usage","jobId":"37a08907-6941-4f19-abdd-2784dc40a0a6","status":200,"durationMs":105,"responseBytes":27}
++  ✔ retains usage/QR/checklist audits and deduplicates repeated business event keys (325.849561ms)
++{"timestamp":"2026-12-02T08:07:38.032Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7480090b-d4d6-438b-b2c5-2cba94154e95","method":"GET","path":"/api/v5/page","status":200,"durationMs":9}
++{"event":"power_tool.api.completed","correlationId":"ad523e57-4204-4630-a780-d06702261553","operation":"bounded.read","jobId":"11985657-1c7d-4297-8fb6-828444ab97a9","status":200,"durationMs":105,"responseBytes":10779}
++{"timestamp":"2026-12-02T08:07:38.117Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"83f6fdec-1372-4063-9a2b-1c3b39e3234f","method":"GET","path":"/api/v5/page","status":200,"durationMs":7}
++{"event":"power_tool.api.completed","correlationId":"ff28d889-ddb6-4b41-b5a8-92a6980b821d","operation":"bounded.read","jobId":"c33a9db2-a87d-456b-be0b-66097cf094d5","status":200,"durationMs":105,"responseBytes":6440}
++{"timestamp":"2026-12-02T08:07:38.228Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"deb4562c-3455-4a9d-a09c-91de920eb693","method":"GET","path":"/api/v5/page","status":200,"durationMs":5}
++{"event":"power_tool.api.completed","correlationId":"f1b85639-8612-469e-b8b3-190bd2b1aef2","operation":"bounded.read","jobId":"4c8f511e-d6d0-469a-9d74-f06162d3e077","status":200,"durationMs":105,"responseBytes":5093}
++{"timestamp":"2026-12-02T08:07:38.332Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4363132e-a1c3-48f4-af57-1a0af085a6df","method":"GET","path":"/api/v5/page","status":400,"durationMs":1}
++{"event":"power_tool.api.completed","correlationId":"7b55e54f-2c59-44bd-91e9-d206acf12c0c","operation":"bounded.read","jobId":"adff20d1-4186-496a-9484-232058129c7c","status":400,"durationMs":104,"responseBytes":237}
++  ✔ bounds every list page, returns exact totals and filters beyond the first page (425.845742ms)
++{"timestamp":"2026-12-02T08:07:38.464Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4b1a1884-4df1-4db8-876d-d1d59d8fb64a","method":"GET","path":"/api/v5/page","status":200,"durationMs":5}
++{"event":"power_tool.api.completed","correlationId":"89ff9637-fa1b-4141-9cb4-9767186e7031","operation":"bounded.read","jobId":"cb5e694c-aad2-4c7c-9d1d-074e9b2382d7","status":200,"durationMs":105,"responseBytes":723}
++{"timestamp":"2026-12-02T08:07:38.559Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"789d6e99-83f3-49a4-835d-ad4fd3bddb25","method":"GET","path":"/api/v5/page","status":200,"durationMs":10}
++{"event":"power_tool.api.completed","correlationId":"3c1784b2-0d8d-4c52-ae52-4cc6e9d624b8","operation":"bounded.read","jobId":"3db81b6a-2161-4bec-b1a7-56c8697ee806","status":200,"durationMs":103,"responseBytes":79}
++{"timestamp":"2026-12-02T08:07:38.665Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"a1cbfb4d-d7dd-4b2d-940a-5caf2823232f","method":"GET","path":"/api/v5/page","status":200,"durationMs":6}
++{"event":"power_tool.api.completed","correlationId":"2120e7cc-8f86-4fe2-89f6-e6865338f34a","operation":"bounded.read","jobId":"d4410ad0-3a64-4c4d-ab90-0627a84f385b","status":200,"durationMs":104,"responseBytes":704}
++  ✔ list validity matches Manila date conversion and rejects malformed dates; search is literal (338.140094ms)
++✔ native company PostgreSQL business compatibility through the dedicated pipeline (4441.268386ms)
++ℹ tests 13
++ℹ suites 1
++ℹ pass 13
++ℹ fail 0
++ℹ cancelled 0
++ℹ skipped 0
++ℹ todo 0
++ℹ duration_ms 6096.504888
+diff --git a/evidence/docker-worker-logs/integrity-test.log b/evidence/docker-worker-logs/integrity-test.log
+new file mode 100644
+index 0000000..cad8417
+--- /dev/null
++++ b/evidence/docker-worker-logs/integrity-test.log
+@@ -0,0 +1,9 @@
++✔ Runtime manifest verifies source, maps the minimal dependency lock and rejects changed executable bytes (24.131568ms)
++ℹ tests 1
++ℹ suites 0
++ℹ pass 1
++ℹ fail 0
++ℹ cancelled 0
++ℹ skipped 0
++ℹ todo 0
++ℹ duration_ms 148.749436
+diff --git a/evidence/docker-worker-logs/logs-migration-tests.log b/evidence/docker-worker-logs/logs-migration-tests.log
+new file mode 100644
+index 0000000..96400bb
+--- /dev/null
++++ b/evidence/docker-worker-logs/logs-migration-tests.log
+@@ -0,0 +1,21 @@
++▶ native hyphenated logs and additive least-privilege pipeline migration
++  ✔ preflight recognizes the actual quoted logs and UNIQUE pair while missing pipeline blocks readiness (41.975788ms)
++  ✔ requires DBA backup/restore approval and exact target database before adding objects (9.454776ms)
++  ✔ adds pipeline objects/scoped grants without changing an existing logs table or any business rows (76.702539ms)
++  ✔ reruns safely and denies worker pipeline mutation/DDL rights beyond SELECT and INSERT (47.758192ms)
++{"timestamp":"2026-12-02T08:12:52.102Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
++  ✔ upserts the actual quoted log by the existing event pair, preserving ID and created_at (8.80488ms)
++{"timestamp":"2026-12-02T08:12:52.155Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7a4e23ca-8a03-496c-bb81-0b1b1f145a10","method":"POST","path":"/api/requests","status":201,"durationMs":14}
++  ✔ scoped worker health passes and concurrent duplicate operations commit one business write/receipt (192.828341ms)
++  ✔ persisted receipts replay after DB restart; conflicts and unknown reconciliation never duplicate writes (61.205378ms)
++  ✔ missing UNIQUE or sequence privileges block preflight, and migration refuses to repair business schema (76.86062ms)
++  ✔ refuses pre-existing excessive pipeline privileges without silently revoking them (27.733751ms)
++✔ native hyphenated logs and additive least-privilege pipeline migration (1783.769324ms)
++ℹ tests 9
++ℹ suites 1
++ℹ pass 9
++ℹ fail 0
++ℹ cancelled 0
++ℹ skipped 0
++ℹ todo 0
++ℹ duration_ms 2032.512934
+diff --git a/evidence/docker-worker-logs/result.json b/evidence/docker-worker-logs/result.json
+new file mode 100644
+index 0000000..4a867e9
+--- /dev/null
++++ b/evidence/docker-worker-logs/result.json
+@@ -0,0 +1,39 @@
++{
++  "release": "5.0.0-worker-docker.3",
++  "codeReview": "GO_FOR_OPERATOR_AND_INDEPENDENT_DBA_REVIEW",
++  "productionActivation": "NO-GO_UNTIL_DBA_BACKUP_RESTORE_SCHEMA_GRANTS_AND_WORKSTATION_GATES_APPROVED",
++  "finalTests": {
++    "passed": 23,
++    "failed": 0,
++    "newMigrationAndLogCases": 9,
++    "businessAndPrivateModeRegressionCases": 13,
++    "integrityCases": 1,
++    "extendedSoakStarted": false
++  },
++  "testedNativePostgres": "16.15",
++  "operatorConfirmedTargetPostgres": "16.6",
++  "exact16_6BinaryTested": false,
++  "logTarget": "power_tool.\"power_tool-logs\"",
++  "verified": [
++    "preflight before/after missing pipeline migration",
++    "unchanged existing table OID and row fingerprints across migration",
++    "existing unique pair and quoted ID sequence/USAGE",
++    "non-owner worker grant success and mutation/DDL denial",
++    "log upsert keeps ID/created_at and one event row",
++    "concurrent duplicate operations: one business write and receipt",
++    "receipt replay after DB restart; mismatch/reconcile-only protection",
++    "migration guard, rerun and no automatic business-schema repair"
++  ],
++  "reviewStatus": {
++    "authorTechnicalReview": "complete",
++    "automatedNativeOutcomeAndStaticSafetyChecks": "passed",
++    "independentCompanyDbaApproval": "pending"
++  },
++  "dockerBuild": "NOT_RUN_DOCKER_UNAVAILABLE",
++  "powerShellExecution": "NOT_RUN_POWERSHELL_UNAVAILABLE",
++  "actualCompanyBackupAndIsolatedRestore": "NOT_RUN_REQUIRED_BEFORE_PRODUCTION_SQL",
++  "productionContacted": false,
++  "productionChanged": false,
++  "remoteRepositoryChanged": false,
++  "knownDevelopmentCorrections": "Initial migration CASE syntax and synthetic app-scope/restart fixture errors were corrected before the final passing run; no production impact."
++}
+diff --git a/evidence/docker-worker-logs/scope-and-sql-safety.json b/evidence/docker-worker-logs/scope-and-sql-safety.json
+new file mode 100644
+index 0000000..fe8190b
+--- /dev/null
++++ b/evidence/docker-worker-logs/scope-and-sql-safety.json
+@@ -0,0 +1,16 @@
++{
++  "status": "passed",
++  "checks": {
++    "businessUiLegacyStorageQueueProtocolReceiptTransactionsResourcesAndPrivateTransportPreserved": true,
++    "onlyQuotedLogTargetChangedInStoreAndExecutor": true,
++    "migrationOnlyAddsNamedPipelineObjectsAndScopedGrants": true,
++    "currentWorkerImageIntegrityAndNoAutomaticMigrationOrSqlBuildContext": true,
++    "114DependencyPinsUnchanged": true,
++    "noActualPrivateEnvKeysDumpsCredentialsCompanyDataOrDbAddressInGitSource": true,
++    "productionContacted": false,
++    "productionChanged": false,
++    "dockerExecuted": false,
++    "windowsPowerShellExecuted": false,
++    "independentCompanyDbaSignoff": "PENDING"
++  }
++}
+diff --git a/ops/prepare-worker-manifest.mjs b/ops/prepare-worker-manifest.mjs
+index ec0b23d..b38e7ea 100644
+--- a/ops/prepare-worker-manifest.mjs
++++ b/ops/prepare-worker-manifest.mjs
+@@ -11,7 +11,7 @@ for(const name of ['package.json','package-lock.json'])files.push({sourcePath:'d
+ for(const name of ['workstation-config.mjs','workstation-check.mjs'])files.push({sourcePath:'ops/'+name,imagePath:'ops/'+name});
+ for(const file of files)file.sha256=createHash('sha256').update(await readFile(path.join(root,file.sourcePath))).digest('hex');
+ files.sort((a,b)=>a.imagePath.localeCompare(b.imagePath));
+-await writeFile(path.join(root,'docker-worker/WORKER-IMAGE-MANIFEST.json'),JSON.stringify({format:1,release:'5.0.0-worker-docker.2',files},null,2)+'\n');
++await writeFile(path.join(root,'docker-worker/WORKER-IMAGE-MANIFEST.json'),JSON.stringify({format:1,release:'5.0.0-worker-docker.3',files},null,2)+'\n');
+ const contextFiles=[...new Set([...files.map(f=>f.sourcePath),'docker-worker/WORKER-IMAGE-MANIFEST.json','Dockerfile.worker','Dockerfile.worker.dockerignore'])].sort();
+ const directories=[...new Set(contextFiles.filter(f=>f.includes('/')).map(f=>f.split('/')[0]))].sort();
+ await writeFile(path.join(root,'Dockerfile.worker.dockerignore'),'# Generated exact build-context allowlist. Unknown files and private settings stay out.\n**\n'+directories.map(f=>'!'+f+'/\n'+f+'/**').join('\n')+'\n'+contextFiles.map(f=>'!'+f).join('\n')+'\n');
+diff --git a/ops/workstation-check.mjs b/ops/workstation-check.mjs
+index 53b279c..9774461 100644
+--- a/ops/workstation-check.mjs
++++ b/ops/workstation-check.mjs
+@@ -25,6 +25,14 @@ export async function probeHttps(url,{extraCaFile}={}){
+   });
+ }
+ const entities=['power_tool_categories','power_tool_legacy_categories','power_tool_staff_accounts','power_tool_requests','power_tool_items'];
++const identifier=name=>'"'+name.replaceAll('"','""')+'"';
++const logsTable='power_tool."power_tool-logs"';
++async function keyConstraint(client,table,columns,{unique=false}={}){
++  return (await client.query(`SELECT EXISTS(SELECT 1 FROM pg_constraint c WHERE c.conrelid=to_regclass($1)
++    AND c.contype=ANY($2::"char"[]) AND NOT c.condeferrable AND c.convalidated
++    AND (SELECT array_agg(a.attname::text ORDER BY a.attname) FROM unnest(c.conkey) k(attnum)
++      JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.attnum)=$3::text[]) AS valid`,[table,unique?['u','p']:['p'],[...columns].sort()])).rows[0].valid;
++}
+ export async function checkDatabase(pool){
+   const report={status:'failed',readOnly:true,mutationsPerformed:false,tables:[]};let client;
+   try{
+@@ -38,12 +46,12 @@ export async function checkDatabase(pool){
+     const expected=[...entities.map(name=>({schema:'power_tool',name,columns:['id','record','updated_at'],write:true,remove:name==='power_tool_staff_accounts'})),
+       {schema:'power_tool',name:'power_tool_meta',columns:['singleton','record'],write:false},
+       {schema:'power_tool',name:'power_tool_usage',columns:['singleton','record'],write:true},
+-      {schema:'power_tool',name:'power_tool_logs',columns:['event_type','event_key'],write:true},
+-      {schema:'power_tool_pipeline',name:'operation_receipts',columns:['operation_id','principal_hash','request_hash','response','response_status','operation'],write:true,insertOnly:true},
+-      {schema:'power_tool_pipeline',name:'audit_events',columns:['operation_id','event_key','event_type','record'],write:true,insertOnly:true}];
++      {schema:'power_tool',name:'power_tool-logs',columns:['id','event_type','event_key','session_id','ip_address','request_path','request_method','response_status','user_agent','target_id','details','created_at','last_seen_at'],write:true},
++      {schema:'power_tool_pipeline',name:'operation_receipts',columns:['operation_id','principal_hash','request_hash','response','response_status','operation','committed_at'],write:true,insertOnly:true},
++      {schema:'power_tool_pipeline',name:'audit_events',columns:['operation_id','event_key','event_type','record','occurred_at'],write:true,insertOnly:true}];
+     let ready=true;
+     for(const item of expected){
+-      const qualified=item.schema+'.'+item.name;
++      const qualified=identifier(item.schema)+'.'+identifier(item.name);
+       const exists=(await client.query('SELECT to_regclass($1) IS NOT NULL AS present',[qualified])).rows[0].present;
+       if(!exists){report.tables.push({table:qualified,present:false});ready=false;continue;}
+       const columns=(await client.query('SELECT column_name,data_type FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position',[item.schema,item.name])).rows;
+@@ -56,8 +64,16 @@ export async function checkDatabase(pool){
+     }
+     const sequences=(await client.query("SELECT c.relname AS sequence,has_sequence_privilege(current_user,c.oid,'USAGE') AS usage FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='power_tool' AND c.relkind='S' ORDER BY c.relname")).rows;
+     report.sequences=sequences;
+-    const logSequence=(await client.query("SELECT pg_get_serial_sequence('power_tool.power_tool_logs','id') AS name")).rows[0]?.name;
+-    if(logSequence){const ok=(await client.query("SELECT has_sequence_privilege(current_user,$1,'USAGE') AS allowed",[logSequence])).rows[0].allowed;if(!ok)ready=false;}
++    const logsPresent=report.tables.some(t=>t.table===identifier('power_tool')+'.'+identifier('power_tool-logs')&&t.present);
++    if(logsPresent){
++      const logSequence=(await client.query("SELECT pg_get_serial_sequence($1,'id') AS name",[logsTable])).rows[0]?.name;
++      report.logSequence={name:logSequence||null,usageAllowed:null};
++      if(logSequence){const ok=(await client.query("SELECT has_sequence_privilege(current_user,$1,'USAGE') AS allowed",[logSequence])).rows[0].allowed;report.logSequence.usageAllowed=ok;if(!ok)ready=false;}
++    }
++    report.constraints={logsUpsertUnique:logsPresent&&await keyConstraint(client,logsTable,['event_type','event_key'],{unique:true}),
++      receiptPrimaryKey:await keyConstraint(client,'power_tool_pipeline.operation_receipts',['operation_id']),
++      auditPrimaryKey:await keyConstraint(client,'power_tool_pipeline.audit_events',['operation_id','event_key'])};
++    if(!Object.values(report.constraints).every(Boolean))ready=false;
+     report.indexes=(await client.query("SELECT schemaname,tablename,indexname FROM pg_indexes WHERE schemaname IN ('power_tool','power_tool_pipeline') ORDER BY schemaname,tablename,indexname")).rows;
+     await client.query('ROLLBACK');report.status=ready?'passed':'blocked';report.code=ready?null:'SCHEMA_OR_MINIMUM_GRANTS_REVIEW_REQUIRED';
+     report.limitation='Read-only grants/metadata checks do not replace a representative transaction, column/default/constraint review, or a staging restore.';
+diff --git a/sql/001-power-tool-pipeline.sql b/sql/001-power-tool-pipeline.sql
+index a3f6c7d..8db83fc 100644
+--- a/sql/001-power-tool-pipeline.sql
++++ b/sql/001-power-tool-pipeline.sql
+@@ -28,5 +28,5 @@ SELECT id,record,updated_at FROM power_tool.power_tool_staff_accounts LIMIT 0;
+ SELECT id,record,updated_at FROM power_tool.power_tool_requests LIMIT 0;
+ SELECT id,record,updated_at FROM power_tool.power_tool_items LIMIT 0;
+ SELECT singleton,record FROM power_tool.power_tool_usage LIMIT 0;
+-SELECT event_type,event_key FROM power_tool.power_tool_logs LIMIT 0;
++SELECT id,event_type,event_key,session_id,ip_address,request_path,request_method,response_status,user_agent,target_id,details,created_at,last_seen_at FROM power_tool."power_tool-logs" LIMIT 0;
+ COMMIT;
+diff --git a/sql/002-reviewed-pipeline-and-worker-grants.sql b/sql/002-reviewed-pipeline-and-worker-grants.sql
+new file mode 100644
+index 0000000..9d50e34
+--- /dev/null
++++ b/sql/002-reviewed-pipeline-and-worker-grants.sql
+@@ -0,0 +1,122 @@
++-- DBA-ONLY SQL entry point. NEVER invoked by worker/preflight/start.
++-- Requires an independently reviewed backup AND successful isolated restore.
++-- Creates ONLY pipeline schema/tables/index and adds grants to ONE reviewed role.
++-- Does not create/alter a login, rename/recreate/copy business tables, or change rows.
++-- In the SAME approved DBA session, set pt5.worker_role, pt5.backup_restore_verified,
++-- pt5.migration_approved as documented. Missing settings are a hard stop.
++BEGIN;
++SET LOCAL lock_timeout='3s';
++SET LOCAL statement_timeout='30s';
++SELECT pg_advisory_xact_lock(hashtextextended('power-tool5-reviewed-pipeline-migration',0));
++
++DO $review$
++DECLARE worker_name text:=current_setting('pt5.worker_role',true); target oid; role_info record;
++BEGIN
++  IF current_database()<>'confirmation_powertool_machine' OR current_setting('server_version_num')::int<160000 THEN
++    RAISE EXCEPTION 'PT5_WRONG_DATABASE_OR_POSTGRES_VERSION';
++  END IF;
++  IF coalesce(current_setting('pt5.backup_restore_verified',true),'')<>'YES_ISOLATED_RESTORE_VERIFIED'
++    OR coalesce(current_setting('pt5.migration_approved',true),'')<>'YES_REVIEWED_ADDITIVE_PIPELINE' THEN
++    RAISE EXCEPTION 'PT5_DBA_BACKUP_RESTORE_AND_MIGRATION_APPROVAL_REQUIRED';
++  END IF;
++  SELECT oid,rolsuper,rolcreatedb,rolcreaterole,rolreplication,rolbypassrls INTO role_info FROM pg_roles WHERE rolname=worker_name;
++  IF NOT FOUND THEN RAISE EXCEPTION 'PT5_EXISTING_DEDICATED_WORKER_ROLE_REQUIRED'; END IF;
++  IF worker_name=current_user OR role_info.rolsuper OR role_info.rolcreatedb OR role_info.rolcreaterole
++    OR role_info.rolreplication OR role_info.rolbypassrls
++    OR role_info.oid=(SELECT datdba FROM pg_database WHERE datname=current_database()) THEN
++    RAISE EXCEPTION 'PT5_WORKER_ROLE_IS_TOO_POWERFUL_USE_SEPARATE_REVIEWED_ROLE';
++  END IF;
++  -- Row-shape reads are deliberate: fail BEFORE adding objects if source differs.
++  PERFORM id,record,updated_at FROM power_tool.power_tool_categories LIMIT 0;
++  PERFORM id,record,updated_at FROM power_tool.power_tool_legacy_categories LIMIT 0;
++  PERFORM id,record,updated_at FROM power_tool.power_tool_staff_accounts LIMIT 0;
++  PERFORM id,record,updated_at FROM power_tool.power_tool_requests LIMIT 0;
++  PERFORM id,record,updated_at FROM power_tool.power_tool_items LIMIT 0;
++  PERFORM singleton,record FROM power_tool.power_tool_meta LIMIT 0;
++  PERFORM singleton,record FROM power_tool.power_tool_usage LIMIT 0;
++  PERFORM id,event_type,event_key,session_id,ip_address,request_path,request_method,response_status,
++    user_agent,target_id,details,created_at,last_seen_at FROM power_tool."power_tool-logs" LIMIT 0;
++  target:='power_tool."power_tool-logs"'::regclass;
++  IF NOT EXISTS(SELECT 1 FROM pg_constraint c WHERE c.conrelid=target AND c.contype IN('u','p')
++    AND NOT c.condeferrable AND c.convalidated AND
++    (SELECT array_agg(a.attname::text ORDER BY a.attname) FROM unnest(c.conkey) k(attnum)
++      JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.attnum)=ARRAY['event_key','event_type']) THEN
++    RAISE EXCEPTION 'PT5_LOG_EVENT_PAIR_NEEDS_EXISTING_NONDEFERRABLE_UNIQUE_CONSTRAINT';
++  END IF;
++END $review$;
++
++CREATE SCHEMA IF NOT EXISTS power_tool_pipeline;
++CREATE TABLE IF NOT EXISTS power_tool_pipeline.operation_receipts (
++  operation_id text PRIMARY KEY,
++  principal_hash text NOT NULL,
++  request_hash text NOT NULL,
++  response bytea NOT NULL,
++  response_status integer NOT NULL,
++  operation text NOT NULL,
++  committed_at timestamptz NOT NULL DEFAULT now()
++);
++CREATE TABLE IF NOT EXISTS power_tool_pipeline.audit_events (
++  operation_id text NOT NULL,
++  event_key text NOT NULL,
++  event_type text NOT NULL,
++  record jsonb NOT NULL,
++  occurred_at timestamptz NOT NULL DEFAULT now(),
++  PRIMARY KEY(operation_id,event_key)
++);
++CREATE INDEX IF NOT EXISTS pt5_audit_time_idx ON power_tool_pipeline.audit_events(occurred_at DESC);
++
++DO $grants$
++DECLARE worker_name text:=current_setting('pt5.worker_role'); item record; rel oid; seq_name text; cols text[];
++BEGIN
++  -- Refuse incompatible pre-existing pipeline tables; never repair/delete them.
++  FOR item IN SELECT * FROM (VALUES
++    ('operation_receipts','operation_id','text'),('operation_receipts','principal_hash','text'),
++    ('operation_receipts','request_hash','text'),('operation_receipts','response','bytea'),
++    ('operation_receipts','response_status','integer'),('operation_receipts','operation','text'),
++    ('operation_receipts','committed_at','timestamp with time zone'),
++    ('audit_events','operation_id','text'),('audit_events','event_key','text'),
++    ('audit_events','event_type','text'),('audit_events','record','jsonb'),
++    ('audit_events','occurred_at','timestamp with time zone')) t(tbl,col,typ)
++  LOOP
++    IF NOT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='power_tool_pipeline'
++      AND table_name=item.tbl AND column_name=item.col AND data_type=item.typ AND is_nullable='NO') THEN
++      RAISE EXCEPTION 'PT5_EXISTING_PIPELINE_SHAPE_REQUIRES_DBA_REVIEW';
++    END IF;
++  END LOOP;
++  FOREACH cols SLICE 1 IN ARRAY ARRAY[['operation_receipts','operation_id',''],['audit_events','event_key','operation_id']]
++  LOOP
++    rel:=to_regclass('power_tool_pipeline.'||cols[1]);
++    IF (SELECT count(*) FROM information_schema.columns WHERE table_schema='power_tool_pipeline' AND table_name=cols[1])
++      <>(CASE WHEN cols[1]='operation_receipts' THEN 7 ELSE 5 END)
++      OR NOT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='power_tool_pipeline' AND table_name=cols[1]
++        AND column_name=(CASE WHEN cols[1]='operation_receipts' THEN 'committed_at' ELSE 'occurred_at' END) AND column_default IS NOT NULL) THEN
++      RAISE EXCEPTION 'PT5_EXISTING_PIPELINE_COLUMNS_OR_DEFAULTS_REQUIRE_DBA_REVIEW';
++    END IF;
++    IF NOT EXISTS(SELECT 1 FROM pg_constraint c WHERE c.conrelid=rel AND c.contype='p' AND NOT c.condeferrable
++      AND (SELECT array_agg(a.attname::text ORDER BY a.attname) FROM unnest(c.conkey) k(attnum)
++        JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.attnum)
++        =(CASE WHEN cols[1]='operation_receipts' THEN ARRAY['operation_id'] ELSE ARRAY['event_key','operation_id'] END)) THEN
++      RAISE EXCEPTION 'PT5_EXISTING_PIPELINE_PRIMARY_KEY_REQUIRES_DBA_REVIEW';
++    END IF;
++    IF EXISTS(SELECT 1 FROM pg_class c CROSS JOIN LATERAL aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) acl
++      WHERE c.oid=rel AND acl.grantee=0) THEN
++      RAISE EXCEPTION 'PT5_PUBLIC_PIPELINE_PRIVILEGES_REQUIRE_DBA_REVIEW';
++    END IF;
++    IF has_table_privilege(worker_name,rel,'UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') THEN
++      RAISE EXCEPTION 'PT5_EXISTING_WORKER_PIPELINE_PRIVILEGES_TOO_BROAD';
++    END IF;
++  END LOOP;
++  IF has_schema_privilege(worker_name,'power_tool_pipeline','CREATE') THEN
++    RAISE EXCEPTION 'PT5_WORKER_MUST_NOT_CREATE_PIPELINE_OBJECTS';
++  END IF;
++  -- Specific objects only; no ALL TABLES, default privileges, ownership or roles changed.
++  EXECUTE format('GRANT CONNECT ON DATABASE confirmation_powertool_machine TO %I',worker_name);
++  EXECUTE format('GRANT USAGE ON SCHEMA power_tool,power_tool_pipeline TO %I',worker_name);
++  EXECUTE format('GRANT SELECT,INSERT ON power_tool_pipeline.operation_receipts,power_tool_pipeline.audit_events TO %I',worker_name);
++  EXECUTE format('GRANT SELECT ON power_tool.power_tool_meta TO %I',worker_name);
++  EXECUTE format('GRANT SELECT,INSERT,UPDATE ON power_tool.power_tool_categories,power_tool.power_tool_legacy_categories,power_tool.power_tool_staff_accounts,power_tool.power_tool_requests,power_tool.power_tool_items,power_tool.power_tool_usage,power_tool."power_tool-logs" TO %I',worker_name);
++  EXECUTE format('GRANT DELETE ON power_tool.power_tool_staff_accounts TO %I',worker_name);
++  seq_name:=pg_get_serial_sequence('power_tool."power_tool-logs"','id');
++  IF seq_name IS NOT NULL THEN EXECUTE format('GRANT USAGE ON SEQUENCE %s TO %I',seq_name,worker_name); END IF;
++END $grants$;
++COMMIT;
+diff --git a/tests/docker-worker-logs-migration.test.mjs b/tests/docker-worker-logs-migration.test.mjs
+new file mode 100644
+index 0000000..a242c08
+--- /dev/null
++++ b/tests/docker-worker-logs-migration.test.mjs
+@@ -0,0 +1,102 @@
++// Native LOCAL PostgreSQL only. No live addresses/credentials or production access.
++import {describe,it,before,after} from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID,randomBytes} from 'node:crypto';
++import {readFile} from 'node:fs/promises';
++import {Pool} from 'pg';
++import {nativeCompany} from './fixtures/native.mjs';
++import {seedCompany} from './fixtures/company.mjs';
++import {checkDatabase} from '../ops/workstation-check.mjs';
++import {createExecutor} from '../worker/executor.mjs';
++import {scope} from '../worker/context.mjs';
++import {recordPowerToolLog} from '../worker/store.mjs';
++
++describe('native hyphenated logs and additive least-privilege pipeline migration',{concurrency:false},()=>{
++  let fixture,admin,worker,executor,sql,original,logOid;
++  const role='pt5_fixture_'+randomBytes(5).toString('hex'),password=randomBytes(24).toString('hex');
++  const fingerprint=async()=>JSON.stringify((await admin.query(`SELECT 'items' AS kind,id,md5(record::text) AS hash FROM power_tool.power_tool_items
++    UNION ALL SELECT 'staff',id,md5(record::text) FROM power_tool.power_tool_staff_accounts
++    UNION ALL SELECT 'logs',id::text,md5(row_to_json(l)::text) FROM power_tool."power_tool-logs" l ORDER BY kind,id`)).rows);
++  async function migrate({pool=admin,approved=true,workerRole=role}={}){
++    const c=await pool.connect();
++    try{
++      await c.query("SELECT set_config('pt5.worker_role',$1,false),set_config('pt5.backup_restore_verified',$2,false),set_config('pt5.migration_approved',$3,false)",
++        [workerRole,approved?'YES_ISOLATED_RESTORE_VERIFIED':'',approved?'YES_REVIEWED_ADDITIVE_PIPELINE':'']);
++      await c.query(sql);
++    }catch(error){await c.query('ROLLBACK');throw error;}finally{c.release();}
++  }
++  before(async()=>{
++    fixture=await nativeCompany({items:2,requests:1,pipeline:false});await fixture.pool.query('CREATE DATABASE confirmation_powertool_machine');
++    admin=new Pool({...fixture.config,database:'confirmation_powertool_machine'});admin.on('error',()=>{});await seedCompany(admin,{items:2,requests:1,pipeline:false});
++    // Test-only role provisioning; migration itself never creates/alters logins.
++    await admin.query('CREATE ROLE '+role+" LOGIN PASSWORD '"+password+"'");
++    worker=new Pool({...fixture.config,database:'confirmation_powertool_machine',user:role,password});worker.on('error',()=>{});
++    sql=await readFile(new URL('../sql/002-reviewed-pipeline-and-worker-grants.sql',import.meta.url),'utf8');
++    await admin.query(`INSERT INTO power_tool."power_tool-logs"(event_type,event_key,details) VALUES('existing','preserved','{"synthetic":true}')`);
++    original=await fingerprint();logOid=(await admin.query("SELECT 'power_tool.\"power_tool-logs\"'::regclass::oid AS id")).rows[0].id;
++  });
++  after(async()=>{if(executor)await executor.close();else if(worker)await worker.end();if(admin)await admin.end();await fixture?.close();});
++  it('preflight recognizes the actual quoted logs and UNIQUE pair while missing pipeline blocks readiness',async()=>{
++    const r=await checkDatabase(admin);assert.equal(r.status,'blocked');assert.equal(r.constraints.logsUpsertUnique,true);
++    assert.ok(r.tables.some(t=>t.table==='"power_tool"."power_tool-logs"'&&t.present));
++    assert.equal((await admin.query("SELECT to_regclass('power_tool.power_tool_logs') AS wrong")).rows[0].wrong,null);
++  });
++  it('requires DBA backup/restore approval and exact target database before adding objects',async()=>{
++    await assert.rejects(migrate({approved:false}),/PT5_DBA_BACKUP_RESTORE_AND_MIGRATION_APPROVAL_REQUIRED/);
++    await assert.rejects(migrate({pool:fixture.pool}),/PT5_WRONG_DATABASE_OR_POSTGRES_VERSION/);
++    await assert.rejects(migrate({workerRole:fixture.config.user}),/PT5_WORKER_ROLE_IS_TOO_POWERFUL/);
++    assert.equal((await admin.query("SELECT to_regnamespace('power_tool_pipeline') AS pipeline")).rows[0].pipeline,null);
++  });
++  it('adds pipeline objects/scoped grants without changing an existing logs table or any business rows',async()=>{
++    await migrate();assert.equal(await fingerprint(),original);
++    assert.equal((await admin.query("SELECT 'power_tool.\"power_tool-logs\"'::regclass::oid AS id")).rows[0].id,logOid);
++    const r=await checkDatabase(worker);assert.equal(r.status,'passed',JSON.stringify(r));assert.equal(r.logSequence.usageAllowed,true);
++    assert.ok(r.logSequence.name.includes('power_tool-logs'));assert.ok(Object.values(r.constraints).every(Boolean));
++    assert.equal((await admin.query("SELECT to_regclass('power_tool.power_tool_logs') AS wrong")).rows[0].wrong,null);
++  });
++  it('reruns safely and denies worker pipeline mutation/DDL rights beyond SELECT and INSERT',async()=>{
++    await migrate();assert.equal(await fingerprint(),original);
++    for(const q of ['UPDATE power_tool_pipeline.operation_receipts SET operation=operation WHERE false','DELETE FROM power_tool_pipeline.audit_events WHERE false','TRUNCATE power_tool_pipeline.operation_receipts','CREATE TABLE power_tool_pipeline.forbidden(id int)'])await assert.rejects(worker.query(q),{code:'42501'});
++    const grants=(await admin.query("SELECT has_schema_privilege($1,'power_tool','CREATE') AS business_create,has_schema_privilege($1,'power_tool_pipeline','CREATE') AS pipeline_create,has_table_privilege($1,'power_tool.\"power_tool-logs\"','DELETE') AS log_delete",[role])).rows[0];
++    assert.deepEqual(grants,{business_create:false,pipeline_create:false,log_delete:false});
++  });
++  it('upserts the actual quoted log by the existing event pair, preserving ID and created_at',async()=>{
++    const upsert=async details=>{const c=await worker.connect();try{await c.query('BEGIN');const r=await scope.run({client:c,cancelled:false},()=>recordPowerToolLog({eventType:'synthetic-upsert',eventKey:'same-key',details}));await c.query('COMMIT');return r;}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}};
++    const first=await upsert({revision:1});const created=(await admin.query(`SELECT created_at FROM power_tool."power_tool-logs" WHERE id=$1`,[first.id])).rows[0].created_at;
++    const second=await upsert({revision:2});assert.equal(second.id,first.id);
++    const rows=(await admin.query(`SELECT id,details,created_at,last_seen_at FROM power_tool."power_tool-logs" WHERE event_type='synthetic-upsert' AND event_key='same-key'`)).rows;
++    assert.equal(rows.length,1);assert.equal(rows[0].details.revision,2);assert.equal(rows[0].created_at.toISOString(),created.toISOString());assert.ok(rows[0].last_seen_at>=rows[0].created_at);
++  });
++  let input,stored;
++  it('scoped worker health passes and concurrent duplicate operations commit one business write/receipt',async()=>{
++    executor=await createExecutor({pool:worker,publicUrl:'https://synthetic.invalid/power-tool/'});assert.equal((await executor.health()).ready,true);
++    input={app:'power-tool',operationId:randomUUID(),correlationId:randomUUID(),principal:'synthetic-visitor',method:'POST',path:'/api/requests',query:{},body:{itemName:'Synthetic quoted-log test tool',site:'Dressings',submittedBy:'Synthetic',categoryId:'cat-portable-tool',toolImages:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nGQAAAAASUVORK5CYII='],detailValues:{}}};
++    const results=await Promise.all([executor.execute(input),executor.execute(input)]);
++    assert.equal(results[0].status,201,JSON.stringify(results));assert.equal(results[1].status,201);assert.deepEqual(results[0].body,results[1].body);assert.equal(results.filter(r=>r.replayed).length,1);stored=results[0];
++    assert.equal((await admin.query('SELECT count(*)::int AS n FROM power_tool.power_tool_requests WHERE id=$1',[stored.body.id])).rows[0].n,1);
++    assert.equal((await admin.query('SELECT count(*)::int AS n FROM power_tool_pipeline.operation_receipts WHERE operation_id=$1',[input.operationId])).rows[0].n,1);
++    assert.equal((await admin.query("SELECT count(*)::int AS n FROM power_tool_pipeline.audit_events WHERE operation_id=$1 AND event_key='operation'",[input.operationId])).rows[0].n,1);
++  });
++  it('persisted receipts replay after DB restart; conflicts and unknown reconciliation never duplicate writes',async()=>{
++    await fixture.restart();const replay=await executor.execute(input);assert.equal(replay.replayed,true);assert.deepEqual(replay.body,stored.body);
++    const conflict=await executor.execute({...input,body:{...input.body,itemName:'changed'}});assert.equal(conflict.status,409);assert.equal(conflict.body.code,'IDEMPOTENCY_CONFLICT');
++    const absent=await executor.execute({...input,operationId:randomUUID()},{reconcileOnly:true});assert.equal(absent.outcome,'not_committed');
++    assert.equal((await admin.query('SELECT count(*)::int AS n FROM power_tool.power_tool_requests WHERE id=$1',[stored.body.id])).rows[0].n,1);
++  });
++  it('missing UNIQUE or sequence privileges block preflight, and migration refuses to repair business schema',async()=>{
++    const sequence=(await admin.query("SELECT pg_get_serial_sequence('power_tool.\"power_tool-logs\"','id') AS name")).rows[0].name;
++    await admin.query('REVOKE USAGE ON SEQUENCE '+sequence+' FROM '+role);assert.equal((await checkDatabase(worker)).status,'blocked');await admin.query('GRANT USAGE ON SEQUENCE '+sequence+' TO '+role);
++    const constraint=(await admin.query("SELECT conname FROM pg_constraint WHERE conrelid='power_tool.\"power_tool-logs\"'::regclass AND contype='u'")).rows[0].conname;
++    await admin.query('ALTER TABLE power_tool."power_tool-logs" DROP CONSTRAINT "'+constraint.replaceAll('"','""')+'"');
++    assert.equal((await checkDatabase(worker)).constraints.logsUpsertUnique,false);
++    await assert.rejects(migrate(),/PT5_LOG_EVENT_PAIR_NEEDS_EXISTING_NONDEFERRABLE_UNIQUE_CONSTRAINT/);
++    // Restore only this disposable test fixture; no production schema repair exists.
++    await admin.query('ALTER TABLE power_tool."power_tool-logs" ADD CONSTRAINT "'+constraint.replaceAll('"','""')+'" UNIQUE(event_type,event_key)');
++  });
++  it('refuses pre-existing excessive pipeline privileges without silently revoking them',async()=>{
++    await admin.query('GRANT UPDATE ON power_tool_pipeline.operation_receipts TO '+role);
++    await assert.rejects(migrate(),/PT5_EXISTING_WORKER_PIPELINE_PRIVILEGES_TOO_BROAD/);
++    assert.equal((await admin.query("SELECT has_table_privilege($1,'power_tool_pipeline.operation_receipts','UPDATE') AS allowed",[role])).rows[0].allowed,true);
++    await admin.query('REVOKE UPDATE ON power_tool_pipeline.operation_receipts FROM '+role);
++  });
++});
+diff --git a/tests/fixtures/company.mjs b/tests/fixtures/company.mjs
+index 9031329..7a8e0e7 100644
+--- a/tests/fixtures/company.mjs
++++ b/tests/fixtures/company.mjs
+@@ -16,7 +16,7 @@ export class PGlitePool {
+   on(){}
+ }
+ 
+-export async function seedCompany(pool,{items=120,requests=60}={}){
++export async function seedCompany(pool,{items=120,requests=60,pipeline=true}={}){
+   process.env.ADMIN_USERNAME='test-admin';process.env.ADMIN_PASSWORD='synthetic-admin-password-5';
+   process.env.INITIAL_REVIEWER_USERNAME='test-reviewer';process.env.INITIAL_REVIEWER_PASSWORD='synthetic-reviewer-password-5';
+   const {createInitialDb}=await import('../../server/jsonDataStore.js');
+@@ -26,7 +26,7 @@ export async function seedCompany(pool,{items=120,requests=60}={}){
+     await client.query('CREATE SCHEMA power_tool');
+     for(const table of ['power_tool_categories','power_tool_legacy_categories','power_tool_staff_accounts','power_tool_requests','power_tool_items'])await client.query(`CREATE TABLE power_tool.${table}(id text PRIMARY KEY,record jsonb NOT NULL,created_at timestamptz DEFAULT now(),updated_at timestamptz DEFAULT now())`);
+     for(const table of ['power_tool_meta','power_tool_usage'])await client.query(`CREATE TABLE power_tool.${table}(singleton boolean PRIMARY KEY DEFAULT true,record jsonb NOT NULL,updated_at timestamptz DEFAULT now())`);
+-    await client.query(`CREATE TABLE power_tool.power_tool_logs(id bigserial PRIMARY KEY,event_type text NOT NULL,event_key text NOT NULL,session_id text DEFAULT '',ip_address text DEFAULT 'unknown',request_path text DEFAULT '',request_method text DEFAULT '',response_status integer DEFAULT 200,user_agent text DEFAULT '',target_id text DEFAULT '',details jsonb DEFAULT '{}',created_at timestamptz DEFAULT now(),last_seen_at timestamptz DEFAULT now(),UNIQUE(event_type,event_key))`);
++    await client.query(`CREATE TABLE power_tool."power_tool-logs"(id bigserial PRIMARY KEY,event_type text NOT NULL,event_key text NOT NULL,session_id text DEFAULT '',ip_address text DEFAULT 'unknown',request_path text DEFAULT '',request_method text DEFAULT '',response_status integer DEFAULT 200,user_agent text DEFAULT '',target_id text DEFAULT '',details jsonb DEFAULT '{}',created_at timestamptz DEFAULT now(),last_seen_at timestamptz DEFAULT now(),UNIQUE(event_type,event_key))`);
+     await client.query('INSERT INTO power_tool.power_tool_meta(singleton,record)VALUES(true,$1::jsonb)',[JSON.stringify(initial.meta)]);
+     await client.query('INSERT INTO power_tool.power_tool_usage(singleton,record)VALUES(true,$1::jsonb)',[JSON.stringify(initial.usage)]);
+     for(const [key,table] of Object.entries({categories:'power_tool_categories',legacyCategories:'power_tool_legacy_categories',staffAccounts:'power_tool_staff_accounts'})){
+@@ -45,6 +45,7 @@ export async function seedCompany(pool,{items=120,requests=60}={}){
+     await client.query('CREATE INDEX fixture_request_status ON power_tool.power_tool_requests((record->>\'status\'))');
+     await client.query('CREATE INDEX fixture_item_qr ON power_tool.power_tool_items((record->>\'qrId\'))');
+   }finally{client.release();}
++  if(!pipeline)return {initial,engine:'fixture without pipeline tables; migration review required'};
+   const migration=await readFile(new URL('../../sql/001-power-tool-pipeline.sql',import.meta.url),'utf8');
+   // Split only this fixed reviewed DDL, never untrusted request SQL.
+   for(const statement of migration.split(';').map(x=>x.trim()).filter(Boolean))await pool.query(statement);
+diff --git a/tests/functional.test.mjs b/tests/functional.test.mjs
+index 6cb98d2..3991e91 100644
+--- a/tests/functional.test.mjs
++++ b/tests/functional.test.mjs
+@@ -61,7 +61,7 @@ describe('native company PostgreSQL business compatibility through the dedicated
+     const event={sessionId,path:'/power-tool/',type:'qr_open',targetId:item.id};
+     const first=await visitor('/usage/event','POST',event),second=await visitor('/usage/event','POST',event);assert.equal(first.status,200,JSON.stringify(first.body));assert.equal(first.body.counted,true);assert.equal(second.body.counted,false);
+     const totals=(await company.pool.query('SELECT record FROM power_tool.power_tool_usage WHERE singleton=true')).rows[0].record;assert.equal(totals.totalQrOpens,1);
+-    assert.ok((await company.pool.query('SELECT count(*)::int AS n FROM power_tool.power_tool_logs')).rows[0].n>=1);
++    assert.ok((await company.pool.query('SELECT count(*)::int AS n FROM power_tool."power_tool-logs"')).rows[0].n>=1);
+     assert.ok((await company.pool.query('SELECT count(*)::int AS n FROM power_tool_pipeline.audit_events')).rows[0].n>=1);
+   });
+   it('bounds every list page, returns exact totals and filters beyond the first page',async()=>{
+diff --git a/worker/executor.mjs b/worker/executor.mjs
+index b0460b8..a3bd611 100644
+--- a/worker/executor.mjs
++++ b/worker/executor.mjs
+@@ -38,7 +38,7 @@ export async function createExecutor({pool,publicUrl='http://127.0.0.1:5057/powe
+       await pool.query('SELECT operation_id,response FROM power_tool_pipeline.operation_receipts LIMIT 0');
+       await pool.query('SELECT operation_id,event_key FROM power_tool_pipeline.audit_events LIMIT 0');
+       await pool.query('SELECT singleton,record FROM power_tool.power_tool_usage LIMIT 0');
+-      await pool.query('SELECT event_type,event_key FROM power_tool.power_tool_logs LIMIT 0');
++      await pool.query('SELECT event_type,event_key FROM power_tool."power_tool-logs" LIMIT 0');
+       schemaVerified=true;
+       }
+       available=true;lastCode=null;
+diff --git a/worker/store.mjs b/worker/store.mjs
+index 96232dc..b771ce4 100644
+--- a/worker/store.mjs
++++ b/worker/store.mjs
+@@ -125,7 +125,7 @@ export async function writeDb(db){
+ export async function recordPowerToolLog(entry={}){
+   const eventType=text(entry.eventType).slice(0,60),eventKey=text(entry.eventKey).slice(0,360);
+   if(!eventType||!eventKey)throw fault('AUDIT_KEY_REQUIRED',400,'audit');
+-  const row=await query(`INSERT INTO ${schema}.power_tool_logs(event_type,event_key,session_id,ip_address,request_path,request_method,response_status,user_agent,target_id,details)
++  const row=await query(`INSERT INTO ${schema}."power_tool-logs"(event_type,event_key,session_id,ip_address,request_path,request_method,response_status,user_agent,target_id,details)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb)ON CONFLICT(event_type,event_key)DO UPDATE SET details=EXCLUDED.details,last_seen_at=now() RETURNING id`,
+     [eventType,eventKey,text(entry.sessionId).slice(0,120),text(entry.ipAddress).slice(0,120)||'unknown',text(entry.requestPath).slice(0,500),text(entry.requestMethod).slice(0,20),Number(entry.responseStatus)||200,text(entry.userAgent).slice(0,1000),text(entry.targetId).slice(0,180),JSON.stringify(entry.details||{})]);
+   return {stored:true,id:row.rows[0].id};

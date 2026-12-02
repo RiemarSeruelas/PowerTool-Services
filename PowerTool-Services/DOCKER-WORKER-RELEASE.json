@@ -1,0 +1,19 @@
+{
+  "release": "5.0.0-worker-docker.3",
+  "repository": "RiemarSeruelas/PowerTool-Services",
+  "baselineCommit": "84818c704b6c77d1f73adff315f16554604dd857",
+  "baselineTree": "f3ef0685f2e4f3ec9a6aa4cfda0f89195ae3bbb9",
+  "baselineBlobCount": 275,
+  "baselineVerifiedAgainstDeliveredDocker2": true,
+  "nodeImageVersion": "24.22.1",
+  "composeProject": "powertool-services",
+  "service": "worker",
+  "runtimeChange": "Existing quoted logs table in store/health; relevant preflight; guarded additive DBA migration",
+  "logTable": "power_tool.\"power_tool-logs\"",
+  "queueReceiptBusinessAndResourceLogicPreserved": true,
+  "databaseServerOrProductionContacted": false,
+  "productionChanged": false,
+  "remoteRepositoryChanged": false,
+  "remoteAccess": "pull-only",
+  "activation": "NO-GO_PENDING_INDEPENDENT_COMPANY_DBA_AND_OPERATOR_APPROVAL"
+}

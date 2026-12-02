@@ -1,0 +1,91 @@
+✔ Approved private Config and preflight configuration need no PostgreSQL PEM; stale DB CA is not read (12.989775ms)
+✔ Private mode requires explicit policy approval and an exact private endpoint, never a silent default (5.621512ms)
+✔ Verified PostgreSQL TLS is preserved, including mandatory Docker CA validation (6.849895ms)
+✔ Database non-TLS never bypasses HTTPS trust, route, worker authentication or identity guards (3.025969ms)
+✔ Read-only Docker preflight succeeds without PEM and reports missing schemas; native synthetic PG only (1166.259276ms)
+{"timestamp":"2026-12-02T08:07:35.253Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+{"timestamp":"2026-12-02T08:07:35.399Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"aa2b19ed-c65d-4c4e-88ae-6f5c938e432b","method":"POST","path":"/api/auth/login","status":200,"durationMs":43}
+{"event":"power_tool.api.completed","correlationId":"1e8ed8de-ab74-475d-b297-93838a97fc62","operation":"login","jobId":"9ce9c6b1-fd1a-4285-96f6-4a21abc70cd7","status":200,"durationMs":122,"responseBytes":67}
+{"timestamp":"2026-12-02T08:07:35.498Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"945fe426-aa42-41d0-8635-6c07ec06b750","method":"POST","path":"/api/auth/login","status":200,"durationMs":32}
+{"event":"power_tool.api.completed","correlationId":"29cc622e-1ac2-4c2e-9935-5893ae3625fb","operation":"login","jobId":"9855b546-7a02-40e9-aee6-066135fffd18","status":200,"durationMs":104,"responseBytes":76}
+{"timestamp":"2026-12-02T08:07:35.591Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"82bf2d5b-4d1b-4c0d-84fc-516b68221108","method":"GET","path":"/api/categories","status":200,"durationMs":1}
+{"event":"power_tool.api.completed","correlationId":"7903e598-e78c-43c2-8730-b8cf7e306d64","operation":"categories","jobId":"ca729497-d653-4636-9699-48d22ebd417d","status":200,"durationMs":108,"responseBytes":1234}
+{"event":"power_tool.api.completed","correlationId":"4bdc4eed-50b3-4acb-b326-f28bc0ace2da","operation":"category.update","jobId":null,"status":401,"durationMs":0,"responseBytes":214}
+{"event":"power_tool.api.completed","correlationId":"a0671f35-de59-4ce8-8690-da95b5b01ce1","operation":"category.update","jobId":null,"status":401,"durationMs":0,"responseBytes":214}
+{"timestamp":"2026-12-02T08:07:35.708Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"171a7830-9073-4abb-ae79-527d18595d08","method":"PUT","path":"/api/categories/:id","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"91b9c9d1-49f6-44b5-8725-7731c7bb4209","operation":"category.update","jobId":"faa8d5aa-89dc-424f-a538-15ea78d46b1b","status":200,"durationMs":107,"responseBytes":567}
+▶ native company PostgreSQL business compatibility through the dedicated pipeline
+  ✔ preserves fixed ELC/Portable categories and blocks public builder access (121.057634ms)
+{"timestamp":"2026-12-02T08:07:35.815Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7fce5cb1-b4c5-458c-9fe6-71bf9cc2f8eb","method":"POST","path":"/api/requests","status":201,"durationMs":4}
+{"event":"power_tool.api.completed","correlationId":"d091c50b-da31-4e01-92f3-6055c93f7192","operation":"request.create","jobId":"c90c2ba1-0d21-4290-a4d9-9780e7cb4656","status":201,"durationMs":108,"responseBytes":1257}
+{"event":"power_tool.api.completed","correlationId":"a181d256-0d48-4180-adec-ce2a29716ca3","operation":"request.create","jobId":"c90c2ba1-0d21-4290-a4d9-9780e7cb4656","status":201,"durationMs":3,"responseBytes":1257}
+{"event":"power_tool.bridge.error","error":"IDEMPOTENCY_CONFLICT","code":"IDEMPOTENCY_CONFLICT","correlationId":"0477c10a-fe17-45bd-8f83-791aaead1ebf","stage":"validation","jobId":null,"operation":"POST /v1/jobs","durationMs":0,"reason":"IDEMPOTENCY_CONFLICT"}
+{"event":"power_tool.api.completed","correlationId":"533efbd8-1a2d-4133-a289-0bba64ab6660","operation":"request.create","jobId":null,"status":409,"durationMs":3,"responseBytes":223}
+  ✔ creates a request once and returns the identical receipt after a repeated operation (126.563005ms)
+{"timestamp":"2026-12-02T08:07:35.931Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"0dc82d7e-7dfc-4267-b815-2f978719ecc1","method":"GET","path":"/api/requests/reference/:referenceId","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"20c10152-9d17-4667-8a2d-beea644cd0f3","operation":"request.detail","jobId":"d7b1db47-bc2a-41e4-8f32-ea3986b209e1","status":200,"durationMs":105,"responseBytes":1312}
+{"timestamp":"2026-12-02T08:07:36.041Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"fd5c0ed3-a16c-47fd-a0d0-be3d035c592f","method":"POST","path":"/api/requests/:id/approve","status":400,"durationMs":4}
+{"event":"power_tool.api.completed","correlationId":"9885dd12-cd20-4fce-8d54-b26396969947","operation":"request.change","jobId":"bb471990-b894-4b6b-8b69-94654cb59df5","status":400,"durationMs":106,"responseBytes":247}
+{"timestamp":"2026-12-02T08:07:36.160Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"9549c424-392b-43f9-ac04-74c7ca56f903","method":"POST","path":"/api/requests/:id/approve","status":201,"durationMs":17}
+{"event":"power_tool.api.completed","correlationId":"9228bdd0-57bc-4b95-b012-1003e2af118b","operation":"request.change","jobId":"09cc3975-202e-4074-ab31-57dd74350641","status":201,"durationMs":104,"responseBytes":7099}
+{"event":"power_tool.api.completed","correlationId":"db75f9f9-6858-43ca-971c-e57147e23541","operation":"request.change","jobId":"09cc3975-202e-4074-ab31-57dd74350641","status":201,"durationMs":3,"responseBytes":7099}
+{"timestamp":"2026-12-02T08:07:36.268Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"1981f864-7abc-4df7-bddd-6f18afb20db8","method":"POST","path":"/api/requests/:id/approve","status":200,"durationMs":12}
+{"event":"power_tool.api.completed","correlationId":"db66f5ed-c67d-4f90-b164-439af47e7283","operation":"request.change","jobId":"956d1681-8e49-4123-a05d-1277f39d1e1a","status":200,"durationMs":104,"responseBytes":7144}
+{"timestamp":"2026-12-02T08:07:36.381Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"edda8456-030f-4e18-aeae-d3d31be1854f","method":"GET","path":"/api/items/qr/:qrId","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"0d44062b-1ffb-41b2-8a7b-c75a95f48645","operation":"item.detail","jobId":"addd2e5e-5d6c-43f6-b8cf-4f942833a3c1","status":200,"durationMs":105,"responseBytes":5502}
+  ✔ retains reference lookup, required checklists and one winning approval/QR (557.263235ms)
+{"event":"power_tool.api.completed","correlationId":"4b47ca09-fedc-48d4-8ffd-74b1ea8642bf","operation":"item.update","jobId":null,"status":401,"durationMs":1,"responseBytes":210}
+{"timestamp":"2026-12-02T08:07:36.512Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"784b0b71-d02d-4448-8dc7-ee5a7ef45ab4","method":"PATCH","path":"/api/items/:id","status":200,"durationMs":4}
+{"event":"power_tool.api.completed","correlationId":"79114add-4580-460d-8296-e0e667dd9ff9","operation":"item.update","jobId":"4a8fab53-9060-489f-aac1-556886f983cb","status":200,"durationMs":106,"responseBytes":5508}
+{"timestamp":"2026-12-02T08:07:36.620Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"d293bfec-5101-4772-bdf6-239ce292d8b0","method":"POST","path":"/api/items/:id/renew","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"d11e1f62-4381-42f4-bfc1-504be5321677","operation":"item.change","jobId":"503a4029-93f5-4c80-a199-a0af5d68775a","status":200,"durationMs":105,"responseBytes":5198}
+{"timestamp":"2026-12-02T08:07:36.722Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"c271f37f-3256-4ee5-a007-55c0c67f34af","method":"POST","path":"/api/items/:id/archive","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"7c6cf594-09ce-4d13-84bd-158bee970de0","operation":"item.change","jobId":"99d7feee-7ead-47ec-a863-90fa4c15cb2f","status":200,"durationMs":105,"responseBytes":5558}
+{"timestamp":"2026-12-02T08:07:36.829Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"10a727f9-c8af-4fb4-a146-ed8b38db5bbc","method":"POST","path":"/api/items/:id/restore","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"8292ef8d-527c-411c-b362-d2591dacf507","operation":"item.change","jobId":"9fced335-a3b4-4048-a16a-5d2188f58e2f","status":200,"durationMs":105,"responseBytes":5525}
+  ✔ keeps item editing, renewal history, archive and restore and protects anonymous writes (438.211311ms)
+{"timestamp":"2026-12-02T08:07:36.970Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4ecc28ff-6eea-4d5e-9df8-6419466d49ea","method":"POST","path":"/api/staff/reviewers","status":403,"durationMs":39}
+{"event":"power_tool.api.completed","correlationId":"6049e34b-57ae-4fec-9b65-37453e6998dd","operation":"staff.create","jobId":"e7514c21-0d93-479d-ac00-305018a56b4e","status":403,"durationMs":105,"responseBytes":235}
+{"timestamp":"2026-12-02T08:07:37.093Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"d83ced5b-bb07-445d-ba3c-453653c41abd","method":"POST","path":"/api/staff/reviewers","status":201,"durationMs":65}
+{"event":"power_tool.api.completed","correlationId":"bc225237-6b2a-46aa-a171-fa4b267daf29","operation":"staff.create","jobId":"94b37c4a-fb0c-414b-8d7e-04a3ccdd261b","status":201,"durationMs":103,"responseBytes":144}
+{"timestamp":"2026-12-02T08:07:37.149Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"1a01f096-8d95-423b-ae61-7cd228583d7c","method":"GET","path":"/api/v5/staff","status":200,"durationMs":2}
+{"event":"power_tool.api.completed","correlationId":"7602d8cf-de4a-4ca4-b85d-74bdb6cde97f","operation":"staff.page","jobId":"9a133116-a982-4f33-885d-d2a08f092d0c","status":200,"durationMs":104,"responseBytes":326}
+{"timestamp":"2026-12-02T08:07:37.248Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"8446672b-4d7c-435e-a1a6-f52c2dbe6a38","method":"GET","path":"/api/v5/staff","status":200,"durationMs":1}
+{"event":"power_tool.api.completed","correlationId":"543bf8a9-e048-4f3d-ac9a-622e8f47fe4c","operation":"staff.page","jobId":"fce12a54-a0ea-4787-912b-17b2c68dfaeb","status":200,"durationMs":104,"responseBytes":81}
+{"timestamp":"2026-12-02T08:07:37.432Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"88750ee6-3c43-449d-b37b-32a4652b44aa","method":"DELETE","path":"/api/staff/reviewers/:id","status":200,"durationMs":65}
+{"event":"power_tool.api.completed","correlationId":"526e930b-2866-4ef5-83c5-ed4a75b91831","operation":"staff.delete","jobId":"033a0fe9-97b4-4b7c-935b-d871aea69124","status":200,"durationMs":208,"responseBytes":144}
+{"timestamp":"2026-12-02T08:07:37.600Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"fd8fc57c-6a1a-443d-903a-660b23b79216","method":"DELETE","path":"/api/staff/reviewers/:id","status":409,"durationMs":31}
+{"event":"power_tool.api.completed","correlationId":"4363d963-1db2-4bb9-b776-e221e592ea8b","operation":"staff.delete","jobId":"e9baf103-fa3f-453b-9cef-5e671cd95e88","status":409,"durationMs":104,"responseBytes":238}
+  ✔ preserves staff password confirmation, no password disclosure and last-reviewer protection (740.991101ms)
+{"timestamp":"2026-12-02T08:07:37.686Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"75f1cda6-3d8d-4a9a-abe3-b8488c42bd08","method":"POST","path":"/api/usage/visit","status":200,"durationMs":6}
+{"event":"power_tool.api.completed","correlationId":"dce35b18-2395-429a-9c59-86b1662b43cb","operation":"usage","jobId":"39e4b63a-d838-4a4c-b5f3-9777882ecb7b","status":200,"durationMs":104,"responseBytes":26}
+{"timestamp":"2026-12-02T08:07:37.786Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"99d7b3b2-b6f2-47e6-a30f-dd58bac8f57f","method":"POST","path":"/api/usage/event","status":200,"durationMs":4}
+{"event":"power_tool.api.completed","correlationId":"65ad3be4-430b-478a-80ff-0bfaad0cd42f","operation":"usage","jobId":"301bbdc6-5e03-4c88-bd2a-27a070297b90","status":200,"durationMs":104,"responseBytes":26}
+{"timestamp":"2026-12-02T08:07:37.888Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"affdd27e-a0cf-4608-bfe5-cf726204239c","method":"POST","path":"/api/usage/event","status":200,"durationMs":3}
+{"event":"power_tool.api.completed","correlationId":"67dc73c1-fc30-45b1-943d-6ae2f2278159","operation":"usage","jobId":"37a08907-6941-4f19-abdd-2784dc40a0a6","status":200,"durationMs":105,"responseBytes":27}
+  ✔ retains usage/QR/checklist audits and deduplicates repeated business event keys (325.849561ms)
+{"timestamp":"2026-12-02T08:07:38.032Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"7480090b-d4d6-438b-b2c5-2cba94154e95","method":"GET","path":"/api/v5/page","status":200,"durationMs":9}
+{"event":"power_tool.api.completed","correlationId":"ad523e57-4204-4630-a780-d06702261553","operation":"bounded.read","jobId":"11985657-1c7d-4297-8fb6-828444ab97a9","status":200,"durationMs":105,"responseBytes":10779}
+{"timestamp":"2026-12-02T08:07:38.117Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"83f6fdec-1372-4063-9a2b-1c3b39e3234f","method":"GET","path":"/api/v5/page","status":200,"durationMs":7}
+{"event":"power_tool.api.completed","correlationId":"ff28d889-ddb6-4b41-b5a8-92a6980b821d","operation":"bounded.read","jobId":"c33a9db2-a87d-456b-be0b-66097cf094d5","status":200,"durationMs":105,"responseBytes":6440}
+{"timestamp":"2026-12-02T08:07:38.228Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"deb4562c-3455-4a9d-a09c-91de920eb693","method":"GET","path":"/api/v5/page","status":200,"durationMs":5}
+{"event":"power_tool.api.completed","correlationId":"f1b85639-8612-469e-b8b3-190bd2b1aef2","operation":"bounded.read","jobId":"4c8f511e-d6d0-469a-9d74-f06162d3e077","status":200,"durationMs":105,"responseBytes":5093}
+{"timestamp":"2026-12-02T08:07:38.332Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4363132e-a1c3-48f4-af57-1a0af085a6df","method":"GET","path":"/api/v5/page","status":400,"durationMs":1}
+{"event":"power_tool.api.completed","correlationId":"7b55e54f-2c59-44bd-91e9-d206acf12c0c","operation":"bounded.read","jobId":"adff20d1-4186-496a-9484-232058129c7c","status":400,"durationMs":104,"responseBytes":237}
+  ✔ bounds every list page, returns exact totals and filters beyond the first page (425.845742ms)
+{"timestamp":"2026-12-02T08:07:38.464Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"4b1a1884-4df1-4db8-876d-d1d59d8fb64a","method":"GET","path":"/api/v5/page","status":200,"durationMs":5}
+{"event":"power_tool.api.completed","correlationId":"89ff9637-fa1b-4141-9cb4-9767186e7031","operation":"bounded.read","jobId":"cb5e694c-aad2-4c7c-9d1d-074e9b2382d7","status":200,"durationMs":105,"responseBytes":723}
+{"timestamp":"2026-12-02T08:07:38.559Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"789d6e99-83f3-49a4-835d-ad4fd3bddb25","method":"GET","path":"/api/v5/page","status":200,"durationMs":10}
+{"event":"power_tool.api.completed","correlationId":"3c1784b2-0d8d-4c52-ae52-4cc6e9d624b8","operation":"bounded.read","jobId":"3db81b6a-2161-4bec-b1a7-56c8697ee806","status":200,"durationMs":103,"responseBytes":79}
+{"timestamp":"2026-12-02T08:07:38.665Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"a1cbfb4d-d7dd-4b2d-940a-5caf2823232f","method":"GET","path":"/api/v5/page","status":200,"durationMs":6}
+{"event":"power_tool.api.completed","correlationId":"2120e7cc-8f86-4fe2-89f6-e6865338f34a","operation":"bounded.read","jobId":"d4410ad0-3a64-4c4d-ab90-0627a84f385b","status":200,"durationMs":104,"responseBytes":704}
+  ✔ list validity matches Manila date conversion and rejects malformed dates; search is literal (338.140094ms)
+✔ native company PostgreSQL business compatibility through the dedicated pipeline (4441.268386ms)
+ℹ tests 13
+ℹ suites 1
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6096.504888

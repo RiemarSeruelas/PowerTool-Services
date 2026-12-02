@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": {
+    "businessUiLegacyStorageQueueProtocolReceiptTransactionsResourcesAndPrivateTransportPreserved": true,
+    "onlyQuotedLogTargetChangedInStoreAndExecutor": true,
+    "migrationOnlyAddsNamedPipelineObjectsAndScopedGrants": true,
+    "currentWorkerImageIntegrityAndNoAutomaticMigrationOrSqlBuildContext": true,
+    "114DependencyPinsUnchanged": true,
+    "noActualPrivateEnvKeysDumpsCredentialsCompanyDataOrDbAddressInGitSource": true,
+    "productionContacted": false,
+    "productionChanged": false,
+    "dockerExecuted": false,
+    "windowsPowerShellExecuted": false,
+    "independentCompanyDbaSignoff": "PENDING"
+  }
+}

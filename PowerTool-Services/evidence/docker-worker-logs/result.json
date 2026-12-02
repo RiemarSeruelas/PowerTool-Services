@@ -1,0 +1,39 @@
+{
+  "release": "5.0.0-worker-docker.3",
+  "codeReview": "GO_FOR_OPERATOR_AND_INDEPENDENT_DBA_REVIEW",
+  "productionActivation": "NO-GO_UNTIL_DBA_BACKUP_RESTORE_SCHEMA_GRANTS_AND_WORKSTATION_GATES_APPROVED",
+  "finalTests": {
+    "passed": 23,
+    "failed": 0,
+    "newMigrationAndLogCases": 9,
+    "businessAndPrivateModeRegressionCases": 13,
+    "integrityCases": 1,
+    "extendedSoakStarted": false
+  },
+  "testedNativePostgres": "16.15",
+  "operatorConfirmedTargetPostgres": "16.6",
+  "exact16_6BinaryTested": false,
+  "logTarget": "power_tool.\"power_tool-logs\"",
+  "verified": [
+    "preflight before/after missing pipeline migration",
+    "unchanged existing table OID and row fingerprints across migration",
+    "existing unique pair and quoted ID sequence/USAGE",
+    "non-owner worker grant success and mutation/DDL denial",
+    "log upsert keeps ID/created_at and one event row",
+    "concurrent duplicate operations: one business write and receipt",
+    "receipt replay after DB restart; mismatch/reconcile-only protection",
+    "migration guard, rerun and no automatic business-schema repair"
+  ],
+  "reviewStatus": {
+    "authorTechnicalReview": "complete",
+    "automatedNativeOutcomeAndStaticSafetyChecks": "passed",
+    "independentCompanyDbaApproval": "pending"
+  },
+  "dockerBuild": "NOT_RUN_DOCKER_UNAVAILABLE",
+  "powerShellExecution": "NOT_RUN_POWERSHELL_UNAVAILABLE",
+  "actualCompanyBackupAndIsolatedRestore": "NOT_RUN_REQUIRED_BEFORE_PRODUCTION_SQL",
+  "productionContacted": false,
+  "productionChanged": false,
+  "remoteRepositoryChanged": false,
+  "knownDevelopmentCorrections": "Initial migration CASE syntax and synthetic app-scope/restart fixture errors were corrected before the final passing run; no production impact."
+}
