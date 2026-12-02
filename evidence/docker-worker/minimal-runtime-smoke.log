@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-02T06:10:46.548Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+{"status":"passed","minimalRuntime":true,"isolatedLoopbackEngine":true,"companyContacted":false,"dockerExecuted":false}

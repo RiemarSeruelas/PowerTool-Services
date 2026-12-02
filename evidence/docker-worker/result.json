@@ -1,0 +1,26 @@
+{
+  "status": "source-review-ready",
+  "productionActivation": "NO-GO_PENDING_OPERATOR_GATES",
+  "focusedTests": {
+    "passed": 7,
+    "failed": 0,
+    "runtime": "Node 24.22.3; native PostgreSQL 16.15; synthetic localhost only"
+  },
+  "staticSafetyChecks": "passed",
+  "minimalRuntimeSmoke": "passed; exact installed package versions copied from verified existing install",
+  "offlineNpmCi": "NOT_COMPLETED_ENOTCACHED; no network or TLS bypass attempted",
+  "dockerBuildAndCompose": "NOT_RUN_NO_DOCKER_AVAILABLE",
+  "windowsPowerShell": "NOT_RUN_NO_POWERSHELL_AVAILABLE",
+  "extendedSoakStarted": false,
+  "businessUiProtocolSqlAndOriginalDependencies": "unchanged byte-for-byte",
+  "productionContacted": false,
+  "secretsIncluded": false,
+  "privateEnvOrCaOrDumpIncluded": false,
+  "remainingChecks": [
+    "Actual Docker Desktop build, PowerShell execution and non-root private mount access",
+    "Verify cgroup limits, existing-project no-op baseline and absence of competing worker",
+    "Approved company DB address, CA/IP identity, schema/constraints and least-privilege grants",
+    "Approved backup and isolated restore; queue/receipt/pending-operation reconciliation",
+    "Authorized bridge authentication, functional replay and update/rollback on actual workstation"
+  ]
+}

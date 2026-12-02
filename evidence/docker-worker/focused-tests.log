@@ -1,0 +1,16 @@
+{"timestamp":"2026-12-02T06:06:41.889Z","category":"INITIALIZATION","event":"service.integration_initialized","service":"power-tool-backend","mode":"dedicated","transport":"power-tool-worker-v1","protocolVersion":1}
+{"timestamp":"2026-12-02T06:06:42.033Z","category":"USER_REQUEST","event":"request.completed","service":"power-tool-backend","requestId":"1ee3cf64-e5ae-4419-9af0-a55639beec5c","method":"GET","path":"/api/categories","status":200,"durationMs":4}
+✔ Observed existing worker completes native PG job and keeps health after DB/bridge recovery (4103.998691ms)
+✔ Docker health requires current bridge contact and database; watchdog does not restart a reachable DB outage (1.14796ms)
+✔ Local health rejects corrupted/future/stale states and writes a private atomic JSON file (10.248406ms)
+✔ Monitor delegates every protocol argument/result unchanged; only successful calls refresh liveness (0.987579ms)
+✔ Docker config rejects TLS bypass, alternate origins/database, root paths and unapproved environment names (1.658274ms)
+✔ Runtime manifest verifies source, maps the minimal dependency lock and rejects changed executable bytes (21.03633ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16478.247745

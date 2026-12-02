@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": {
+    "allBusinessUiProtocolSqlAndOriginalDependenciesUnchanged": true,
+    "composeWorkerOnlyIsolationAndResourceConfiguration": true,
+    "exactBuildContextAllowlistExcludesUnknownFilesSecretsDataAndCa": true,
+    "runtimeManifestValid": true,
+    "minimalPinnedRuntimeDependencyPackages": 114,
+    "newJavascriptSyntaxPassed": true,
+    "noActualEnvCaPrivateKeyDumpOrProvidedPrivateDbAddressInSource": true,
+    "productionContacted": false,
+    "dockerExecuted": false,
+    "powerShellExecuted": false
+  }
+}

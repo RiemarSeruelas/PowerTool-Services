@@ -2,14 +2,14 @@
 """Seal/package a reviewed clean source tree; no build, network, Docker or deployment."""
 import argparse,hashlib,json,re,stat,zipfile
 from pathlib import Path
-SKIP={'node_modules','dist','.git','.next','__pycache__','.cache','coverage','playwright-report','test-results','data','uploads','secrets','.local'}
+SKIP={'node_modules','dist','.git','.next','__pycache__','.cache','coverage','playwright-report','test-results','data','uploads','secrets','private','.private','.local'}
 def entries(root):
  for p in sorted(root.rglob('*')):
   relative=p.relative_to(root)
   if any(x in SKIP for x in relative.parts) or not p.is_file():continue
   if p.is_symlink():raise SystemExit('Source symlinks require review: '+str(relative))
   if p.name in {'FILE-MANIFEST.json','SHA256SUMS'}:continue
-  if (p.name=='.env' or p.name.endswith('.env') or p.name.startswith('.env.') and not p.name.endswith('.example') or p.suffix.lower() in {'.key','.pem','.pfx','.dump','.tar','.sqlite','.db'} or '.sqlite-' in p.name):raise SystemExit('Private/generated file must not be packaged: '+str(relative))
+  if (p.name=='.env' or p.name.endswith('.env') or p.name.startswith('.env.') and not p.name.endswith('.example') or p.suffix.lower() in {'.key','.pem','.crt','.pfx','.p12','.bak','.dump','.tar','.sqlite','.db'} or '.sqlite-' in p.name):raise SystemExit('Private/generated file must not be packaged: '+str(relative))
   yield p,relative.as_posix()
 def main():
  a=argparse.ArgumentParser();a.add_argument('--root',default=str(Path(__file__).resolve().parents[1]));a.add_argument('--root-name',default='power-tool');a.add_argument('--output');a.add_argument('--seal',action='store_true');args=a.parse_args();root=Path(args.root).resolve()
