@@ -1,0 +1,42 @@
+name: powertool-services
+services:
+  worker:
+    image: powertool-services-worker:${PT_WORKER_IMAGE_TAG:?Set a reviewed immutable local tag in the private docker.env}
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: worker
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 45s
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    cpus: 0.50
+    mem_limit: 512m
+    mem_reservation: 256m
+    memswap_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    secrets:
+      - source: worker_private
+        target: worker.env
+    volumes:
+      - type: bind
+        source: ${PT_WORKER_CA_DIR:?Set the protected CA directory outside the repository}
+        target: /run/company-ca
+        read_only: true
+        bind:
+          create_host_path: false
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+secrets:
+  worker_private:
+    file: ${PT_WORKER_ENV_FILE:?Set the private worker.env path outside the repository}
+# Only the automatic powertool-services_default network; no published ports,
+# external networks, Docker socket, shared volumes or other Compose services.

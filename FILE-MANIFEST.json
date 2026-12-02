@@ -1,5 +1,5 @@
 {
-  "project": "power-tool",
+  "project": "PowerTool-Services",
   "release": "5.0.0-candidate.3",
   "files": [
     {
@@ -23,9 +23,19 @@
       "sha256": "a127c2afa99761ded99537b55b1a5d1aac6a8058a6dc87591c14635b90380019"
     },
     {
+      "path": ".github/workflows/worker-docker.yml",
+      "bytes": 1164,
+      "sha256": "baf8cd841681f6cef068696e6478b080f77d224c331cd68e8ed89ac0075ad4ea"
+    },
+    {
       "path": ".gitignore",
-      "bytes": 204,
-      "sha256": "657b03bcf97d117f741fcf31da808706579f6f74b0aa0a3d082a8bcdc3764bbf"
+      "bytes": 346,
+      "sha256": "73e4270ea98731222c0cbb1eded7d3a36368238293015bade5191c1d44934e1d"
+    },
+    {
+      "path": "DOCKER-WORKER-RELEASE.json",
+      "bytes": 679,
+      "sha256": "7c84531bfaae3f1c26fa83631e32ceac9fed27f1c327faed262396ea7a2e5268"
     },
     {
       "path": "Dockerfile",
@@ -33,9 +43,19 @@
       "sha256": "dd5c0daba8fde0c9c854945dd17f2d3b8327368dd78c8fe09bbbae299191e2f9"
     },
     {
+      "path": "Dockerfile.worker",
+      "bytes": 1161,
+      "sha256": "345a22b003c9f639e7c918f73133e9a0e4563ea06a7283e6bf9aa4ef85b6cdbf"
+    },
+    {
+      "path": "Dockerfile.worker.dockerignore",
+      "bytes": 1047,
+      "sha256": "948e40c9d068ac7e040ad40995786b32339854338023da397722b0f23799a45d"
+    },
+    {
       "path": "README.md",
-      "bytes": 7366,
-      "sha256": "679cae2f90438fc8fa5dfc61ec162f2765627f8b6367d087eda8a9ec060bde92"
+      "bytes": 3280,
+      "sha256": "76f453263fe5051bbbb2fc88783f4b9c76e883e86084e28374fc45c540f43569"
     },
     {
       "path": "VERSION",
@@ -73,9 +93,59 @@
       "sha256": "97283d12d9a50e6ff651205801ec6f97b372abad2cbd41edf4944a73279b4425"
     },
     {
+      "path": "compose.worker.yml",
+      "bytes": 1254,
+      "sha256": "eaa06cd53c08d67284c0fa3d253b541713dc9bb9a4b77cc1fdf0073832c6f3e0"
+    },
+    {
       "path": "compose.yml",
       "bytes": 2892,
       "sha256": "b7cc82c30f3af5eda78bdb19c77cf5dc6b865eb18100e0409918966e3364c4f2"
+    },
+    {
+      "path": "docker-worker/WORKER-IMAGE-MANIFEST.json",
+      "bytes": 5735,
+      "sha256": "f8d512274b75d64ad356ee6728703d8df398b4bb6004c7b4a213f514ae15f31c"
+    },
+    {
+      "path": "docker-worker/check.mjs",
+      "bytes": 1607,
+      "sha256": "8ef203605b20b505888ecf9717a6fe3aeb953bf7379ed9b6f4e04f25c09511a1"
+    },
+    {
+      "path": "docker-worker/config.mjs",
+      "bytes": 1449,
+      "sha256": "af7a6d8deea0d998640506259acc9bf00449592bab1f775cd4ae1ba913d57ec5"
+    },
+    {
+      "path": "docker-worker/entry.mjs",
+      "bytes": 2505,
+      "sha256": "3f95a95844b616b09e1b4360b7544aa313859d7b72ded9cd46ea5f4c4d0836c6"
+    },
+    {
+      "path": "docker-worker/health.mjs",
+      "bytes": 147,
+      "sha256": "2d95b2a1d36739d316062ab896cfdd5b985aecdb23f707c7884d0f59e3da3318"
+    },
+    {
+      "path": "docker-worker/monitor.mjs",
+      "bytes": 2103,
+      "sha256": "b52ca80833781539791bcd4b904b48a8b83d387678f6f8b4d04050589fdaecef"
+    },
+    {
+      "path": "docker-worker/package-lock.json",
+      "bytes": 48914,
+      "sha256": "2a7a82103d723a30a7f37efddbf9a7e7a42bc2385e31445c178ac6cd3470e211"
+    },
+    {
+      "path": "docker-worker/package.json",
+      "bytes": 322,
+      "sha256": "80ee8f9844787dd2591869e0224fef6420b734798b05b5773dda3e6046a6b76d"
+    },
+    {
+      "path": "docker-worker/verify-image.mjs",
+      "bytes": 1342,
+      "sha256": "8cfce786cc6d7327e8c273a4bebec07e287564303a4a3ce5d627c0bfc56d5c4a"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -146,6 +216,31 @@
       "path": "docs/architecture.svg",
       "bytes": 3590,
       "sha256": "26a78cfd56c72ca5f523ab4bbd35c81cf69d948349b5f4e0c3ed1b0b9678409d"
+    },
+    {
+      "path": "docs/docker-worker/REVIEW-REPORT.md",
+      "bytes": 3318,
+      "sha256": "487eddf9be078f1409e339777ef7d909292dee124204142fb092bb4e0a6ed3d1"
+    },
+    {
+      "path": "docs/docker-worker/WINDOWS-RUNBOOK.md",
+      "bytes": 16731,
+      "sha256": "74ea6c3fd52fbafa25112fd46be3bda1fa34ddf84df409b69493420881bfdef4"
+    },
+    {
+      "path": "docs/docker-worker/approval.example.json",
+      "bytes": 579,
+      "sha256": "835b28d38539edba0f7aee31a5676604f3c1ec416dc3b52b5872dfa11b860745"
+    },
+    {
+      "path": "docs/docker-worker/docker.env.example",
+      "bytes": 216,
+      "sha256": "99d31b81eb9ce713270480282c0c4d8ed3ad412c871ba78c6bdd83993c42e38a"
+    },
+    {
+      "path": "docs/docker-worker/worker.env.example",
+      "bytes": 993,
+      "sha256": "f530d4fad7e715f3a78d565138b58e5b71b808ece898886ef805acfac1993b34"
     },
     {
       "path": "docs/workstation/AGILE-INVESTIGATION.md",
@@ -261,6 +356,36 @@
       "path": "evidence/config-static-check.json",
       "bytes": 303,
       "sha256": "7b0300149306d476909b4bd87f11139dbb26e7eb110f29ef04e8808f5d802121"
+    },
+    {
+      "path": "evidence/docker-worker/focused-tests.log",
+      "bytes": 1280,
+      "sha256": "88d9d9248a40511cda87556bdac2261c5a4d21d98e7b4bdfdaee93525879435f"
+    },
+    {
+      "path": "evidence/docker-worker/minimal-runtime-smoke.log",
+      "bytes": 336,
+      "sha256": "a176b82eaa35debbd15b752765b70b620f3e8840adec8c9a72c91ab000dd2a16"
+    },
+    {
+      "path": "evidence/docker-worker/offline-install-attempt.log",
+      "bytes": 438,
+      "sha256": "83f297ab3b9d46787dad92b51790a2969f843f5e3da0338904649fafb06ed7a4"
+    },
+    {
+      "path": "evidence/docker-worker/result.json",
+      "bytes": 1287,
+      "sha256": "1fda48e8d4e40e9c996e6bc27f4ace7a886e3cc98ac1a7635422999ef9173f5a"
+    },
+    {
+      "path": "evidence/docker-worker/source-safety-checks.json",
+      "bytes": 548,
+      "sha256": "bd9224ab262d56cea558bab28bf52ef5ca59f6746f4888be427f6532d7352710"
+    },
+    {
+      "path": "evidence/docker-worker/tls-tests.log",
+      "bytes": 230,
+      "sha256": "bdb1094b62ee63ff56e8531ad282e834050656653816e1395ed936634c378bc9"
     },
     {
       "path": "evidence/final-acceptance/api.log",
@@ -564,8 +689,13 @@
     },
     {
       "path": "ops/package-source.py",
-      "bytes": 3043,
-      "sha256": "aa07df7c744559f33fee42bc0eb686fbae4e0d28de56438fae5beb730b64e735"
+      "bytes": 3085,
+      "sha256": "73aa587381c898f80b28e1b136796e15798f35d2c0eb756b541718dfd16cafb6"
+    },
+    {
+      "path": "ops/prepare-worker-manifest.mjs",
+      "bytes": 1782,
+      "sha256": "2fedf472c9f1a44852711e6dfc7ff8ef566f7d2758e85bdb6906ee8c89a8e763"
     },
     {
       "path": "ops/register-worker-task.ps1",
@@ -591,6 +721,11 @@
       "path": "ops/watch-status.mjs",
       "bytes": 1531,
       "sha256": "0430e4196a3bd9fcc150a7ecb95a8632b95dfb3e3a5c70e0f8ff9ee9862e1acc"
+    },
+    {
+      "path": "ops/worker-docker.ps1",
+      "bytes": 12861,
+      "sha256": "9e506a6f68fcdb9dcd4baa96482a13004bef582c89c48ce5af85300085bb67fb"
     },
     {
       "path": "ops/worker-entry.mjs",
@@ -1071,6 +1206,21 @@
       "path": "tests/browser-transport.test.mjs",
       "bytes": 2904,
       "sha256": "c6cc994e60f81a2cc37b3e03fbc406d7d3c4ae88e8cbf91015dd7d7ebcf9ad22"
+    },
+    {
+      "path": "tests/docker-worker-native.test.mjs",
+      "bytes": 2072,
+      "sha256": "74e47474e8ab41fb5b1cef39003ada15f07ca7be93aa256ff6fef2a8d3ca7040"
+    },
+    {
+      "path": "tests/docker-worker-tls.test.mjs",
+      "bytes": 3353,
+      "sha256": "892ed363d1bae92dde7e761a6a52b70b62e46fba8fcf291bfdbff639f5805142"
+    },
+    {
+      "path": "tests/docker-worker.test.mjs",
+      "bytes": 5421,
+      "sha256": "cbbd30b8ba8f705f3f4f9478c4d1cc2dd00cb086d51ca7c07b59590f9435b8af"
     },
     {
       "path": "tests/execution-timeout.test.mjs",

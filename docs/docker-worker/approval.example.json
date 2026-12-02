@@ -1,0 +1,17 @@
+{
+  "status": "NO-GO",
+  "reviewedAtUtc": "",
+  "sourceManifestSha256": "",
+  "imageId": "",
+  "actualSourceAndOtherServicesBaselineSaved": false,
+  "noDuplicatePowerToolWorker": false,
+  "approvedDatabaseAddressAndTlsMatched": false,
+  "schemaAndLeastPrivilegeGrantsReviewed": false,
+  "backupAndIsolatedRestoreVerified": false,
+  "pendingAndUncertainOperationsReconciled": false,
+  "dockerStagingAndReplayPassed": false,
+  "approvedBridgeAndKeyReviewed": false,
+  "resourceLimitsAndCaMountVerified": false,
+  "operatorAuthorizedActivation": false,
+  "evidenceReferences": []
+}

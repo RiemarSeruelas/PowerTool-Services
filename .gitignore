@@ -19,3 +19,14 @@ coverage/
 playwright-report/
 test-results/
 .local/
+private/
+.private/
+**/worker.env
+**/docker.env
+**/activation-approval.json
+**/rollback-approval.json
+**/rollback.json
+*.crt
+*.p12
+*.bak
+*.env

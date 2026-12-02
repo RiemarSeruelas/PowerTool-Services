@@ -1,0 +1,24 @@
+name: Dedicated worker source checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  worker-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24.22.3', cache: npm}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node docker-worker/verify-image.mjs --source
+      - run: node --test --test-concurrency=1 tests/docker-worker*.test.mjs
+      - run: docker build --file Dockerfile.worker --tag powertool-services-worker:ci .
+      - run: docker run --rm --network none --entrypoint node powertool-services-worker:ci docker-worker/verify-image.mjs
+  powershell-syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          $tokens=$null; $parseErrors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'ops/worker-docker.ps1'),[ref]$tokens,[ref]$parseErrors)
+          if ($parseErrors.Count -gt 0) {throw 'PowerShell parser rejected worker-docker.ps1'}
+# Source/build checks only. No credentials, registry push or deployment job.
